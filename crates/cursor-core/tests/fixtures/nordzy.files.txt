@@ -1,0 +1,15 @@
+alt-select.cur
+busy.ani
+diagonal-resize-1.cur
+diagonal-resize-2.cur
+handwriting.cur
+help-select.cur
+horizontal-resize.cur
+link-select.cur
+move.cur
+normal-select.cur
+precision-select.cur
+text-select.cur
+unavailable.cur
+vertical-resize.cur
+working-in-background.ani

@@ -1,0 +1,15 @@
+Alternate.cur
+Busy.ani
+Cross.cur
+Default.cur
+Diagonal_1.cur
+Diagonal_2.cur
+Handwriting.cur
+Help.cur
+Horizontal.cur
+IBeam.cur
+Link.cur
+Move.cur
+Unavailiable.cur
+Vertical.cur
+Work.ani

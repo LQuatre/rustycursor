@@ -45,7 +45,7 @@ impl Role {
         Role::Person,
     ];
 
-    /// The value's name under `Control Panel\\Cursors`.
+    /// The value's name under `Control Panel\Cursors`.
     pub fn reg_name(self) -> &'static str {
         match self {
             Role::Arrow => "Arrow",

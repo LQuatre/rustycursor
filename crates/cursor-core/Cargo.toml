@@ -9,6 +9,7 @@ description = "Reads, installs, applies and restores Windows cursor packs"
 [dependencies]
 encoding_rs = "0.8.44"
 serde = { version = "1", features = ["derive"] }
+zip = { version = "9.3", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64"] }
 
 [dev-dependencies]
 tempfile = "3.27.0"

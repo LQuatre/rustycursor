@@ -9,6 +9,9 @@ description = "Reads, installs, applies and restores Windows cursor packs"
 [dependencies]
 encoding_rs = "0.8.44"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10"
+ureq = { version = "~3.5", features = ["win-system-proxy", "socks-proxy"] }
 zip = { version = "9.3", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64"] }
 
 [dev-dependencies]

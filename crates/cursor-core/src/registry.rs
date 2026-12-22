@@ -48,6 +48,22 @@ pub struct Snapshot {
     pub values: BTreeMap<String, RegValue>,
 }
 
+impl Snapshot {
+    /// A text value.
+    pub fn text(&self, name: &str) -> Option<String> {
+        let wide: Vec<u16> = self
+            .values
+            .get(name)?
+            .data
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|b| u16::from_le_bytes(*b))
+            .collect();
+        Some(String::from_utf16_lossy(&wide).trim_end_matches('\0').to_owned())
+    }
+}
+
 /// A set of cursors Windows already lists.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Scheme {

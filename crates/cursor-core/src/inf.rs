@@ -4,6 +4,11 @@ use std::collections::{BTreeMap, HashMap};
 
 use crate::role::Role;
 
+/// A real `.inf` has a few thousand bytes; a larger file is not read.
+pub const MAX_FILE: u64 = 256 * 1024;
+/// What the names in one line may add to it.
+const MAX_LINE: usize = 16 * 1024;
+
 /// What an `.inf` says about its pack. Files are bare names, without any folder.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Inf {
@@ -30,11 +35,16 @@ pub fn parse(text: &str) -> Inf {
     let strings = strings(&lines);
     let mut inf = Inf::default();
     for line in &lines {
-        let fields: Vec<String> = fields(line).iter().map(|f| expand(f, &strings)).collect();
-        let [root, key, value, _flags, data @ ..] = fields.as_slice() else {
+        let raw = fields(line);
+        if !matches!(raw[0].to_ascii_uppercase().as_str(), "HKCU" | "HKLM") {
+            continue;
+        }
+        let mut left = MAX_LINE;
+        let fields: Vec<String> = raw.iter().map(|f| expand(f, &strings, &mut left)).collect();
+        let [_root, key, value, _flags, data @ ..] = fields.as_slice() else {
             continue;
         };
-        if !matches!(root.to_ascii_uppercase().as_str(), "HKCU" | "HKLM") || data.is_empty() {
+        if data.is_empty() {
             continue;
         }
         let key = key.to_ascii_lowercase();
@@ -108,7 +118,8 @@ fn fields(line: &str) -> Vec<String> {
 }
 
 /// Replaces `%name%`; a name `[Strings]` does not have (`%10%`, the Windows folder) stays.
-fn expand(text: &str, strings: &HashMap<String, String>) -> String {
+/// `left` is what the line may still grow by: after that, names stay too.
+fn expand(text: &str, strings: &HashMap<String, String>, left: &mut usize) -> String {
     let mut out = String::new();
     let mut rest = text;
     while let Some(start) = rest.find('%') {
@@ -118,11 +129,12 @@ fn expand(text: &str, strings: &HashMap<String, String>) -> String {
             .find('%')
             .and_then(|end| Some((end, strings.get(&after[..end].to_ascii_lowercase())?)));
         match known {
-            Some((end, value)) => {
+            Some((end, value)) if value.len() <= *left => {
+                *left -= value.len();
                 out.push_str(value);
                 rest = &after[end + 1..];
             }
-            None => {
+            _ => {
                 out.push('%');
                 rest = after;
             }
@@ -170,5 +182,16 @@ mod tests {
         let inf = parse("[R]\nHKCU,\"Control Panel\\Cursors\\Schemes\",\"X\",,\"a.cur,\\\n,c.ani\"");
         assert_eq!(inf.positional, ["a.cur", "", "c.ani"]);
         assert_eq!(inf.name.as_deref(), Some("X"));
+    }
+
+    #[test]
+    fn an_inf_made_to_grow_stays_small() {
+        let long = "x".repeat(6_000);
+        let line = format!(
+            "HKCU,\"Control Panel\\Cursors\\Schemes\",\"N\",,\"{}\"",
+            "%a%".repeat(4_000)
+        );
+        let inf = parse(&format!("[r]\n{line}\n[Strings]\na={long}\n"));
+        assert!(inf.positional.iter().map(String::len).sum::<usize>() < 200_000);
     }
 }

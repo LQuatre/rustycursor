@@ -10,6 +10,9 @@ use zip::result::ZipError;
 /// More than this unpacked is no cursor pack.
 pub const MAX_UNPACKED: u64 = 200 * 1024 * 1024;
 
+/// The largest pack listed has far fewer files.
+const MAX_ENTRIES: usize = 5000;
+
 #[derive(Debug)]
 pub enum ArchiveError {
     /// An entry that would land outside the target folder.
@@ -42,6 +45,9 @@ pub fn extract(zip: &Path, dest: &Path) -> Result<(), ArchiveError> {
 
 fn extract_within(zip: &Path, dest: &Path, max: u64) -> Result<(), ArchiveError> {
     let mut archive = ZipArchive::new(File::open(zip)?)?;
+    if archive.len() > MAX_ENTRIES {
+        return Err(ArchiveError::TooLarge);
+    }
     // every name is checked before the first file is written
     let mut wanted = Vec::new();
     for i in 0..archive.len() {
@@ -171,5 +177,20 @@ mod tests {
             extract(&z, &d.path().join("out")),
             Err(ArchiveError::Invalid(_))
         ));
+    }
+
+    #[test]
+    fn too_many_entries_are_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        for i in 0..=MAX_ENTRIES {
+            z.start_file(format!("{i}.cur"), zip::write::SimpleFileOptions::default())
+                .unwrap();
+        }
+        let path = dir.path().join("many.zip");
+        std::fs::write(&path, z.finish().unwrap().into_inner()).unwrap();
+        let to = dir.path().join("to");
+        assert!(matches!(extract(&path, &to), Err(ArchiveError::TooLarge)));
+        assert!(!to.exists());
     }
 }

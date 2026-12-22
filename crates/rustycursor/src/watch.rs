@@ -68,10 +68,20 @@ pub fn enable(lib: &Library) -> io::Result<()> {
         .create(RUN)
         .and_then(|k| k.set_string(VALUE, run_entry(lib.root())))
         .map_err(io::Error::other)?;
-    std::process::Command::new(to.join(PROGRAM))
-        .arg("--watch")
-        .spawn()
-        .map(drop)
+    program(&to).spawn().map(drop)
+}
+
+/// The copy in `bin`, at work there: Windows keeps a program's working folder from being replaced or removed, and
+/// the one we were started in may be rustyfiles' own.
+fn program(bin: &Path) -> std::process::Command {
+    let mut c = std::process::Command::new(bin.join(PROGRAM));
+    c.arg("--watch").current_dir(bin);
+    c
+}
+
+/// For "Restore": the switching would undo it at the next sign-in or change of theme.
+pub fn give_up(lib: &Library) -> io::Result<()> {
+    if lib.stop_following()? { disable() } else { Ok(()) }
 }
 
 pub fn disable() -> io::Result<()> {
@@ -202,6 +212,12 @@ mod tests {
         assert!(addon_present(&exe));
         std::fs::remove_dir_all(d.path().join("rustycursor")).unwrap();
         assert!(!addon_present(&exe));
+    }
+
+    #[test]
+    fn the_watcher_works_in_its_own_folder() {
+        let bin = Path::new(r"C:\data\bin");
+        assert_eq!(program(bin).get_current_dir(), Some(bin));
     }
 
     #[test]

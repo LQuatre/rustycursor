@@ -64,7 +64,7 @@ Le bouton de la carte dépend de l'état :
 
 **Clair/sombre** : un interrupteur, désactivé par défaut, et deux listes, « Pack en clair » et « Pack en sombre ».
 
-**Restaurer** propose deux choix : « Mes curseurs d'avant » (l'état sauvegardé au premier usage) et « Curseurs Windows par défaut ».
+**Restaurer** propose deux choix : « Mes curseurs d'avant » (les derniers curseurs choisis sans rustycursor) et « Curseurs Windows par défaut ». Les deux coupent le suivi du thème, qui sinon les annulerait.
 
 ## 4. Catalogue des packs
 
@@ -133,10 +133,10 @@ Ordre Windows des 17 rôles : `Arrow`, `Help`, `AppStarting`, `Wait`, `Crosshair
 
 ### Appliquer
 
-1. Au tout premier usage, enregistrer l'état complet de `HKCU\Control Panel\Cursors` (valeurs et types) dans `backup.json`. Ce fichier n'est jamais écrasé ensuite.
+1. Au tout premier usage, enregistrer l'état complet de `HKCU\Control Panel\Cursors` (valeurs et types) dans `backup.json`. Ce fichier n'est jamais écrasé ensuite. Si l'utilisateur choisit plus tard d'autres curseurs sans rustycursor, ils sont gardés à part dans `backup-later.json`, et ce sont eux que « Mes curseurs d'avant » remet. **[mon choix, après la relecture finale]**
 2. Vérifier que tous les fichiers existent.
 3. Écrire les 17 rôles en `REG_EXPAND_SZ`, le nom du modèle dans la valeur par défaut, et `Scheme Source` à 1.
-4. Enregistrer le modèle dans `HKCU\Control Panel\Cursors\Schemes`, pour qu'il apparaisse dans les Propriétés de la souris.
+4. Enregistrer le modèle dans `HKCU\Control Panel\Cursors\Schemes`, pour qu'il apparaisse dans les Propriétés de la souris. Si l'utilisateur a déjà un modèle de ce nom, le nôtre prend un numéro : le sien n'est ni remplacé ni supprimé.
 5. Appeler `SystemParametersInfo(SPI_SETCURSORS, 0, NULL, 0)`. Le dernier paramètre doit être 0 : avec 3, l'appel a renvoyé un échec sur le PC de test.
 6. En cas d'erreur, remettre les valeurs lues juste avant.
 

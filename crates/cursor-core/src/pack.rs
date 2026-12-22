@@ -64,8 +64,8 @@ fn visit(dir: &Path, depth: usize, out: &mut Vec<FoundPack>) -> io::Result<()> {
         list.sort();
     }
     let inf = match infs.first() {
-        Some(p) => inf::parse(&inf::decode(&std::fs::read(p)?)),
-        None => Inf::default(),
+        Some(p) if std::fs::metadata(p)?.len() <= inf::MAX_FILE => inf::parse(&inf::decode(&std::fs::read(p)?)),
+        _ => Inf::default(),
     };
     out.extend(assign(dir, cursors, inf));
     if depth < MAX_DEPTH {

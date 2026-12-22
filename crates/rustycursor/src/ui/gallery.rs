@@ -14,7 +14,8 @@ use gpui_kit::*;
 use super::{Main, Pictures, WINDOW};
 use crate::cards::{self, Active, Card, CardState, Kind};
 use crate::i18n::Key;
-use crate::pictures;
+use crate::{pictures, watch};
+use cursor_core::library::{LibError, Library};
 use cursor_core::preview::{self, BUSY, COLUMNS, ROWS};
 
 /// The size a cursor is shown at on a card.
@@ -91,14 +92,21 @@ impl Main {
                         .dropdown_menu(move |menu, _, _| {
                             let (a, b) = (main.clone(), main.clone());
                             menu.item(PopupMenuItem::new(mine).on_click(move |_, _, cx| {
-                                a.update(cx, |this, cx| this.run(WINDOW, cx, |lib, _| lib.restore_original()));
+                                a.update(cx, |this, cx| this.restore(Library::restore_original, cx));
                             }))
                             .item(PopupMenuItem::new(windows).on_click(move |_, _, cx| {
-                                b.update(cx, |this, cx| this.run(WINDOW, cx, |lib, _| lib.windows_default()));
+                                b.update(cx, |this, cx| this.restore(Library::windows_default, cx));
                             }))
                         }),
                 ),
             )
+    }
+
+    fn restore(&mut self, how: fn(&Library) -> Result<(), LibError>, cx: &mut Context<Self>) {
+        self.run(WINDOW, cx, move |lib, _| {
+            watch::give_up(lib)?;
+            how(lib)
+        });
     }
 
     fn import_button(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {

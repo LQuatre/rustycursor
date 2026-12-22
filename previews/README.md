@@ -2,7 +2,7 @@
 
 Sheets of the packs in `packs.json`: six cursors, then the pictures of the busy one. They are drawn from the packs' own files by
 `crates/cursor-core/examples/previews.rs`. They are not under rustycursor's MIT licence: like the packs they show, they are under
-the GPL-3.0 and belong to their authors.
+the [GPL-3.0](GPL-3.0.txt) and belong to their authors.
 
 | Files | Pack | Author |
 |---|---|---|

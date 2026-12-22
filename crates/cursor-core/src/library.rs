@@ -73,7 +73,7 @@ pub struct Settings {
     pub dark: Option<String>,
 }
 
-/// `<root>\packs\<id>`, `<root>\backup.json`, `<root>\settings.json`.
+/// `<root>\packs\<id>`, the backups and `<root>\settings.json`.
 #[derive(Clone, Debug)]
 pub struct Library {
     root: PathBuf,
@@ -81,6 +81,10 @@ pub struct Library {
 }
 
 const RECORD: &str = "pack.json";
+/// The user's cursors before the first use, those they chose later, and what we wrote last.
+const FIRST: &str = "backup.json";
+const LATER: &str = "backup-later.json";
+const OURS: &str = "last-applied.json";
 /// What unfinished work is kept under, so that it never looks like a pack.
 const UNFINISHED: &str = ".tmp-";
 
@@ -279,7 +283,9 @@ impl Library {
     pub fn apply(&self, id: &str) -> Result<(), LibError> {
         let pack = self.get(id)?;
         self.back_up()?;
-        Ok(self.key.apply(&pack.name, &pack.files, Source::Pack)?)
+        self.key.apply(&pack.name, &pack.files, Source::Pack)?;
+        self.note_ours();
+        Ok(())
     }
 
     /// Puts a scheme in use that Windows already lists.
@@ -290,49 +296,70 @@ impl Library {
         } else {
             Source::UserScheme
         };
-        Ok(self.key.apply(&scheme.name, &scheme.files, source)?)
+        self.key.apply(&scheme.name, &scheme.files, source)?;
+        self.note_ours();
+        Ok(())
     }
 
     pub fn windows_default(&self) -> Result<(), LibError> {
         self.back_up()?;
-        Ok(self.key.windows_default()?)
+        self.key.windows_default()?;
+        self.note_ours();
+        Ok(())
     }
 
-    /// Puts back the cursors from before the first use. Without a use there is nothing to do.
+    /// Puts back the last cursors the user chose without us. Without a use there is nothing to do.
     pub fn restore_original(&self) -> Result<(), LibError> {
-        let bytes = match std::fs::read(self.backup()) {
+        let bytes = match std::fs::read(self.root.join(LATER)).or_else(|_| std::fs::read(self.root.join(FIRST))) {
             Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(()),
             r => r?,
         };
         let snapshot: Snapshot = serde_json::from_slice(&bytes).map_err(io::Error::from)?;
-        Ok(self.key.restore(&snapshot)?)
+        self.key.restore(&snapshot)?;
+        self.note_ours();
+        Ok(())
     }
 
-    fn backup(&self) -> PathBuf {
-        self.root.join("backup.json")
-    }
-
-    /// Keeps the user's own cursors, before the first change only.
+    /// Keeps the user's own cursors before a change: the first ones for ever, and the latest they chose since.
     fn back_up(&self) -> Result<(), LibError> {
-        if self.backup().exists() {
+        let now = self.key.snapshot()?;
+        if !self.root.join(FIRST).exists() {
+            return Ok(self.save_snapshot(FIRST, &now)?);
+        }
+        let known = |file| self.read_snapshot(file).as_ref() == Some(&now);
+        // (what we wrote ourselves is not the user's choice)
+        if uses(&now, &self.packs()) || known(OURS) || known(FIRST) || known(LATER) {
             return Ok(());
         }
+        Ok(self.save_snapshot(LATER, &now)?)
+    }
+
+    /// Remembers what is in use after a change of ours. Without it the next backup only keeps more than it has to.
+    fn note_ours(&self) {
+        if let Ok(now) = self.key.snapshot() {
+            let _ = self.save_snapshot(OURS, &now);
+        }
+    }
+
+    fn read_snapshot(&self, file: &str) -> Option<Snapshot> {
+        serde_json::from_slice(&std::fs::read(self.root.join(file)).ok()?).ok()
+    }
+
+    fn save_snapshot(&self, file: &str, snapshot: &Snapshot) -> io::Result<()> {
         // (written whole under another name first: half a backup would be worse than none)
-        let part = self.root.join("backup.json.part");
-        std::fs::write(
-            &part,
-            serde_json::to_vec_pretty(&self.key.snapshot()?).map_err(io::Error::from)?,
-        )?;
-        Ok(std::fs::rename(&part, self.backup())?)
+        let part = self.root.join(format!("{file}.part"));
+        std::fs::write(&part, serde_json::to_vec_pretty(snapshot)?)?;
+        std::fs::rename(&part, self.root.join(file))
     }
 
     pub fn remove(&self, id: &str) -> Result<(), LibError> {
-        let pack = self.get(id)?;
-        if self.active().as_deref() == Some(id) {
+        self.get(id)?;
+        let dir = self.packs().join(id);
+        // (one role is enough: its file is about to go)
+        if uses(&self.key.snapshot()?, &dir) {
             self.restore_original()?;
         }
-        let dir = self.packs().join(id);
-        self.key.remove_scheme(&pack.name, &dir)?;
+        self.key.remove_schemes_of(&dir)?;
         std::fs::remove_dir_all(dir)?;
         let mut settings = self.settings();
         for choice in [&mut settings.light, &mut settings.dark] {
@@ -342,6 +369,16 @@ impl Library {
             self.save_settings(&settings)?;
         }
         Ok(())
+    }
+
+    /// Turns the switching with the theme off. Says whether it was on.
+    pub fn stop_following(&self) -> io::Result<bool> {
+        let mut settings = self.settings();
+        let was = std::mem::take(&mut settings.follow_theme);
+        if was {
+            self.save_settings(&settings)?;
+        }
+        Ok(was)
     }
 
     /// The settings; a file that is missing or cannot be read means the default ones.
@@ -361,6 +398,15 @@ fn numbered(id: &str, name: &str, n: usize) -> (String, String) {
     } else {
         (format!("{id}-{n}"), format!("{name} ({n})"))
     }
+}
+
+/// Whether a role's file is in `dir`.
+fn uses(now: &Snapshot, dir: &Path) -> bool {
+    let dir = dir.to_string_lossy().to_lowercase();
+    let files = Role::ALL.into_iter().filter_map(|r| now.text(r.reg_name()));
+    files
+        .into_iter()
+        .any(|f| Path::new(&f.to_lowercase()).starts_with(&dir))
 }
 
 fn loads(cursor: &Path) -> bool {
@@ -607,6 +653,90 @@ mod tests {
                 .is_empty()
         );
         assert_eq!(s.packs_folder(), [".tmp-x"]);
+    }
+
+    #[test]
+    fn a_users_scheme_of_the_same_name_is_never_touched() {
+        let s = setup();
+        let line = r"C:\mine\arrow.cur,,,,,,,,,,,,,,,,";
+        let schemes = || s.key.raw().open("Schemes").unwrap();
+        windows_registry::CURRENT_USER
+            .create(format!(r"{}\Schemes", s.key.path()))
+            .unwrap()
+            .set_string("Mine", line)
+            .unwrap();
+        let p = s.lib.import(&s.found("mine")).unwrap();
+        s.lib.apply(&p.id).unwrap();
+        s.lib.apply(&p.id).unwrap();
+        assert_eq!(schemes().get_string("Mine").unwrap(), line);
+        assert_eq!(schemes().values().unwrap().count(), 2);
+        s.lib.remove(&p.id).unwrap();
+        assert_eq!(schemes().get_string("Mine").unwrap(), line);
+        assert_eq!(schemes().values().unwrap().count(), 1);
+    }
+
+    #[test]
+    fn cursors_chosen_later_are_the_ones_put_back() {
+        let s = setup();
+        let first = s.key.dump();
+        let p = s.lib.import(&s.found("A")).unwrap();
+        s.lib.apply(&p.id).unwrap();
+        s.lib.restore_original().unwrap();
+        assert_eq!(s.key.dump(), first);
+        // the user picks others in Mouse properties
+        let key = windows_registry::CURRENT_USER.create(s.key.path()).unwrap();
+        key.set_string("Arrow", r"C:\new\arrow.cur").unwrap();
+        let later = s.key.dump();
+        s.lib.apply(&p.id).unwrap();
+        s.lib.apply(&p.id).unwrap();
+        s.lib.remove(&p.id).unwrap();
+        assert_eq!(s.key.dump(), later);
+        // the very first ones are still kept
+        assert!(std::fs::read_to_string(s.lib.root().join("backup.json")).is_ok_and(|t| t.contains("values")));
+    }
+
+    #[test]
+    fn what_we_wrote_ourselves_is_not_the_users() {
+        let s = setup();
+        let first = s.key.dump();
+        let p = s.lib.import(&s.found("A")).unwrap();
+        s.lib.apply(&p.id).unwrap();
+        s.lib.windows_default().unwrap();
+        s.lib.apply(&p.id).unwrap();
+        s.lib.restore_original().unwrap();
+        assert_eq!(s.key.dump(), first);
+    }
+
+    #[test]
+    fn removing_a_pack_in_part_in_use_leaves_no_dead_path() {
+        let s = setup();
+        let first = s.key.dump();
+        let p = s.lib.import(&s.found("A")).unwrap();
+        s.lib.apply(&p.id).unwrap();
+        let key = windows_registry::CURRENT_USER.create(s.key.path()).unwrap();
+        key.set_string("Arrow", r"C:\other\arrow.cur").unwrap();
+        s.lib.remove(&p.id).unwrap();
+        assert_eq!(s.key.dump(), first);
+    }
+
+    #[test]
+    fn restoring_ends_the_switching() {
+        let s = setup();
+        assert!(!s.lib.stop_following().unwrap());
+        let on = Settings {
+            follow_theme: true,
+            light: Some("a".into()),
+            dark: None,
+        };
+        s.lib.save_settings(&on).unwrap();
+        assert!(s.lib.stop_following().unwrap());
+        assert_eq!(
+            s.lib.settings(),
+            Settings {
+                follow_theme: false,
+                ..on
+            }
+        );
     }
 
     #[test]

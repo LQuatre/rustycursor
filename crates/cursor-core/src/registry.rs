@@ -157,29 +157,57 @@ impl CursorKey {
 
     fn write(&self, name: &str, paths: &BTreeMap<Role, String>, source: Source) -> Result<(), RegError> {
         let before = self.snapshot()?;
-        let written = self.write_values(name, paths, source).and_then(|()| self.reload());
+        let mut listed = None;
+        let written = self
+            .write_values(name, paths, source, &mut listed)
+            .and_then(|()| self.reload());
         if written.is_err() {
+            if let Some(name) = listed {
+                let _ = self.schemes_key().and_then(|k| k.remove_value(name).map_err(win));
+            }
             // (the first error is the one worth telling)
             let _ = self.restore(&before);
         }
         written
     }
 
-    fn write_values(&self, name: &str, paths: &BTreeMap<Role, String>, source: Source) -> Result<(), RegError> {
+    /// `listed` receives the name of a scheme this adds to Windows' list.
+    fn write_values(
+        &self,
+        name: &str,
+        paths: &BTreeMap<Role, String>,
+        source: Source,
+        listed: &mut Option<String>,
+    ) -> Result<(), RegError> {
         let key = self.open()?;
         let of = |r: Role| paths.get(&r).map_or("", String::as_str);
+        let mut name = name.to_owned();
         if source == Source::Pack {
+            let schemes = self.schemes_key()?;
+            let folder = Path::new(of(Role::Arrow)).parent();
+            // (a scheme of that name that is not this pack's is the user's own: ours takes another name)
+            let mut names = (1..).map(|n| if n == 1 { name.clone() } else { format!("{name} ({n})") });
+            let free = names.find(|n| match schemes.get_string(n) {
+                Ok(line) => folder.is_some_and(|f| arrow_in(&line, f)),
+                Err(_) => schemes.get_type(n).is_err(),
+            });
+            name = free.expect("a free number exists");
+            if schemes.get_type(&name).is_err() {
+                *listed = Some(name.clone());
+            }
             let line = Role::ALL.map(of).join(",");
-            key.create("Schemes")
-                .and_then(|s| s.set_expand_string(name, line))
-                .map_err(win)?;
+            schemes.set_expand_string(&name, line).map_err(win)?;
         }
         for role in Role::ALL {
             key.set_expand_string(role.reg_name(), of(role)).map_err(win)?;
         }
-        key.set_string("", name).map_err(win)?;
+        key.set_string("", &name).map_err(win)?;
         key.set_u32(SCHEME_SOURCE, if source == Source::SystemScheme { 2 } else { 1 })
             .map_err(win)
+    }
+
+    fn schemes_key(&self) -> Result<Key, RegError> {
+        CURRENT_USER.create(format!(r"{}\Schemes", self.path)).map_err(win)
     }
 
     /// The user's schemes, then Windows'. One whose arrow is not on the disk is left out.
@@ -200,25 +228,19 @@ impl CursorKey {
         out
     }
 
-    /// Removes a pack's scheme, if its arrow is a file of `dir`: a user's scheme of the same name stays.
-    pub fn remove_scheme(&self, name: &str, dir: &Path) -> Result<(), RegError> {
-        let Ok(key) = CURRENT_USER
-            .options()
-            .read()
-            .write()
-            .open(format!(r"{}\Schemes", self.path))
-        else {
-            return Ok(());
-        };
-        let Ok(line) = key.get_string(name) else { return Ok(()) };
-        let ours = entries(&line)
-            .next()
-            .is_some_and(|(r, p)| r == Role::Arrow && Path::new(&expand(&p)).starts_with(dir));
-        if ours {
-            key.remove_value(name).map_err(win)
-        } else {
-            Ok(())
+    /// Removes the schemes whose arrow is a file of `dir`. A user's own stay, whatever their name.
+    pub fn remove_schemes_of(&self, dir: &Path) -> Result<(), RegError> {
+        let key = self.schemes_key()?;
+        let names: Vec<_> = key
+            .values()
+            .map_err(win)?
+            .filter(|(_, v)| String::try_from(v.clone()).is_ok_and(|line| arrow_in(&line, dir)))
+            .map(|(name, _)| name)
+            .collect();
+        for name in names {
+            key.remove_value(name).map_err(win)?;
         }
+        Ok(())
     }
 
     /// Makes Windows read the cursors again; a test key has nothing to read.
@@ -229,6 +251,13 @@ impl CursorKey {
         // SAFETY: this action takes no data. (With "update the profile" flags the call failed on a real PC.)
         unsafe { SystemParametersInfoW(SPI_SETCURSORS, 0, None, SYSTEM_PARAMETERS_INFO_UPDATE_FLAGS(0)) }.map_err(win)
     }
+}
+
+/// Whether a scheme line's arrow is a file of `dir`.
+fn arrow_in(line: &str, dir: &Path) -> bool {
+    entries(line)
+        .next()
+        .is_some_and(|(r, p)| r == Role::Arrow && Path::new(&expand(&p)).starts_with(dir))
 }
 
 /// The values this program writes. Everything else in the key is left alone.
@@ -284,6 +313,10 @@ pub(crate) mod tests {
 
         pub(crate) fn raw(&self) -> Key {
             CURRENT_USER.open(&self.1).unwrap()
+        }
+
+        pub(crate) fn path(&self) -> &str {
+            &self.1
         }
 
         /// Every value: name, type, bytes.
@@ -424,10 +457,10 @@ pub(crate) mod tests {
     fn only_a_packs_own_scheme_is_removed() {
         let (k, d) = (TestKey::new(), tempfile::tempdir().unwrap());
         k.0.apply("P", &pack(d.path(), &[]), Source::Pack).unwrap();
-        k.0.remove_scheme("P", Path::new(r"C:\elsewhere")).unwrap();
+        k.0.remove_schemes_of(Path::new(r"C:\elsewhere")).unwrap();
         assert!(k.raw().open("Schemes").unwrap().get_string("P").is_ok());
-        k.0.remove_scheme("P", d.path()).unwrap();
+        k.0.remove_schemes_of(d.path()).unwrap();
         assert!(k.raw().open("Schemes").unwrap().get_string("P").is_err());
-        k.0.remove_scheme("P", d.path()).unwrap();
+        k.0.remove_schemes_of(d.path()).unwrap();
     }
 }

@@ -1,21 +1,26 @@
 //! The window: what it knows, and the work it starts.
 
 mod gallery;
+mod import;
+mod settings;
 
 use std::collections::{HashMap, HashSet};
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use cursor_core::catalog::{self, Catalog, Family, Origin, Variant};
-use cursor_core::library::{Installed, LibError, Library};
+use cursor_core::library::{Installed, LibError, Library, Settings};
 use cursor_core::registry::Scheme;
-use gpui_kit::component::{Theme, TitleBar, v_flex};
+use gpui_kit::component::{ActiveTheme as _, Theme, TitleBar, v_flex};
 use gpui_kit::*;
 
 use crate::cards::Active;
 use crate::i18n::{self, Key, Lang};
+use crate::import_model::ImportModel;
 use crate::preview::Picture;
+use crate::watch;
 
 /// Where the public list is.
 const CATALOG_URL: &str = "https://raw.githubusercontent.com/LQuatre/rustycursor/main/packs.json";
@@ -23,6 +28,7 @@ const CATALOG_URL: &str = "https://raw.githubusercontent.com/LQuatre/rustycursor
 /// What a running piece of work belongs to: a card's key, or the window itself.
 type Place = String;
 const WINDOW: &str = "";
+const IMPORT: &str = "import";
 
 pub struct Main {
     lang: Lang,
@@ -34,6 +40,9 @@ pub struct Main {
     packs: Vec<Installed>,
     schemes: Vec<Scheme>,
     active: Active,
+    settings: Settings,
+    /// The import screen, when it is shown.
+    import: Option<ImportModel>,
     /// The variant picked on a family's card, by family id.
     chosen: HashMap<String, usize>,
     /// Work under way, with the bytes that have arrived.
@@ -44,7 +53,7 @@ pub struct Main {
 }
 
 impl Main {
-    pub fn new(lib: Library, lang: Lang, window: &mut Window, cx: &mut Context<Self>) -> Self {
+    pub fn new(lib: Library, lang: Lang, import: Option<PathBuf>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         Theme::sync_system_appearance(Some(window), cx);
         let _appearance = cx.observe_window_appearance(window, |_, window, cx| {
             Theme::sync_system_appearance(Some(window), cx);
@@ -58,6 +67,8 @@ impl Main {
             packs: Vec::new(),
             schemes: Vec::new(),
             active: Active::Unknown,
+            settings: Settings::default(),
+            import: None,
             chosen: HashMap::new(),
             busy: HashMap::new(),
             errors: HashMap::new(),
@@ -67,6 +78,12 @@ impl Main {
         };
         main.refresh();
         main.read_catalog(cx);
+        if let Some(path) = import {
+            main.open_import(path, cx);
+        }
+        if main.settings.follow_theme {
+            main.run(WINDOW, cx, |lib, _| Ok(watch::keep_current(lib)?));
+        }
         main
     }
 
@@ -92,6 +109,7 @@ impl Main {
     /// Reads again what is installed and in use.
     fn refresh(&mut self) {
         self.packs = self.lib.list();
+        self.settings = self.lib.settings();
         let ours = self.lib.root().join("packs");
         self.schemes = self.lib.key().schemes();
         // (our packs are listed as schemes too: they have their own cards)
@@ -129,8 +147,12 @@ impl Main {
             let result = done.await;
             this.update(cx, |this, cx| {
                 this.busy.remove(&place);
-                if let Err(e) = result {
-                    this.errors.insert(place, i18n::error(this.lang, &e));
+                match result {
+                    Err(e) => {
+                        this.errors.insert(place, i18n::error(this.lang, &e));
+                    }
+                    Ok(()) if place == IMPORT => this.import = None,
+                    Ok(()) => {}
                 }
                 this.refresh();
                 cx.notify();
@@ -182,11 +204,20 @@ fn image(p: Picture) -> Option<Arc<RenderImage>> {
 }
 
 impl Render for Main {
-    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        let _ = window;
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let page = match self.import {
+            Some(_) => self.import_screen(cx).into_any_element(),
+            None => self.gallery(cx).into_any_element(),
+        };
         v_flex()
             .size_full()
+            .drag_over::<ExternalPaths>(|style, _, _, cx| style.bg(cx.theme().drop_target))
+            .on_drop(cx.listener(|this, dropped: &ExternalPaths, _, cx| {
+                if let Some(path) = dropped.paths().first() {
+                    this.open_import(path.clone(), cx);
+                }
+            }))
             .child(TitleBar::new().child("rustycursor"))
-            .child(self.gallery(cx))
+            .child(page)
     }
 }

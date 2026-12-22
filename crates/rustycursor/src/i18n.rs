@@ -4,6 +4,7 @@ use cursor_core::archive::ArchiveError;
 use cursor_core::download::DownloadError;
 use cursor_core::library::LibError;
 use cursor_core::registry::RegError;
+use cursor_core::role::Role;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Lang {
@@ -43,6 +44,18 @@ pub enum Key {
     OfWindows,
     LinkHint,
     Offline,
+    ImportZip,
+    ImportFolder,
+    ImportTitle,
+    Cancel,
+    NeedsArrow,
+    NoFile,
+    FollowTheme,
+    PackForLight,
+    PackForDark,
+    NotChosen,
+    NoPackYet,
+    DropHere,
 }
 
 pub fn t(lang: Lang, key: Key) -> &'static str {
@@ -72,6 +85,51 @@ pub fn t(lang: Lang, key: Key) -> &'static str {
             "No connection: showing the last known list.",
             "Pas de connexion : dernière liste connue.",
         ),
+        Key::ImportZip => ("A .zip file…", "Un fichier .zip…"),
+        Key::ImportFolder => ("A folder…", "Un dossier…"),
+        Key::ImportTitle => ("Check the cursors", "Vérifie les curseurs"),
+        Key::Cancel => ("Cancel", "Annuler"),
+        Key::NeedsArrow => ("Choose a file for the arrow.", "Choisis un fichier pour la flèche."),
+        Key::NoFile => ("None", "Aucun"),
+        Key::FollowTheme => (
+            "Follow Windows' light and dark theme",
+            "Suivre le thème clair ou sombre de Windows",
+        ),
+        Key::PackForLight => ("Light", "Clair"),
+        Key::PackForDark => ("Dark", "Sombre"),
+        Key::NotChosen => ("choose", "à choisir"),
+        Key::NoPackYet => ("Install a pack first.", "Installe d'abord un pack."),
+        Key::DropHere => (
+            "Drop a zip or a folder to import it",
+            "Dépose un zip ou un dossier pour l'importer",
+        ),
+    };
+    match lang {
+        Lang::En => en,
+        Lang::Fr => fr,
+    }
+}
+
+/// What a cursor is for.
+pub fn role(lang: Lang, role: Role) -> &'static str {
+    let (en, fr) = match role {
+        Role::Arrow => ("Arrow", "Flèche"),
+        Role::Help => ("Help", "Aide"),
+        Role::AppStarting => ("Working in the background", "Travail en arrière-plan"),
+        Role::Wait => ("Busy", "Occupé"),
+        Role::Crosshair => ("Precision", "Précision"),
+        Role::IBeam => ("Text", "Texte"),
+        Role::NWPen => ("Handwriting", "Écriture manuscrite"),
+        Role::No => ("Unavailable", "Non disponible"),
+        Role::SizeNS => ("Resize, vertical", "Redimensionner, vertical"),
+        Role::SizeWE => ("Resize, horizontal", "Redimensionner, horizontal"),
+        Role::SizeNWSE => ("Resize, diagonal 1", "Redimensionner, diagonale 1"),
+        Role::SizeNESW => ("Resize, diagonal 2", "Redimensionner, diagonale 2"),
+        Role::SizeAll => ("Move", "Déplacer"),
+        Role::UpArrow => ("Alternate", "Autre sélection"),
+        Role::Hand => ("Link", "Lien"),
+        Role::Pin => ("Location", "Lieu"),
+        Role::Person => ("Person", "Personne"),
     };
     match lang {
         Lang::En => en,

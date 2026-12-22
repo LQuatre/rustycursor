@@ -90,8 +90,14 @@ impl Library {
         PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_default()).join("rustycursor")
     }
 
+    /// The library beside a window that may be at work: unlike [`Library::open`] it changes nothing.
+    pub fn attach(root: PathBuf, key: CursorKey) -> Library {
+        Library { root, key }
+    }
+
+    /// Makes the folders and clears unfinished work.
     pub fn open(root: PathBuf, key: CursorKey) -> io::Result<Library> {
-        let lib = Library { root, key };
+        let lib = Library::attach(root, key);
         std::fs::create_dir_all(lib.packs())?;
         for entry in std::fs::read_dir(lib.packs())?.flatten() {
             if entry.file_name().to_string_lossy().starts_with(UNFINISHED) {
@@ -588,6 +594,19 @@ mod tests {
         assert_eq!(s.lib.settings(), Settings::default());
         std::fs::write(s.dir.path().join("data").join("settings.json"), "{").unwrap();
         assert!(!s.lib.settings().follow_theme);
+    }
+
+    #[test]
+    fn the_watcher_leaves_unfinished_work_alone() {
+        let s = setup();
+        let packs = s.dir.path().join("data").join("packs");
+        std::fs::create_dir(packs.join(".tmp-x")).unwrap();
+        assert!(
+            Library::attach(s.dir.path().join("data"), s.key.0.clone())
+                .list()
+                .is_empty()
+        );
+        assert_eq!(s.packs_folder(), [".tmp-x"]);
     }
 
     #[test]

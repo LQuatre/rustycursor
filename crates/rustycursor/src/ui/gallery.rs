@@ -24,6 +24,7 @@ impl Main {
             .flex_1()
             .min_h_0()
             .child(self.header(cx))
+            .child(self.theme_strip(cx))
             .children(self.errors.get(WINDOW).map(|e| {
                 div()
                     .px_4()
@@ -77,7 +78,7 @@ impl Main {
                     .child(div().text_lg().font_weight(FontWeight::SEMIBOLD).truncate().child(name)),
             )
             .child(
-                h_flex().flex_none().gap_2().child(
+                h_flex().flex_none().gap_2().child(self.import_button(cx)).child(
                     Button::new("restore")
                         .outline()
                         .label(self.t(Key::Restore))
@@ -94,6 +95,24 @@ impl Main {
                         }),
                 ),
             )
+    }
+
+    fn import_button(&self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
+        let (zip, folder, main) = (self.t(Key::ImportZip), self.t(Key::ImportFolder), cx.entity());
+        Button::new("import")
+            .outline()
+            .label(self.t(Key::Import))
+            .tooltip(self.t(Key::DropHere))
+            .dropdown_caret(true)
+            .dropdown_menu(move |menu, _, _| {
+                let (a, b) = (main.clone(), main.clone());
+                menu.item(PopupMenuItem::new(zip).on_click(move |_, _, cx| {
+                    a.update(cx, |this, cx| this.pick_import(false, cx));
+                }))
+                .item(PopupMenuItem::new(folder).on_click(move |_, _, cx| {
+                    b.update(cx, |this, cx| this.pick_import(true, cx));
+                }))
+            })
     }
 
     fn card(&mut self, card: Card, cx: &mut Context<Self>) -> impl IntoElement + use<> {

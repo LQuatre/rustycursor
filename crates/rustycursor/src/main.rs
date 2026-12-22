@@ -2,8 +2,10 @@
 
 mod cards;
 mod i18n;
+mod import_model;
 mod preview;
 mod ui;
+mod watch;
 
 use cursor_core::{library::Library, registry::CursorKey};
 use gpui_kit::component::TitleBar;
@@ -21,9 +23,14 @@ fn language() -> i18n::Lang {
 }
 
 fn main() {
-    let lang = language();
     // another data folder, for tests
     let root = std::env::var_os("RUSTYCURSOR_DATA").map_or_else(Library::default_root, Into::into);
+    if std::env::args().any(|a| a == "--watch") {
+        return watch::run(&Library::attach(root, CursorKey::real()));
+    }
+    // a zip or a folder to import: "Open with", or a drop on the program's icon
+    let import = std::env::args_os().nth(1).map(std::path::PathBuf::from);
+    let lang = language();
     let lib = Library::open(root, CursorKey::real()).expect("the data folder can be made");
     gpui_kit::application()
         .with_assets(gpui_kit::assets::AllAssets)
@@ -45,7 +52,7 @@ fn main() {
                 ..base
             };
             let opening = gpui_kit::open_window(options, cx, move |window, cx| {
-                cx.new(|cx| ui::Main::new(lib, lang, window, cx))
+                cx.new(|cx| ui::Main::new(lib, lang, import, window, cx))
             });
             cx.spawn(async move |cx| {
                 opening.await.expect("the window opens");

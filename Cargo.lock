@@ -5819,7 +5819,9 @@ dependencies = [
  "cursor-core",
  "embed-resource",
  "gpui-kit",
+ "tempfile",
  "windows",
+ "windows-registry",
 ]
 
 [[package]]

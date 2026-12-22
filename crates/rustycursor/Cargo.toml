@@ -1,0 +1,15 @@
+[package]
+name = "rustycursor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Cursor packs for Windows: a rustyfiles add-on"
+
+[dependencies]
+cursor-core = { path = "../cursor-core" }
+gpui-kit = "=1.0.0"
+windows = { version = "0.62", features = ["Win32_Globalization"] }
+
+[build-dependencies]
+embed-resource = "3"

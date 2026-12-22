@@ -1,0 +1,56 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod cards;
+mod i18n;
+mod preview;
+mod ui;
+
+use cursor_core::{library::Library, registry::CursorKey};
+use gpui_kit::component::TitleBar;
+use gpui_kit::*;
+use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName};
+
+/// The language of Windows' own interface.
+fn language() -> i18n::Lang {
+    let mut name = [0; 85];
+    // SAFETY: the buffer has the longest length a locale name can have (LOCALE_NAME_MAX_LENGTH).
+    let len = unsafe { LCIDToLocaleName(u32::from(GetUserDefaultUILanguage()), Some(&mut name), 0) };
+    i18n::Lang::from_locale(&String::from_utf16_lossy(
+        &name[..usize::try_from(len).unwrap_or(0).saturating_sub(1)],
+    ))
+}
+
+fn main() {
+    let lang = language();
+    // another data folder, for tests
+    let root = std::env::var_os("RUSTYCURSOR_DATA").map_or_else(Library::default_root, Into::into);
+    let lib = Library::open(root, CursorKey::real()).expect("the data folder can be made");
+    gpui_kit::application()
+        .with_assets(gpui_kit::assets::AllAssets)
+        .run(move |cx| {
+            gpui_kit::init(cx);
+            cx.on_window_closed(|cx, _| cx.quit()).detach();
+            let base = TitleBar::window_options();
+            let options = WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(Bounds::centered(
+                    None,
+                    size(px(864.), px(680.)),
+                    cx,
+                ))),
+                window_min_size: Some(size(px(560.), px(420.))),
+                titlebar: base.titlebar.map(|t| TitlebarOptions {
+                    title: Some("rustycursor".into()),
+                    ..t
+                }),
+                ..base
+            };
+            let opening = gpui_kit::open_window(options, cx, move |window, cx| {
+                cx.new(|cx| ui::Main::new(lib, lang, window, cx))
+            });
+            cx.spawn(async move |cx| {
+                opening.await.expect("the window opens");
+                cx.update(|cx| cx.activate(true));
+            })
+            .detach();
+        });
+}

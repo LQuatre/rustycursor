@@ -1,0 +1,192 @@
+//! The window: what it knows, and the work it starts.
+
+mod gallery;
+
+use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+
+use cursor_core::catalog::{self, Catalog, Family, Origin, Variant};
+use cursor_core::library::{Installed, LibError, Library};
+use cursor_core::registry::Scheme;
+use gpui_kit::component::{Theme, TitleBar, v_flex};
+use gpui_kit::*;
+
+use crate::cards::Active;
+use crate::i18n::{self, Key, Lang};
+use crate::preview::Picture;
+
+/// Where the public list is.
+const CATALOG_URL: &str = "https://raw.githubusercontent.com/LQuatre/rustycursor/main/packs.json";
+
+/// What a running piece of work belongs to: a card's key, or the window itself.
+type Place = String;
+const WINDOW: &str = "";
+
+pub struct Main {
+    lang: Lang,
+    lib: Library,
+    /// One change to the cursors at a time.
+    turn: Arc<Mutex<()>>,
+    catalog: Catalog,
+    origin: Origin,
+    packs: Vec<Installed>,
+    schemes: Vec<Scheme>,
+    active: Active,
+    /// The variant picked on a family's card, by family id.
+    chosen: HashMap<String, usize>,
+    /// Work under way, with the bytes that have arrived.
+    busy: HashMap<Place, Arc<AtomicU64>>,
+    errors: HashMap<Place, String>,
+    pictures: HashMap<String, Option<Arc<RenderImage>>>,
+    _appearance: Subscription,
+}
+
+impl Main {
+    pub fn new(lib: Library, lang: Lang, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        Theme::sync_system_appearance(Some(window), cx);
+        let _appearance = cx.observe_window_appearance(window, |_, window, cx| {
+            Theme::sync_system_appearance(Some(window), cx);
+            cx.notify();
+        });
+        let mut main = Main {
+            lang,
+            turn: Arc::default(),
+            catalog: Catalog::built_in(),
+            origin: Origin::Online,
+            packs: Vec::new(),
+            schemes: Vec::new(),
+            active: Active::Unknown,
+            chosen: HashMap::new(),
+            busy: HashMap::new(),
+            errors: HashMap::new(),
+            pictures: HashMap::new(),
+            _appearance,
+            lib,
+        };
+        main.refresh();
+        main.read_catalog(cx);
+        main
+    }
+
+    fn t(&self, key: Key) -> &'static str {
+        i18n::t(self.lang, key)
+    }
+
+    /// The built-in list shows at once; the one on the web replaces it when it has come.
+    fn read_catalog(&mut self, cx: &mut Context<Self>) {
+        let cache = self.lib.root().join("packs.json");
+        let read = cx.background_spawn(async move { catalog::load(CATALOG_URL, &cache) });
+        cx.spawn(async move |this, cx| {
+            let (catalog, origin) = read.await;
+            this.update(cx, |this, cx| {
+                (this.catalog, this.origin) = (catalog, origin);
+                this.refresh();
+                cx.notify();
+            })
+        })
+        .detach();
+    }
+
+    /// Reads again what is installed and in use.
+    fn refresh(&mut self) {
+        self.packs = self.lib.list();
+        let ours = self.lib.root().join("packs");
+        self.schemes = self.lib.key().schemes();
+        // (our packs are listed as schemes too: they have their own cards)
+        self.schemes.retain(|s| !s.files.values().any(|p| p.starts_with(&ours)));
+        let mut seen = HashSet::new();
+        self.schemes.retain(|s| seen.insert(s.name.clone()));
+        self.active = match (self.lib.active(), self.lib.key().active_name()) {
+            (Some(id), _) => Active::Pack(id),
+            (None, Some(name)) if self.schemes.iter().any(|s| s.name == name) => Active::Scheme(name),
+            _ => Active::Unknown,
+        };
+        self.pictures.clear();
+    }
+
+    /// Runs `work` off the interface thread. A second click while it runs is ignored.
+    fn run(
+        &mut self,
+        place: &str,
+        cx: &mut Context<Self>,
+        work: impl FnOnce(&Library, &AtomicU64) -> Result<(), LibError> + Send + 'static,
+    ) {
+        if self.busy.contains_key(place) {
+            return;
+        }
+        let place = place.to_owned();
+        let arrived = Arc::new(AtomicU64::new(0));
+        self.errors.clear();
+        self.busy.insert(place.clone(), arrived.clone());
+        let (lib, turn) = (self.lib.clone(), self.turn.clone());
+        let done = cx.background_spawn(async move {
+            let _turn = turn.lock().unwrap_or_else(|e| e.into_inner());
+            work(&lib, &arrived)
+        });
+        cx.spawn(async move |this, cx| {
+            let result = done.await;
+            this.update(cx, |this, cx| {
+                this.busy.remove(&place);
+                if let Err(e) = result {
+                    this.errors.insert(place, i18n::error(this.lang, &e));
+                }
+                this.refresh();
+                cx.notify();
+            })
+        })
+        .detach();
+        self.follow_progress(cx);
+        cx.notify();
+    }
+
+    /// Draws the window again while work is under way, for its progress.
+    fn follow_progress(&self, cx: &mut Context<Self>) {
+        cx.spawn(async move |this, cx| {
+            loop {
+                cx.background_executor().timer(Duration::from_millis(150)).await;
+                let more = this.update(cx, |this, cx| {
+                    cx.notify();
+                    !this.busy.is_empty()
+                });
+                if !matches!(more, Ok(true)) {
+                    break;
+                }
+            }
+        })
+        .detach();
+    }
+
+    fn install(&mut self, place: &str, family: Family, variant: Variant, cx: &mut Context<Self>) {
+        self.run(place, cx, move |lib, arrived| {
+            let pack = lib.install(&family, &variant, &|n| arrived.store(n, Ordering::Relaxed))?;
+            lib.apply(&pack.id)
+        });
+    }
+
+    /// A card's picture, drawn once.
+    fn picture(&mut self, key: String, draw: impl FnOnce() -> Option<Picture>) -> Option<Arc<RenderImage>> {
+        self.pictures
+            .entry(key)
+            .or_insert_with(|| draw().and_then(image))
+            .clone()
+    }
+}
+
+fn image(p: Picture) -> Option<Arc<RenderImage>> {
+    let mut bgra = p.rgba;
+    bgra.as_chunks_mut::<4>().0.iter_mut().for_each(|c| c.swap(0, 2));
+    let frame = ImageFrame::from_bgra(p.width, p.height, bgra, Duration::ZERO).ok()?;
+    Some(Arc::new(RenderImage::from_frames([frame])))
+}
+
+impl Render for Main {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let _ = window;
+        v_flex()
+            .size_full()
+            .child(TitleBar::new().child("rustycursor"))
+            .child(self.gallery(cx))
+    }
+}

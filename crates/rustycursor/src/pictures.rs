@@ -3,7 +3,7 @@
 use std::path::Path;
 
 use cursor_core::download;
-use cursor_core::preview::{CELL, Picture, SHOWN};
+use cursor_core::preview::{CELL, COLUMNS, MAX_BUSY, Picture, Preview, sheet_height};
 
 // `BUILT_IN: &[(&str, &[u8])]`, by id: the files of previews/
 include!(concat!(env!("OUT_DIR"), "/previews.rs"));
@@ -15,7 +15,7 @@ pub fn built_in(id: &str) -> Option<&'static [u8]> {
 }
 
 /// The picture at `url`, kept in `folder` once it has come. Blocking.
-pub fn from_web(id: &str, url: &str, folder: &Path) -> Option<Picture> {
+pub fn from_web(id: &str, url: &str, folder: &Path) -> Option<Preview> {
     let kept = folder.join(format!("{id}.png"));
     if let Some(p) = std::fs::read(&kept).ok().and_then(|b| decode(&b)) {
         return Some(p);
@@ -28,35 +28,42 @@ pub fn from_web(id: &str, url: &str, folder: &Path) -> Option<Picture> {
     Some(picture)
 }
 
-pub fn decode(bytes: &[u8]) -> Option<Picture> {
+/// Reads a sheet, as `examples/previews.rs` writes it. Its text says how many busy pictures it has, and the arrow's point.
+pub fn decode(bytes: &[u8]) -> Option<Preview> {
     let mut reader = png::Decoder::new(std::io::Cursor::new(bytes)).read_info().ok()?;
     let (width, height) = (reader.info().width, reader.info().height);
     let rgba = (png::ColorType::Rgba, png::BitDepth::Eight);
     // (the size is checked before memory is taken for it)
-    if (width, height) != (CELL * SHOWN.len() as u32, CELL) || reader.output_color_type() != rgba {
+    if width != COLUMNS * CELL || height > sheet_height(MAX_BUSY) || reader.output_color_type() != rgba {
         return None;
     }
+    let texts = &reader.info().uncompressed_latin1_text;
+    let text = &texts.iter().find(|t| t.keyword == "rustycursor")?.text;
+    let numbers: Vec<u32> = text.split(' ').map(|n| n.parse().ok()).collect::<Option<_>>()?;
+    let [busy, x, y] = numbers[..] else { return None };
     let mut pixels = vec![0; (width * height * 4) as usize];
     reader.next_frame(&mut pixels).ok()?;
-    Some(Picture {
+    let sheet = Picture {
         width,
         height,
         rgba: pixels,
-    })
+    };
+    Preview::from_sheet(&sheet, busy as usize, (x, y))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use cursor_core::catalog::Catalog;
-    use cursor_core::preview::{CELL, SHOWN};
 
     #[test]
     fn every_listed_pack_has_a_built_in_picture() {
         for v in Catalog::built_in().families.iter().flat_map(|f| &f.variants) {
             let p = decode(built_in(&v.id).unwrap_or_else(|| panic!("no picture for {}", v.id))).unwrap();
-            assert_eq!((p.width, p.height), (CELL * SHOWN.len() as u32, CELL), "{}", v.id);
-            assert!(p.rgba.iter().skip(3).step_by(4).any(|a| *a > 200), "{}", v.id);
+            assert!(p.arrow().is_some(), "{}", v.id);
+            assert!(p.busy.len() > 1, "{}", v.id);
+            // (a left arrow clicks at its top left, a right one at its top right; Google's is a dot)
+            assert!(p.hotspot.1 < CELL * 2 / 3, "{} {:?}", v.id, p.hotspot);
         }
         assert!(built_in("nothing").is_none());
     }

@@ -11,11 +11,14 @@ use gpui_kit::component::{ActiveTheme as _, Disableable as _, Sizable as _, h_fl
 use gpui_kit::prelude::*;
 use gpui_kit::*;
 
-use super::{Main, WINDOW};
+use super::{Main, Pictures, WINDOW};
 use crate::cards::{self, Active, Card, CardState, Kind};
 use crate::i18n::Key;
 use crate::pictures;
-use cursor_core::preview;
+use cursor_core::preview::{self, BUSY, COLUMNS, ROWS};
+
+/// The size a cursor is shown at on a card.
+const SHOWN: f32 = 56.;
 
 impl Main {
     pub(super) fn gallery(&mut self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
@@ -120,11 +123,11 @@ impl Main {
         let picture = match card.kind {
             Kind::Family { pack: Some(p), .. } | Kind::Pack(p) => {
                 let pack = self.packs[p].clone();
-                self.picture(format!("pack:{}", pack.id), || preview::strip(&pack.files))
+                self.picture(format!("pack:{}", pack.id), || preview::draw(&pack.files))
             }
             Kind::Scheme(s) => {
                 let scheme = self.schemes[s].clone();
-                self.picture(format!("scheme:{}", scheme.name), || preview::strip(&scheme.files))
+                self.picture(format!("scheme:{}", scheme.name), || preview::draw(&scheme.files))
             }
             Kind::Family {
                 family,
@@ -159,8 +162,12 @@ impl Main {
         let id = |what: &str| SharedString::from(format!("{what}:{}", card.key));
         v_flex()
             .id(id("card"))
+            .on_hover(cx.listener({
+                let (key, picture) = (card.key.clone(), picture.clone());
+                move |this, over: &bool, window, _| this.hover(&key, *over, picture.as_deref(), window)
+            }))
             .w(px(256.))
-            .h(px(208.))
+            .h(px(280.))
             .p_3()
             .gap_2()
             .rounded_lg()
@@ -168,12 +175,12 @@ impl Main {
             .border_color(if active { cx.theme().primary } else { cx.theme().border })
             .child(
                 h_flex()
-                    .h(px(56.))
+                    .h(px(SHOWN * ROWS as f32 + 16.))
                     .flex_none()
                     .justify_center()
                     .rounded_md()
                     .bg(cx.theme().muted)
-                    .children(picture.map(|p| img(p).w(px(192.)).h(px(32.)))),
+                    .children(picture.as_ref().map(|p| self.moving(&card.key, p))),
             )
             .child(
                 h_flex()
@@ -212,6 +219,26 @@ impl Main {
             })
             .child(div().flex_1())
             .child(self.actions(&card, cx))
+    }
+
+    /// A pack's cursors, with the busy one turning.
+    fn moving(&self, card: &str, pictures: &Pictures) -> impl IntoElement + use<> {
+        let still = self.calm && self.trial.as_deref() != Some(card);
+        let step = if still { 0 } else { self.tick };
+        let busy = (!pictures.busy.is_empty()).then(|| pictures.busy[step % pictures.busy.len()].clone());
+        let place = |n: u32| px(n as f32 * SHOWN);
+        div()
+            .relative()
+            .w(place(COLUMNS))
+            .h(place(ROWS))
+            .child(img(pictures.grid.clone()).size_full())
+            .children(busy.map(|b| {
+                img(b)
+                    .absolute()
+                    .left(place(BUSY % COLUMNS))
+                    .top(place(BUSY / COLUMNS))
+                    .size(px(SHOWN))
+            }))
     }
 
     /// The choice of a family's variant.

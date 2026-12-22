@@ -4,6 +4,7 @@ mod cards;
 mod i18n;
 mod import_model;
 mod pictures;
+mod trial;
 mod ui;
 mod watch;
 

@@ -1,5 +1,7 @@
+pub mod ani;
 pub mod archive;
 pub mod catalog;
+pub mod cursor;
 pub mod download;
 pub mod inf;
 pub mod library;

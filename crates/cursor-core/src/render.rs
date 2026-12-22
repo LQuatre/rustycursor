@@ -7,7 +7,8 @@ use windows::Win32::Graphics::Gdi::{
     HGDIOBJ, SelectObject,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    DI_NORMAL, DestroyCursor, DrawIconEx, HCURSOR, HICON, IMAGE_CURSOR, LR_LOADFROMFILE, LoadCursorW, LoadImageW,
+    DI_NORMAL, DestroyCursor, DrawIconEx, GetIconInfo, HCURSOR, HICON, ICONINFO, IMAGE_CURSOR, LR_LOADFROMFILE,
+    LoadCursorW, LoadImageW,
 };
 use windows::core::{HSTRING, PCWSTR};
 
@@ -15,15 +16,42 @@ use crate::role::Role;
 
 /// A cursor file's picture (an animation's first), `size` x `size`, as RGBA bytes. `None` if Windows does not read it.
 pub fn render_file(path: &Path, size: u32) -> Option<Vec<u8>> {
+    render_steps(path, size, &[0])?.pop()
+}
+
+/// The pictures of an animation's `steps`, each as `render_file` gives it.
+pub fn render_steps(path: &Path, size: u32, steps: &[u32]) -> Option<Vec<Vec<u8>>> {
+    with_file(path, size, |cursor| {
+        steps.iter().map(|step| render(cursor, size, *step)).collect()
+    })
+}
+
+/// The point of the cursor that clicks, when it is drawn `size` x `size`.
+pub fn hotspot(path: &Path, size: u32) -> Option<(u32, u32)> {
+    with_file(path, size, hotspot_of)
+}
+
+fn with_file<T>(path: &Path, size: u32, read: impl FnOnce(HCURSOR) -> Option<T>) -> Option<T> {
     let side = size as i32;
-    // SAFETY: the path is a valid string, and the cursor made from it is destroyed below, after its last use.
+    // SAFETY: the path is a valid string, and the cursor made from it is destroyed here, after its last use.
     unsafe {
         let image = LoadImageW(None, &HSTRING::from(path), IMAGE_CURSOR, side, side, LR_LOADFROMFILE).ok()?;
         let cursor = HCURSOR(image.0);
-        let picture = render(cursor, size);
+        let out = read(cursor);
         let _ = DestroyCursor(cursor);
-        picture
+        out
     }
+}
+
+pub(crate) fn hotspot_of(cursor: HCURSOR) -> Option<(u32, u32)> {
+    let mut info = ICONINFO::default();
+    // SAFETY: `info` lives through the call; the two bitmaps it receives are ours to delete.
+    unsafe {
+        GetIconInfo(HICON(cursor.0), &mut info).ok()?;
+        let _ = DeleteObject(HGDIOBJ(info.hbmMask.0));
+        let _ = DeleteObject(HGDIOBJ(info.hbmColor.0));
+    }
+    Some((info.xHotspot, info.yHotspot))
 }
 
 /// The picture of the cursor Windows shows now for `role`, 32 x 32.
@@ -48,12 +76,12 @@ pub fn render_in_use(role: Role) -> Option<Vec<u8>> {
         Role::Person => 32672,
     };
     // SAFETY: a system cursor's number in place of a name; a shared cursor is not destroyed.
-    unsafe { render(LoadCursorW(None, PCWSTR(id as usize as *const u16)).ok()?, 32) }
+    unsafe { render(LoadCursorW(None, PCWSTR(id as usize as *const u16)).ok()?, 32, 0) }
 }
 
 /// Draws the cursor on black and on white: where the two differ it is clear.
-fn render(cursor: HCURSOR, size: u32) -> Option<Vec<u8>> {
-    let (black, white) = (draw(cursor, size, 0x00)?, draw(cursor, size, 0xFF)?);
+pub(crate) fn render(cursor: HCURSOR, size: u32, step: u32) -> Option<Vec<u8>> {
+    let (black, white) = (draw(cursor, size, step, 0x00)?, draw(cursor, size, step, 0xFF)?);
     let mut out = Vec::with_capacity(black.len());
     for (b, w) in black.as_chunks::<4>().0.iter().zip(white.as_chunks::<4>().0) {
         let clear = (0..3).map(|i| w[i].saturating_sub(b[i])).max().unwrap_or(0);
@@ -71,7 +99,7 @@ fn render(cursor: HCURSOR, size: u32) -> Option<Vec<u8>> {
     Some(out)
 }
 
-fn draw(cursor: HCURSOR, size: u32, background: u8) -> Option<Vec<u8>> {
+fn draw(cursor: HCURSOR, size: u32, step: u32, background: u8) -> Option<Vec<u8>> {
     let side = size as i32;
     let info = BITMAPINFO {
         bmiHeader: BITMAPINFOHEADER {
@@ -93,7 +121,7 @@ fn draw(cursor: HCURSOR, size: u32, background: u8) -> Option<Vec<u8>> {
         let picture = bitmap.ok().and_then(|bitmap| {
             let old = SelectObject(dc, HGDIOBJ(bitmap.0));
             std::ptr::write_bytes(bits.cast::<u8>(), background, len);
-            let drawn = DrawIconEx(dc, 0, 0, HICON(cursor.0), side, side, 0, None, DI_NORMAL).is_ok();
+            let drawn = DrawIconEx(dc, 0, 0, HICON(cursor.0), side, side, step, None, DI_NORMAL).is_ok();
             let picture = drawn.then(|| std::slice::from_raw_parts(bits.cast::<u8>(), len).to_vec());
             SelectObject(dc, old);
             let _ = DeleteObject(HGDIOBJ(bitmap.0));
@@ -132,6 +160,29 @@ mod tests {
         let solid: Vec<_> = rgba.as_chunks::<4>().0.iter().filter(|p| p[3] > 230).collect();
         assert!(solid.iter().any(|p| p[..3] == [255, 255, 255]));
         assert!(solid.iter().any(|p| p[..3].iter().all(|c| *c < 60)));
+    }
+
+    #[test]
+    fn the_steps_of_an_animation_differ() {
+        let steps = render_steps(&windows("aero_busy.ani"), 32, &[0, 4, 0]).unwrap();
+        assert_eq!(steps.len(), 3);
+        assert_eq!(steps[0], steps[2]);
+        assert_ne!(steps[0], steps[1]);
+    }
+
+    #[test]
+    fn the_click_point_follows_the_size() {
+        assert_eq!(hotspot(&windows("aero_arrow.cur"), 32), Some((0, 0)));
+        let (small, large) = (
+            hotspot(&windows("aero_move.cur"), 32),
+            hotspot(&windows("aero_move.cur"), 64),
+        );
+        let (small, large) = (small.unwrap(), large.unwrap());
+        assert!(
+            small.0 > 4 && large.0 >= small.0 * 2 - 2 && large.0 <= small.0 * 2 + 2,
+            "{small:?} {large:?}"
+        );
+        assert_eq!(hotspot(&windows("nothing.cur"), 32), None);
     }
 
     #[test]

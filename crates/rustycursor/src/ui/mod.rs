@@ -6,6 +6,7 @@ mod settings;
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
+use std::rc::Rc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
@@ -15,12 +16,15 @@ use cursor_core::library::{Installed, LibError, Library, Settings};
 use cursor_core::registry::Scheme;
 use gpui_kit::component::{ActiveTheme as _, Theme, TitleBar, v_flex};
 use gpui_kit::*;
+use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+use windows::Win32::Foundation::HWND;
 
 use crate::cards::Active;
 use crate::i18n::{self, Key, Lang};
 use crate::import_model::ImportModel;
-use crate::{pictures, watch};
-use cursor_core::preview::Picture;
+use crate::{pictures, trial, watch};
+use cursor_core::cursor::Cursor;
+use cursor_core::preview::{self, CELL, Picture, Preview};
 
 /// Where the public list is.
 const CATALOG_URL: &str = "https://raw.githubusercontent.com/LQuatre/rustycursor/main/packs.json";
@@ -29,6 +33,21 @@ const CATALOG_URL: &str = "https://raw.githubusercontent.com/LQuatre/rustycursor
 type Place = String;
 const WINDOW: &str = "";
 const IMPORT: &str = "import";
+
+/// The icon's orange, with a text colour that can be read on it.
+const ACCENT: u32 = 0xEC6C38;
+const ACCENT_HOVER: u32 = 0xF58253;
+const ACCENT_PRESSED: u32 = 0xD45A29;
+const ON_ACCENT: u32 = 0x1A0B05;
+
+/// A card's pictures, ready to be shown.
+pub struct Pictures {
+    grid: Arc<RenderImage>,
+    /// One turn of the busy cursor, a picture every `preview::TICK`.
+    busy: Vec<Arc<RenderImage>>,
+    arrow: Option<Vec<u8>>,
+    hotspot: (u32, u32),
+}
 
 pub struct Main {
     lang: Lang,
@@ -48,17 +67,30 @@ pub struct Main {
     /// Work under way, with the bytes that have arrived.
     busy: HashMap<Place, Arc<AtomicU64>>,
     errors: HashMap<Place, String>,
-    pictures: HashMap<String, Option<Arc<RenderImage>>>,
+    pictures: HashMap<String, Option<Rc<Pictures>>>,
+    /// The import screen's, by file.
+    file_pictures: HashMap<String, Option<Arc<RenderImage>>>,
+    /// Pictures that are no longer used: the window still has to free them.
+    unused: Vec<Arc<RenderImage>>,
+    /// Goes up at every `preview::TICK`, for the busy cursors.
+    tick: usize,
+    /// Animations are off in Windows: only the card under the mouse moves.
+    calm: bool,
+    /// The card whose arrow is on trial.
+    trial: Option<String>,
     /// Pictures of packs that were listed after this version, by variant id.
-    from_web: HashMap<String, Arc<RenderImage>>,
+    from_web: HashMap<String, Rc<Pictures>>,
     _appearance: Subscription,
 }
 
 impl Main {
     pub fn new(lib: Library, lang: Lang, import: Option<PathBuf>, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        Theme::sync_system_appearance(Some(window), cx);
+        follow_appearance(window, cx);
+        if let Some(handle) = native(window) {
+            trial::attach(handle);
+        }
         let _appearance = cx.observe_window_appearance(window, |_, window, cx| {
-            Theme::sync_system_appearance(Some(window), cx);
+            follow_appearance(window, cx);
             cx.notify();
         });
         let mut main = Main {
@@ -75,12 +107,18 @@ impl Main {
             busy: HashMap::new(),
             errors: HashMap::new(),
             pictures: HashMap::new(),
+            file_pictures: HashMap::new(),
+            unused: Vec::new(),
+            tick: 0,
+            calm: false,
+            trial: None,
             from_web: HashMap::new(),
             _appearance,
             lib,
         };
         main.refresh();
         main.read_catalog(cx);
+        main.animate(window, cx);
         if let Some(path) = import {
             main.open_import(path, cx);
         }
@@ -92,6 +130,45 @@ impl Main {
 
     fn t(&self, key: Key) -> &'static str {
         i18n::t(self.lang, key)
+    }
+
+    /// Moves the busy cursors on, as long as someone may be looking.
+    fn animate(&self, window: &Window, cx: &mut Context<Self>) {
+        let tick = Duration::from_millis(preview::TICK.into());
+        cx.spawn_in(window, async move |this, cx| {
+            loop {
+                cx.background_executor().timer(tick).await;
+                // (the first turns may come before the window is ready: only its end stops this)
+                let Some(main) = this.upgrade() else { break };
+                let _ = cx.update(|window, cx| {
+                    let looked_at = window.is_window_active();
+                    main.update(cx, |this, cx| {
+                        this.calm = trial::calm();
+                        if looked_at && this.import.is_none() && (!this.calm || this.trial.is_some()) {
+                            this.tick = this.tick.wrapping_add(1);
+                            cx.notify();
+                        }
+                    })
+                });
+            }
+        })
+        .detach();
+    }
+
+    /// The mouse came over a card, or left it.
+    fn hover(&mut self, card: &str, over: bool, pictures: Option<&Pictures>, window: &Window) {
+        if over {
+            let arrow = pictures.and_then(|p| Some((p.arrow.as_ref()?, p.hotspot)));
+            let cursor = arrow
+                .zip(native(window))
+                .and_then(|((rgba, hotspot), window)| Cursor::new(rgba, CELL, trial::side(window), hotspot));
+            self.trial = cursor.is_some().then(|| card.to_owned());
+            trial::show(cursor.map(Rc::new));
+        } else if self.trial.as_deref() == Some(card) {
+            // (the next card may have said it is under the mouse before this one says it no longer is)
+            self.trial = None;
+            trial::show(None);
+        }
     }
 
     /// The built-in list shows at once; the one on the web replaces it when it has come.
@@ -121,7 +198,7 @@ impl Main {
             let (folder, name) = (folder.clone(), id.clone());
             let read = cx.background_spawn(async move { pictures::from_web(&name, &url, &folder) });
             cx.spawn(async move |this, cx| {
-                if let Some(picture) = read.await.and_then(image) {
+                if let Some(picture) = read.await.and_then(|p| Pictures::new(p).map(Rc::new)) {
                     let _ = this.update(cx, |this, cx| {
                         this.from_web.insert(id, picture);
                         cx.notify();
@@ -147,7 +224,9 @@ impl Main {
             (None, Some(name)) if self.schemes.iter().any(|s| s.name == name) => Active::Scheme(name),
             _ => Active::Unknown,
         };
-        self.pictures.clear();
+        // (what is listed looks the same; what is on this PC may have changed)
+        self.forget_pictures("pack:");
+        self.forget_pictures("scheme:");
     }
 
     /// Runs `work` off the interface thread. A second click while it runs is ignored.
@@ -214,11 +293,64 @@ impl Main {
     }
 
     /// A card's picture, drawn once.
-    fn picture(&mut self, key: String, draw: impl FnOnce() -> Option<Picture>) -> Option<Arc<RenderImage>> {
+    fn picture(&mut self, key: String, draw: impl FnOnce() -> Option<Preview>) -> Option<Rc<Pictures>> {
         self.pictures
+            .entry(key)
+            .or_insert_with(|| draw().and_then(Pictures::new).map(Rc::new))
+            .clone()
+    }
+
+    fn file_picture(&mut self, key: String, draw: impl FnOnce() -> Option<Picture>) -> Option<Arc<RenderImage>> {
+        self.file_pictures
             .entry(key)
             .or_insert_with(|| draw().and_then(image))
             .clone()
+    }
+
+    fn forget_pictures(&mut self, kind: &str) {
+        let cards = self.pictures.extract_if(|k, _| k.starts_with(kind));
+        for p in cards.filter_map(|(_, p)| p) {
+            self.unused.push(p.grid.clone());
+            self.unused.extend(p.busy.iter().cloned());
+        }
+        let files = self.file_pictures.extract_if(|k, _| k.starts_with(kind));
+        self.unused.extend(files.filter_map(|(_, p)| p));
+    }
+}
+
+impl Pictures {
+    fn new(p: Preview) -> Option<Self> {
+        let cell = |rgba| {
+            image(Picture {
+                width: CELL,
+                height: CELL,
+                rgba,
+            })
+        };
+        Some(Pictures {
+            arrow: p.arrow(),
+            hotspot: p.hotspot,
+            grid: image(p.grid)?,
+            busy: p.busy.into_iter().filter_map(cell).collect(),
+        })
+    }
+}
+
+/// Light or dark as Windows is, with our own accent.
+fn follow_appearance(window: &mut Window, cx: &mut App) {
+    Theme::sync_system_appearance(Some(window), cx);
+    Theme::update(cx, |t| {
+        (t.primary, t.button_primary) = (rgb(ACCENT).into(), rgb(ACCENT).into());
+        (t.primary_hover, t.button_primary_hover) = (rgb(ACCENT_HOVER).into(), rgb(ACCENT_HOVER).into());
+        (t.primary_active, t.button_primary_active) = (rgb(ACCENT_PRESSED).into(), rgb(ACCENT_PRESSED).into());
+        (t.primary_foreground, t.button_primary_foreground) = (rgb(ON_ACCENT).into(), rgb(ON_ACCENT).into());
+    });
+}
+
+fn native(window: &Window) -> Option<HWND> {
+    match HasWindowHandle::window_handle(window).ok()?.as_raw() {
+        RawWindowHandle::Win32(h) => Some(HWND(h.hwnd.get() as *mut _)),
+        _ => None,
     }
 }
 
@@ -230,7 +362,13 @@ fn image(p: Picture) -> Option<Arc<RenderImage>> {
 }
 
 impl Render for Main {
-    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        for image in self.unused.drain(..) {
+            cx.drop_image(image, Some(window));
+        }
+        if self.import.is_some() && self.trial.take().is_some() {
+            trial::show(None);
+        }
         let page = match self.import {
             Some(_) => self.import_screen(cx).into_any_element(),
             None => self.gallery(cx).into_any_element(),

@@ -20,12 +20,15 @@ fn main() {
         archive::extract(&zip, &to).expect("a readable zip");
         let found = pack::discover(&to).expect("a readable folder");
         let files = &found[pack::preferred(&found).expect("a pack")].files;
-        let picture = preview::strip(files).expect("a picture");
+        let picture = preview::draw(files).expect("a picture");
+        let ((x, y), busy, picture) = (picture.hotspot, picture.busy.len(), picture.sheet());
         let file = std::fs::File::create(out.join(format!("{}.png", variant.id))).expect("a new file");
         let mut png = png::Encoder::new(file, picture.width, picture.height);
         png.set_color(png::ColorType::Rgba);
         png.set_depth(png::BitDepth::Eight);
         png.set_compression(png::Compression::High);
+        png.add_text_chunk("rustycursor".into(), format!("{busy} {x} {y}"))
+            .expect("a valid text");
         png.write_header()
             .and_then(|mut w| w.write_image_data(&picture.rgba))
             .expect("a written picture");

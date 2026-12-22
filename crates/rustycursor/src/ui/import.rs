@@ -48,7 +48,7 @@ impl Main {
             let found = read.await;
             this.update(cx, |this, cx| {
                 this.errors.clear();
-                this.pictures.retain(|k, _| !k.starts_with("file:"));
+                this.forget_pictures("file:");
                 match found {
                     Ok(packs) => this.import = Some(ImportModel::new(packs)),
                     Err(e) => {
@@ -180,7 +180,7 @@ impl Main {
             .as_ref()
             .and_then(|m| m.packs[pack].files.get(&role).cloned());
         let picture = file.clone().and_then(|f| {
-            self.picture(format!("file:{}", f.display()), || {
+            self.file_picture(format!("file:{}", f.display()), || {
                 render::render_file(&f, 64).map(|rgba| Picture {
                     width: 64,
                     height: 64,

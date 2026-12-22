@@ -14,7 +14,7 @@ use std::time::Duration;
 use cursor_core::catalog::{self, Catalog, Family, Origin, Variant};
 use cursor_core::library::{Installed, LibError, Library, Settings};
 use cursor_core::registry::Scheme;
-use gpui_kit::component::{ActiveTheme as _, Theme, TitleBar, v_flex};
+use gpui_kit::component::{ActiveTheme as _, Theme, ThemeMode, TitleBar, v_flex};
 use gpui_kit::*;
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows::Win32::Foundation::HWND;
@@ -84,13 +84,20 @@ pub struct Main {
 }
 
 impl Main {
-    pub fn new(lib: Library, lang: Lang, import: Option<PathBuf>, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        follow_appearance(window, cx);
+    pub fn new(
+        lib: Library,
+        lang: Lang,
+        dark: Option<bool>,
+        import: Option<PathBuf>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> Self {
+        follow_appearance(dark, window, cx);
         if let Some(handle) = native(window) {
             trial::attach(handle);
         }
-        let _appearance = cx.observe_window_appearance(window, |_, window, cx| {
-            follow_appearance(window, cx);
+        let _appearance = cx.observe_window_appearance(window, move |_, window, cx| {
+            follow_appearance(dark, window, cx);
             cx.notify();
         });
         let mut main = Main {
@@ -336,9 +343,13 @@ impl Pictures {
     }
 }
 
-/// Light or dark as Windows is, with our own accent.
-fn follow_appearance(window: &mut Window, cx: &mut App) {
-    Theme::sync_system_appearance(Some(window), cx);
+/// Light or dark as `dark` says or as Windows is, with our own accent.
+fn follow_appearance(dark: Option<bool>, window: &mut Window, cx: &mut App) {
+    match dark {
+        Some(true) => Theme::change(ThemeMode::Dark, Some(window), cx),
+        Some(false) => Theme::change(ThemeMode::Light, Some(window), cx),
+        None => Theme::sync_system_appearance(Some(window), cx),
+    }
     Theme::update(cx, |t| {
         (t.primary, t.button_primary) = (rgb(ACCENT).into(), rgb(ACCENT).into());
         (t.primary_hover, t.button_primary_hover) = (rgb(ACCENT_HOVER).into(), rgb(ACCENT_HOVER).into());

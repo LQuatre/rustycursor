@@ -9,6 +9,7 @@ description = "Cursor packs for Windows: a rustyfiles add-on"
 [dependencies]
 cursor-core = { path = "../cursor-core" }
 gpui-kit = "=1.0.0"
+png = "0.18"
 windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_System_Registry", "Win32_System_Threading"] }
 windows-registry = "0.6"
 

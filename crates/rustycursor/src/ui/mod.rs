@@ -19,8 +19,8 @@ use gpui_kit::*;
 use crate::cards::Active;
 use crate::i18n::{self, Key, Lang};
 use crate::import_model::ImportModel;
-use crate::preview::Picture;
-use crate::watch;
+use crate::{pictures, watch};
+use cursor_core::preview::Picture;
 
 /// Where the public list is.
 const CATALOG_URL: &str = "https://raw.githubusercontent.com/LQuatre/rustycursor/main/packs.json";
@@ -49,6 +49,8 @@ pub struct Main {
     busy: HashMap<Place, Arc<AtomicU64>>,
     errors: HashMap<Place, String>,
     pictures: HashMap<String, Option<Arc<RenderImage>>>,
+    /// Pictures of packs that were listed after this version, by variant id.
+    from_web: HashMap<String, Arc<RenderImage>>,
     _appearance: Subscription,
 }
 
@@ -73,6 +75,7 @@ impl Main {
             busy: HashMap::new(),
             errors: HashMap::new(),
             pictures: HashMap::new(),
+            from_web: HashMap::new(),
             _appearance,
             lib,
         };
@@ -100,10 +103,33 @@ impl Main {
             this.update(cx, |this, cx| {
                 (this.catalog, this.origin) = (catalog, origin);
                 this.refresh();
+                this.read_pictures(cx);
                 cx.notify();
             })
         })
         .detach();
+    }
+
+    /// Gets the pictures this version does not have.
+    fn read_pictures(&self, cx: &mut Context<Self>) {
+        let folder = self.lib.root().join("previews");
+        let variants = self.catalog.families.iter().flat_map(|f| &f.variants);
+        for (id, url) in variants.filter_map(|v| Some((v.id.clone(), v.preview.clone()?))) {
+            if pictures::built_in(&id).is_some() {
+                continue;
+            }
+            let (folder, name) = (folder.clone(), id.clone());
+            let read = cx.background_spawn(async move { pictures::from_web(&name, &url, &folder) });
+            cx.spawn(async move |this, cx| {
+                if let Some(picture) = read.await.and_then(image) {
+                    let _ = this.update(cx, |this, cx| {
+                        this.from_web.insert(id, picture);
+                        cx.notify();
+                    });
+                }
+            })
+            .detach();
+        }
     }
 
     /// Reads again what is installed and in use.

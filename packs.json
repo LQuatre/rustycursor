@@ -14,7 +14,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Amber-Windows.zip",
           "sha256": "5151e0f8648d00fb734fea501def12b5cc1fbc65ba12a6e28db2e1295ebf8961",
           "size": 11979435,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-modern-amber.png"
         },
         {
           "id": "bibata-modern-amber-right",
@@ -22,7 +22,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Amber-Right-Windows.zip",
           "sha256": "6a68cfefaa082445dcc2cb647ee4f4d17d8f4c858fc3d5d0165cd44561ac78cc",
           "size": 11993526,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-modern-amber-right.png"
         },
         {
           "id": "bibata-modern-classic",
@@ -30,7 +30,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic-Windows.zip",
           "sha256": "b98eca4077d6e7796ff7e710e4d220ca13439f1118160d1e7b3db9e91fdec2be",
           "size": 11131753,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-modern-classic.png"
         },
         {
           "id": "bibata-modern-classic-right",
@@ -38,7 +38,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Classic-Right-Windows.zip",
           "sha256": "0949d0857d614bbbea79350b823a5cc7203b4220a716350918ef40f647d450bc",
           "size": 11104412,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-modern-classic-right.png"
         },
         {
           "id": "bibata-modern-ice",
@@ -46,7 +46,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice-Windows.zip",
           "sha256": "0045e40324da5b540b3bee260f53d0792df62be9cdef91655a024ae9f151bd04",
           "size": 10277542,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-modern-ice.png"
         },
         {
           "id": "bibata-modern-ice-right",
@@ -54,7 +54,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Modern-Ice-Right-Windows.zip",
           "sha256": "6adec5b9db0e3c5ec218821a1c1f62ccd83f43fd2257a0e31b1a99d815f7e9c3",
           "size": 10232040,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-modern-ice-right.png"
         },
         {
           "id": "bibata-original-amber",
@@ -62,7 +62,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Amber-Windows.zip",
           "sha256": "cdae96d74c55e11142a72a1d8cc9a2a2c4a9efd3e792623dd1033043f319e4e5",
           "size": 11894568,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-original-amber.png"
         },
         {
           "id": "bibata-original-amber-right",
@@ -70,7 +70,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Amber-Right-Windows.zip",
           "sha256": "32acb00c4181be3851be3302630eaf42a4aae5f3a1c1e11df06b7380777dd2d0",
           "size": 11903951,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-original-amber-right.png"
         },
         {
           "id": "bibata-original-classic",
@@ -78,7 +78,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Classic-Windows.zip",
           "sha256": "5b1d47004039f5c844f0e21fa3498f6396790e9133ea7f8396e6487a3000a34e",
           "size": 11075566,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-original-classic.png"
         },
         {
           "id": "bibata-original-classic-right",
@@ -86,7 +86,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Classic-Right-Windows.zip",
           "sha256": "35ebc194729fea454d98fbe40d8a550a38d4434f6037f72f7fdb39cd28be9234",
           "size": 11035869,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-original-classic-right.png"
         },
         {
           "id": "bibata-original-ice",
@@ -94,7 +94,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Ice-Windows.zip",
           "sha256": "868f2afc0fd91d334ec71962c339606defa5d85ce58fccc04485d54a4ac71aa2",
           "size": 10184464,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-original-ice.png"
         },
         {
           "id": "bibata-original-ice-right",
@@ -102,7 +102,7 @@
           "url": "https://github.com/ful1e5/Bibata_Cursor/releases/download/v2.0.7/Bibata-Original-Ice-Right-Windows.zip",
           "sha256": "caa802eda19eb6c704530ea918c9b4b6edd336268f5c8e89bd0a58e26f556b1d",
           "size": 10124679,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/bibata-original-ice-right.png"
         }
       ]
     },
@@ -120,7 +120,7 @@
           "url": "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Black-Windows.zip",
           "sha256": "6f9428a29ca73f66710ea26a1c8c6b80f6ad4bda628af1aef889e9c6335005e1",
           "size": 9025526,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/breezex-black.png"
         },
         {
           "id": "breezex-dark",
@@ -128,7 +128,7 @@
           "url": "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Dark-Windows.zip",
           "sha256": "b678c0650257a3286a02ab73d0e2c10c05fa5e81fcd9b9b9c7e006306f1dabd7",
           "size": 10045710,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/breezex-dark.png"
         },
         {
           "id": "breezex-light",
@@ -136,7 +136,7 @@
           "url": "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v2.0.1/BreezeX-Light-Windows.zip",
           "sha256": "743ef8050af98730fa370a40ff2040c3c4524e250b8e1642e4d09d7c9fc784ba",
           "size": 10957095,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/breezex-light.png"
         }
       ]
     },
@@ -154,7 +154,7 @@
           "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Black-Windows.zip",
           "sha256": "10876e7c232e19e0805aba1aa2ca4393d047e8091cf3fe0266db567078bf2a71",
           "size": 897098,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/google-black.png"
         },
         {
           "id": "google-blue",
@@ -162,7 +162,7 @@
           "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Blue-Windows.zip",
           "sha256": "0fbecb1659e2c01ff6f5028aff29b0696e2b01b39a81f084f7e713b92443baf3",
           "size": 906807,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/google-blue.png"
         },
         {
           "id": "google-red",
@@ -170,7 +170,7 @@
           "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-Red-Windows.zip",
           "sha256": "650736629eeccf5a8ec8bb4466243e90e077a24a0e6fca6ca77da1a183f94edd",
           "size": 801323,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/google-red.png"
         },
         {
           "id": "google-white",
@@ -178,7 +178,7 @@
           "url": "https://github.com/ful1e5/Google_Cursor/releases/download/v2.0.0/GoogleDot-White-Windows.zip",
           "sha256": "e020a52418d0b321d8e905841d16414236424b2d80a338319382daaabda8e025",
           "size": 883522,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/google-white.png"
         }
       ]
     },
@@ -196,7 +196,7 @@
           "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Windows.zip",
           "sha256": "4abdbadb36e0a24410792a8f372a3eaacf9b08f63c4a0ad29170c89e8e435c68",
           "size": 9102015,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/fuchsia-default.png"
         },
         {
           "id": "fuchsia-amber",
@@ -204,7 +204,7 @@
           "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Amber-Windows.zip",
           "sha256": "203aeeb2122f638f70b5afc569de89be3d9f3037b3fbd47c39e58088f345e997",
           "size": 8268989,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/fuchsia-amber.png"
         },
         {
           "id": "fuchsia-pop",
@@ -212,7 +212,7 @@
           "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Pop-Windows.zip",
           "sha256": "7b1064c600f1fa7a843ef1348f8f0b9eb60ce4bd4926d9a604812a54a7b3a052",
           "size": 9376935,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/fuchsia-pop.png"
         },
         {
           "id": "fuchsia-red",
@@ -220,7 +220,7 @@
           "url": "https://github.com/ful1e5/fuchsia-cursor/releases/download/v2.0.1/Fuchsia-Red-Windows.zip",
           "sha256": "f9a4e06d3d9ac5b3958872cf88753b05a2d1697866e6b49755d97276e71993c4",
           "size": 6088905,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/fuchsia-red.png"
         }
       ]
     },
@@ -238,7 +238,7 @@
           "url": "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors_windows.zip",
           "sha256": "1396ed4e6777a9965682abe4a2475b53c0de70f938612141943705b804f7f28b",
           "size": 2684885,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/nordzy-default.png"
         },
         {
           "id": "nordzy-lefthand",
@@ -246,7 +246,7 @@
           "url": "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors-lefthand_windows.zip",
           "sha256": "295c734c030bc90364be0b5a2c925f5ae0a873e4edb26a3566f689a865c100da",
           "size": 2685200,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/nordzy-lefthand.png"
         },
         {
           "id": "nordzy-white",
@@ -254,7 +254,7 @@
           "url": "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors-white_windows.zip",
           "sha256": "83b9f9bb22887b275008591b9300bf5baa518a264d967c059a7ba9f8506e254c",
           "size": 2685095,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/nordzy-white.png"
         },
         {
           "id": "nordzy-white-lefthand",
@@ -262,7 +262,7 @@
           "url": "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/v2.4.0/Nordzy-cursors-white-lefthand_windows.zip",
           "sha256": "88a34b88c6800031e4c1fdd9f800681d9f31e5dc4b771ab14a38a66339caad62",
           "size": 2685410,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/nordzy-white-lefthand.png"
         }
       ]
     },
@@ -289,7 +289,7 @@
           "url": "https://github.com/ful1e5/apple_cursor/releases/download/v2.0.1/macOS-Windows.zip",
           "sha256": "64a2c74780908954a2ec497f67919709280ebb8ebdf3e3b9336bac071589c9de",
           "size": 2813335,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/macos-default.png"
         },
         {
           "id": "macos-white",
@@ -297,7 +297,7 @@
           "url": "https://github.com/ful1e5/apple_cursor/releases/download/v2.0.1/macOS-White-Windows.zip",
           "sha256": "241585cf0f2476fc89b1fc6f6a773e06749ae35cff55f6a0daed5722a3b1c794",
           "size": 2640363,
-          "preview": null
+          "preview": "https://raw.githubusercontent.com/LQuatre/rustycursor/main/previews/macos-white.png"
         }
       ]
     }

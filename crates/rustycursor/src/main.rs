@@ -3,7 +3,7 @@
 mod cards;
 mod i18n;
 mod import_model;
-mod preview;
+mod pictures;
 mod ui;
 mod watch;
 

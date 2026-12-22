@@ -14,7 +14,8 @@ use gpui_kit::*;
 use super::{Main, WINDOW};
 use crate::cards::{self, Active, Card, CardState, Kind};
 use crate::i18n::Key;
-use crate::preview;
+use crate::pictures;
+use cursor_core::preview;
 
 impl Main {
     pub(super) fn gallery(&mut self, cx: &mut Context<Self>) -> impl IntoElement + use<> {
@@ -125,7 +126,20 @@ impl Main {
                 let scheme = self.schemes[s].clone();
                 self.picture(format!("scheme:{}", scheme.name), || preview::strip(&scheme.files))
             }
-            Kind::Family { pack: None, .. } => None,
+            Kind::Family {
+                family,
+                variant,
+                pack: None,
+            } => {
+                let id = self.catalog.families[family]
+                    .variants
+                    .get(variant)
+                    .map(|v| v.id.clone());
+                id.and_then(|id| match pictures::built_in(&id) {
+                    Some(bytes) => self.picture(format!("listed:{id}"), || pictures::decode(bytes)),
+                    None => self.from_web.get(&id).cloned(),
+                })
+            }
         };
         let muted = cx.theme().muted_foreground;
         let active = card.state == CardState::Active;

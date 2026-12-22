@@ -15,7 +15,7 @@ use gpui_kit::*;
 use super::{IMPORT, Main, WINDOW};
 use crate::i18n::{self, Key};
 use crate::import_model::ImportModel;
-use crate::preview::Picture;
+use cursor_core::preview::Picture;
 
 impl Main {
     /// Asks for a zip or a folder, then shows what is in it.

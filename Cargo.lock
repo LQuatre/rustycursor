@@ -1108,6 +1108,7 @@ name = "cursor-core"
 version = "0.1.0"
 dependencies = [
  "encoding_rs",
+ "png",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -5819,6 +5820,7 @@ dependencies = [
  "cursor-core",
  "embed-resource",
  "gpui-kit",
+ "png",
  "tempfile",
  "windows",
  "windows-registry",

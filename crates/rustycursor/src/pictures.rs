@@ -1,0 +1,82 @@
+//! Pictures of packs that are not installed: built in, or from the web for packs listed after this version.
+
+use std::path::Path;
+
+use cursor_core::download;
+use cursor_core::preview::{CELL, Picture, SHOWN};
+
+// `BUILT_IN: &[(&str, &[u8])]`, by id: the files of previews/
+include!(concat!(env!("OUT_DIR"), "/previews.rs"));
+
+const MAX_BYTES: u64 = 256 * 1024;
+
+pub fn built_in(id: &str) -> Option<&'static [u8]> {
+    BUILT_IN.iter().find(|(i, _)| *i == id).map(|(_, bytes)| *bytes)
+}
+
+/// The picture at `url`, kept in `folder` once it has come. Blocking.
+pub fn from_web(id: &str, url: &str, folder: &Path) -> Option<Picture> {
+    let kept = folder.join(format!("{id}.png"));
+    if let Some(p) = std::fs::read(&kept).ok().and_then(|b| decode(&b)) {
+        return Some(p);
+    }
+    let bytes = download::read(url, MAX_BYTES).ok()?;
+    let picture = decode(&bytes)?;
+    // (one that cannot be kept is read again the next time)
+    let _ = std::fs::create_dir_all(folder);
+    let _ = std::fs::write(kept, bytes);
+    Some(picture)
+}
+
+pub fn decode(bytes: &[u8]) -> Option<Picture> {
+    let mut reader = png::Decoder::new(std::io::Cursor::new(bytes)).read_info().ok()?;
+    let (width, height) = (reader.info().width, reader.info().height);
+    let rgba = (png::ColorType::Rgba, png::BitDepth::Eight);
+    // (the size is checked before memory is taken for it)
+    if (width, height) != (CELL * SHOWN.len() as u32, CELL) || reader.output_color_type() != rgba {
+        return None;
+    }
+    let mut pixels = vec![0; (width * height * 4) as usize];
+    reader.next_frame(&mut pixels).ok()?;
+    Some(Picture {
+        width,
+        height,
+        rgba: pixels,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use cursor_core::catalog::Catalog;
+    use cursor_core::preview::{CELL, SHOWN};
+
+    #[test]
+    fn every_listed_pack_has_a_built_in_picture() {
+        for v in Catalog::built_in().families.iter().flat_map(|f| &f.variants) {
+            let p = decode(built_in(&v.id).unwrap_or_else(|| panic!("no picture for {}", v.id))).unwrap();
+            assert_eq!((p.width, p.height), (CELL * SHOWN.len() as u32, CELL), "{}", v.id);
+            assert!(p.rgba.iter().skip(3).step_by(4).any(|a| *a > 200), "{}", v.id);
+        }
+        assert!(built_in("nothing").is_none());
+    }
+
+    #[test]
+    fn only_a_picture_of_the_right_shape_is_shown() {
+        assert!(decode(b"<html>").is_none());
+        let mut small = Vec::new();
+        let mut e = png::Encoder::new(&mut small, 1, 1);
+        e.set_color(png::ColorType::Rgba);
+        e.write_header().unwrap().write_image_data(&[0; 4]).unwrap();
+        assert!(decode(&small).is_none());
+    }
+
+    #[test]
+    fn a_kept_picture_needs_no_connection() {
+        let d = tempfile::tempdir().unwrap();
+        let bytes = built_in("bibata-modern-ice").unwrap();
+        std::fs::write(d.path().join("new-pack.png"), bytes).unwrap();
+        assert!(from_web("new-pack", "http://127.0.0.1:9/x.png", d.path()).is_some());
+        assert!(from_web("other", "http://127.0.0.1:9/x.png", d.path()).is_none());
+    }
+}

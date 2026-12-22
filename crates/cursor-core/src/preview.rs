@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 
-use cursor_core::{render, role::Role};
+use crate::{render, role::Role};
 
 /// The cursors on a card, from left to right.
 pub const SHOWN: [Role; 6] = [

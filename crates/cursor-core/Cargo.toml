@@ -17,4 +17,5 @@ windows-registry = "0.6"
 zip = { version = "9.3", default-features = false, features = ["deflate-flate2-zlib-rs", "deflate64"] }
 
 [dev-dependencies]
+png = "0.18"
 tempfile = "3.27.0"

@@ -4,6 +4,7 @@ pub mod download;
 pub mod inf;
 pub mod library;
 pub mod pack;
+pub mod preview;
 pub mod registry;
 pub mod render;
 pub mod role;

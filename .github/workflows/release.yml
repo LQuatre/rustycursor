@@ -1,0 +1,73 @@
+# Builds, tests and publishes a GitHub Release when a v* tag is pushed, so every zip in rustyfiles'
+# add-on list comes from public CI rather than a manual upload.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: 1.100.1
+
+jobs:
+  check:
+    name: Format, lint and tests
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install $env:RUST_VERSION --profile minimal --component rustfmt,clippy
+          rustup default $env:RUST_VERSION
+      - name: Check tag matches Cargo.toml version
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"').Matches[0].Groups[1].Value
+          if ("v$v" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match Cargo.toml version v$v" }
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+
+  release:
+    name: Build and publish release
+    needs: check
+    runs-on: windows-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          rustup toolchain install $env:RUST_VERSION --profile minimal
+          rustup default $env:RUST_VERSION
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Build release package
+        run: |
+          ./tools/package.ps1
+          $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          $zip = "dist/rustycursor-$v-x64.zip"
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          $size = (Get-Item $zip).Length
+          "RELEASE_SHA256=$sha" >> $env:GITHUB_ENV
+          "RELEASE_SIZE=$size" >> $env:GITHUB_ENV
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          $notes = @(
+            "Built by GitHub Actions from $env:GITHUB_REF_NAME ($env:GITHUB_SHA).",
+            "",
+            "- SHA-256: $env:RELEASE_SHA256",
+            "- Size: $env:RELEASE_SIZE bytes"
+          ) -join "`n"
+          gh release create $env:GITHUB_REF_NAME --title "rustycursor $v" --notes $notes "dist/rustycursor-$v-x64.zip" assets/rustycursor-256.png
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to create GitHub Release' }

@@ -3,10 +3,12 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-/// rustyfiles starts its add-ons with `--theme` and `--lang`, each followed by a value or `system`.
+/// rustyfiles starts its add-ons with `--theme` and `--lang`, each followed by a value or `system`,
+/// and runs `--uninstall` before removing them.
 #[derive(Debug, Default, PartialEq)]
 pub struct Args {
     pub watch: bool,
+    pub uninstall: bool,
     /// `None` follows Windows.
     pub dark: Option<bool>,
     pub lang: Option<String>,
@@ -31,6 +33,7 @@ pub fn read(args: impl IntoIterator<Item = OsString>) -> Args {
         };
         match name {
             "--watch" => out.watch = true,
+            "--uninstall" => out.uninstall = true,
             "--theme" => {
                 out.dark = match value().as_deref() {
                     Some("light") => Some(false),
@@ -80,6 +83,8 @@ mod tests {
         assert_eq!(of(&["--new-one", "--theme"]), Args::default());
         assert_eq!(of(&["--theme", "purple"]), Args::default());
         assert!(of(&["--watch"]).watch);
+        assert!(of(&["--uninstall"]).uninstall);
+        assert_eq!(of(&["--uninstall"]).import, None);
         assert_eq!(of(&[]), Args::default());
     }
 }

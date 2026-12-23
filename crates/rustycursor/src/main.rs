@@ -31,6 +31,13 @@ fn main() {
     if args.watch {
         return watch::run(&Library::attach(root, CursorKey::real()));
     }
+    if args.uninstall {
+        let lib = Library::attach(root, CursorKey::real());
+        let _ = lib.stop_following();
+        let _ = watch::disable();
+        let _ = lib.restore_original();
+        return;
+    }
     let lang = args.lang.as_deref().map_or_else(language, i18n::Lang::from_locale);
     let lib = Library::open(root, CursorKey::real()).expect("the data folder can be made");
     gpui_kit::application()

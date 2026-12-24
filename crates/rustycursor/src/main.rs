@@ -2,8 +2,10 @@
 
 mod args;
 mod cards;
+mod glass;
 mod i18n;
 mod import_model;
+mod look;
 mod pictures;
 mod trial;
 mod ui;
@@ -38,7 +40,19 @@ fn main() {
         let _ = lib.restore_original();
         return;
     }
-    let lang = args.lang.as_deref().map_or_else(language, i18n::Lang::from_locale);
+    let look_path = look::locate(
+        std::env::var_os("RUSTYFILES_LOOK").map(Into::into),
+        std::env::current_exe().ok().as_deref(),
+    );
+    let initial_look = look_path.as_deref().and_then(look::read);
+    let window_background = initial_look
+        .as_ref()
+        .map_or(WindowBackgroundAppearance::Opaque, |l| l.background_appearance(false));
+    let lang = initial_look
+        .as_ref()
+        .and_then(|l| l.language.as_deref())
+        .or(args.lang.as_deref())
+        .map_or_else(language, i18n::Lang::from_locale);
     let lib = Library::open(root, CursorKey::real()).expect("the data folder can be made");
     gpui_kit::application()
         .with_assets(gpui_kit::assets::AllAssets)
@@ -53,6 +67,7 @@ fn main() {
                     cx,
                 ))),
                 window_min_size: Some(size(px(560.), px(420.))),
+                window_background,
                 titlebar: base.titlebar.map(|t| TitlebarOptions {
                     title: Some("rustycursor".into()),
                     ..t
@@ -60,7 +75,7 @@ fn main() {
                 ..base
             };
             let opening = gpui_kit::open_window(options, cx, move |window, cx| {
-                cx.new(|cx| ui::Main::new(lib, lang, args.dark, args.import, window, cx))
+                cx.new(|cx| ui::Main::new(lib, lang, args.dark, look_path, initial_look, args.import, window, cx))
             });
             cx.spawn(async move |cx| {
                 opening.await.expect("the window opens");

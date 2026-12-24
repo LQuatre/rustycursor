@@ -20,8 +20,10 @@ use raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use windows::Win32::Foundation::HWND;
 
 use crate::cards::Active;
+use crate::glass::{Glass, Poll};
 use crate::i18n::{self, Key, Lang};
 use crate::import_model::ImportModel;
+use crate::look::{self, Look, Stamp};
 use crate::{pictures, trial, watch};
 use cursor_core::cursor::Cursor;
 use cursor_core::preview::{self, CELL, Picture, Preview};
@@ -80,25 +82,38 @@ pub struct Main {
     trial: Option<String>,
     /// Pictures of packs that were listed after this version, by variant id.
     from_web: HashMap<String, Rc<Pictures>>,
+    /// rustyfiles' `look.json` path, last parsed value and file stamp.
+    look_path: Option<PathBuf>,
+    look: Option<Look>,
+    look_stamp: Option<Stamp>,
+    /// HyperGlass engine handle when `look.json` requests `material: "glass"`.
+    glass: Glass,
+    /// Fallback appearance override (`--theme`) when no `look.json` is present.
+    dark_arg: Option<bool>,
     _appearance: Subscription,
 }
 
 impl Main {
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         lib: Library,
         lang: Lang,
         dark: Option<bool>,
+        look_path: Option<PathBuf>,
+        initial_look: Option<Look>,
         import: Option<PathBuf>,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        follow_appearance(dark, window, cx);
+        let look_stamp = look_path.as_deref().and_then(look::stamp);
         if let Some(handle) = native(window) {
             trial::attach(handle);
         }
-        let _appearance = cx.observe_window_appearance(window, move |_, window, cx| {
-            follow_appearance(dark, window, cx);
-            cx.notify();
+        let _appearance = cx.observe_window_appearance(window, move |this, window, cx| {
+            if this.look.is_none() {
+                follow_appearance(this.dark_arg, window, cx);
+                cx.notify();
+            }
         });
         let mut main = Main {
             lang,
@@ -120,12 +135,22 @@ impl Main {
             calm: false,
             trial: None,
             from_web: HashMap::new(),
+            look_path,
+            look: None,
+            look_stamp,
+            glass: Glass::default(),
+            dark_arg: dark,
             _appearance,
             lib,
         };
+        match initial_look {
+            Some(l) => main.apply_look(l, window, cx),
+            None => follow_appearance(dark, window, cx),
+        }
         main.refresh();
         main.read_catalog(cx);
         main.animate(window, cx);
+        main.watch_look(window, cx);
         if let Some(path) = import {
             main.open_import(path, cx);
         }
@@ -133,6 +158,110 @@ impl Main {
             main.run(WINDOW, cx, |lib, _| Ok(watch::keep_current(lib)?));
         }
         main
+    }
+
+    fn apply_look(&mut self, look: Look, window: &mut Window, cx: &mut Context<Self>) {
+        if let Some(code) = look.language.as_deref() {
+            self.lang = i18n::Lang::from_locale(code);
+        }
+        Theme::change(look.theme_mode(), Some(window), cx);
+        Theme::update(cx, |t| look.apply_to_theme(t));
+        window.set_rem_size(px(look.rem_size()));
+
+        if look.wants_glass() {
+            Glass::set_look(look.glass_params());
+            let dark = look.is_dark();
+            if self.glass.is_on() {
+                self.glass.set_dark(dark);
+            } else if let Some(hwnd) = native(window)
+                && self.glass.start(hwnd.0 as isize, dark)
+            {
+                let generation = self.glass.generation();
+                self.poll_glass(generation, window, cx);
+            }
+        } else if self.glass.is_on() {
+            self.glass.stop();
+        }
+        let appearance = look.background_appearance(self.glass.shown());
+        window.set_background_appearance(appearance);
+        self.look = Some(look);
+        cx.notify();
+    }
+
+    fn poll_glass(&self, generation: u32, window: &Window, cx: &mut Context<Self>) {
+        cx.spawn_in(window, async move |this, cx| {
+            let mut delay = Duration::from_millis(50);
+            loop {
+                cx.background_executor().timer(delay).await;
+                let Some(main) = this.upgrade() else { break };
+                let keep = cx.update(|window, cx| {
+                    main.update(cx, |this, cx| match this.glass.poll(generation) {
+                        Poll::Stop => false,
+                        Poll::Starting => {
+                            delay = Duration::from_millis(50);
+                            true
+                        }
+                        Poll::Running { first } => {
+                            if first {
+                                window.set_background_appearance(WindowBackgroundAppearance::Transparent);
+                                cx.notify();
+                            }
+                            delay = Duration::from_millis(500);
+                            true
+                        }
+                        Poll::Failed => {
+                            if let Some(l) = &this.look {
+                                window.set_background_appearance(l.background_appearance(false));
+                            }
+                            cx.notify();
+                            false
+                        }
+                    })
+                });
+                if !matches!(keep, Ok(true)) {
+                    break;
+                }
+            }
+        })
+        .detach();
+    }
+
+    /// Polls `look.json` every 1.5s off the UI thread so theme, font, language and material changes
+    /// from rustyfiles apply live without restarting.
+    fn watch_look(&self, window: &Window, cx: &mut Context<Self>) {
+        let Some(path) = self.look_path.clone() else {
+            return;
+        };
+        let interval = Duration::from_millis(1500);
+        cx.spawn_in(window, async move |this, cx| {
+            loop {
+                cx.background_executor().timer(interval).await;
+                let Some(main) = this.upgrade() else { break };
+                let prev_stamp = cx.update(|_, cx| main.read(cx).look_stamp).ok().flatten();
+                let check_path = path.clone();
+                let update = cx
+                    .background_executor()
+                    .spawn(async move {
+                        let next_stamp = look::stamp(&check_path)?;
+                        if Some(next_stamp) == prev_stamp {
+                            return None;
+                        }
+                        look::read(&check_path).map(|l| (next_stamp, l))
+                    })
+                    .await;
+                if let Some((next_stamp, next_look)) = update {
+                    let _ = cx.update(|window, cx| {
+                        main.update(cx, |this, cx| {
+                            this.look_stamp = Some(next_stamp);
+                            if this.look.as_ref() != Some(&next_look) {
+                                this.apply_look(next_look, window, cx);
+                            }
+                        })
+                    });
+                }
+            }
+        })
+        .detach();
     }
 
     fn t(&self, key: Key) -> &'static str {
@@ -386,6 +515,8 @@ impl Render for Main {
         };
         v_flex()
             .size_full()
+            .bg(cx.theme().background)
+            .font_family(cx.theme().font_family.clone())
             .drag_over::<ExternalPaths>(|style, _, _, cx| style.bg(cx.theme().drop_target))
             .on_drop(cx.listener(|this, dropped: &ExternalPaths, _, cx| {
                 if let Some(path) = dropped.paths().first() {

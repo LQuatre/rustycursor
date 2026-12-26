@@ -41,6 +41,12 @@ Il ne va en ligne que pour la liste des packs, leurs images et les packs que tu 
 
 Limite connue : Windows peut garder son propre dessin pour les deux curseurs rares *lieu* et *personne*.
 
+## Ligne de commande
+
+- `--restore` remet tes curseurs d'avant ; `--follow-theme=on` ou `off` active ou arrête le suivi du thème. Les deux marchent sans
+  fenêtre et finissent avec 0, ou 1 en cas d'échec.
+- `--uninstall` fait les deux : il arrête le suivi et remet tes curseurs d'avant. rustyfiles le lance avant de supprimer l'addon.
+
 ## Compiler
 
 Rust (MSVC) sous Windows : `cargo build --release -p rustycursor`. `cargo test --workspace` ne touche jamais à tes réglages de curseur.

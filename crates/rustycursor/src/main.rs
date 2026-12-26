@@ -11,7 +11,9 @@ mod trial;
 mod ui;
 mod watch;
 
-use cursor_core::{library::Library, registry::CursorKey};
+use args::Task;
+use cursor_core::library::{LibError, Library, Settings};
+use cursor_core::registry::CursorKey;
 use gpui_kit::component::TitleBar;
 use gpui_kit::*;
 use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName};
@@ -24,6 +26,22 @@ fn language() -> i18n::Lang {
     i18n::Lang::from_locale(&String::from_utf16_lossy(
         &name[..usize::try_from(len).unwrap_or(0).saturating_sub(1)],
     ))
+}
+
+fn run_task(task: Task, lib: &Library) -> Result<(), LibError> {
+    match task {
+        Task::Restore => {
+            watch::give_up(lib)?;
+            lib.restore_original()
+        }
+        Task::Follow(on) => {
+            let settings = Settings {
+                follow_theme: on,
+                ..lib.settings()
+            };
+            watch::change(lib, &settings)
+        }
+    }
 }
 
 fn main() {
@@ -39,6 +57,10 @@ fn main() {
         let _ = watch::disable();
         let _ = lib.restore_original();
         return;
+    }
+    if let Some(task) = args.task {
+        let done = run_task(task, &Library::attach(root, CursorKey::real()));
+        std::process::exit(i32::from(done.is_err()));
     }
     let look_path = look::locate(
         std::env::var_os("RUSTYFILES_LOOK").map(Into::into),

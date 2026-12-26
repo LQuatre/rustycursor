@@ -94,15 +94,6 @@ impl Main {
 
     /// Saves the settings, starts or ends the watcher, and puts the current theme's pack in use.
     fn change_settings(&mut self, settings: Settings, cx: &mut Context<Self>) {
-        let switched = settings.follow_theme != self.settings.follow_theme;
-        self.run(WINDOW, cx, move |lib, _| {
-            lib.save_settings(&settings)?;
-            match (switched, settings.follow_theme) {
-                (true, true) => watch::enable(lib)?,
-                (true, false) => watch::disable()?,
-                _ => {}
-            }
-            watch::apply_now(lib)
-        });
+        self.run(WINDOW, cx, move |lib, _| watch::change(lib, &settings));
     }
 }

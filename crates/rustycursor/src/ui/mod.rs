@@ -105,7 +105,6 @@ impl Main {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let look_stamp = look_path.as_deref().and_then(look::stamp);
         if let Some(handle) = native(window) {
             trial::attach(handle);
         }
@@ -137,7 +136,8 @@ impl Main {
             from_web: HashMap::new(),
             look_path,
             look: None,
-            look_stamp,
+            // (the look was read before the window opened: the first turn of `watch_look` reads it again)
+            look_stamp: None,
             glass: Glass::default(),
             dark_arg: dark,
             _appearance,
@@ -165,7 +165,6 @@ impl Main {
             self.lang = i18n::Lang::from_locale(code);
         }
         Theme::change(look.theme_mode(), Some(window), cx);
-        Theme::update(cx, |t| look.apply_to_theme(t));
         window.set_rem_size(px(look.rem_size()));
 
         if look.wants_glass() {
@@ -182,10 +181,18 @@ impl Main {
         } else if self.glass.is_on() {
             self.glass.stop();
         }
-        let appearance = look.background_appearance(self.glass.shown());
-        window.set_background_appearance(appearance);
         self.look = Some(look);
+        self.paint_look(window, cx);
         cx.notify();
+    }
+
+    /// The look's colours and material for what is behind the window now: both change once HyperGlass runs, or fails.
+    fn paint_look(&self, window: &mut Window, cx: &mut App) {
+        if let Some(look) = &self.look {
+            let glass = self.glass.shown();
+            Theme::update(cx, |t| look.apply_to_theme(t, glass));
+            window.set_background_appearance(look.background_appearance(glass));
+        }
     }
 
     fn poll_glass(&self, generation: u32, window: &Window, cx: &mut Context<Self>) {
@@ -203,16 +210,14 @@ impl Main {
                         }
                         Poll::Running { first } => {
                             if first {
-                                window.set_background_appearance(WindowBackgroundAppearance::Transparent);
+                                this.paint_look(window, cx);
                                 cx.notify();
                             }
                             delay = Duration::from_millis(500);
                             true
                         }
                         Poll::Failed => {
-                            if let Some(l) = &this.look {
-                                window.set_background_appearance(l.background_appearance(false));
-                            }
+                            this.paint_look(window, cx);
                             cx.notify();
                             false
                         }
@@ -515,8 +520,6 @@ impl Render for Main {
         };
         v_flex()
             .size_full()
-            .bg(cx.theme().background)
-            .font_family(cx.theme().font_family.clone())
             .drag_over::<ExternalPaths>(|style, _, _, cx| style.bg(cx.theme().drop_target))
             .on_drop(cx.listener(|this, dropped: &ExternalPaths, _, cx| {
                 if let Some(path) = dropped.paths().first() {

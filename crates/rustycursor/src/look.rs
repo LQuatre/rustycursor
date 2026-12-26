@@ -165,9 +165,23 @@ impl Look {
         }
     }
 
+    /// `colors.window` and `colors.content` for what is behind the window now. The file gives them at the strength made for Mica and
+    /// Acrylic; over HyperGlass rustyfiles lays them at the strength of `surface` instead.
+    fn washes(&self, glass_running: bool) -> (Option<Hsla>, Option<Hsla>) {
+        let col = |v: &Option<String>| v.as_deref().and_then(parse_hex);
+        let (window, content) = (col(&self.colors.window), col(&self.colors.content));
+        if !(glass_running && self.wants_glass()) {
+            return (window, content);
+        }
+        let [.., surface] = self.glass_params();
+        let (w, c) = glass_washes(self.is_dark(), surface);
+        (window.map(|h| Hsla { a: w, ..h }), content.map(|h| Hsla { a: c, ..h }))
+    }
+
     /// Applies this look's colours, font and text size onto gpui-component's `Theme`.
-    pub fn apply_to_theme(&self, t: &mut Theme) {
+    pub fn apply_to_theme(&self, t: &mut Theme, glass_running: bool) {
         let dark = self.is_dark();
+        let (window, content) = self.washes(glass_running);
         let col = |v: &Option<String>| v.as_deref().and_then(parse_hex);
 
         if let Some(font) = self.font.as_deref().map(str::trim).filter(|f| !f.is_empty()) {
@@ -179,12 +193,13 @@ impl Look {
         if self.is_black() {
             c.background = hsla(0., 0., 0., 1.);
             c.title_bar = hsla(0., 0., 0., 1.);
-        } else if let Some(bg) = col(&self.colors.window) {
+        } else if let Some(bg) = window {
             c.background = bg;
             c.title_bar = if matches!(self.material.as_deref(), Some("solid") | None) {
                 bg
             } else {
-                hsla(0., 0., 0., 0.)
+                // (the title bar blends this with the background: clear black would darken it)
+                Hsla { a: 0., ..bg }
             };
         }
         if let Some(fg) = col(&self.colors.text) {
@@ -201,7 +216,7 @@ impl Look {
             // keep floating menus/popovers opaque so text remains readable over glass
             c.popover = Hsla { a: 1.0, ..card };
         }
-        if let Some(content) = col(&self.colors.content) {
+        if let Some(content) = content {
             c.muted = content;
         } else if let Some(card) = col(&self.colors.card) {
             c.muted = card;
@@ -245,6 +260,23 @@ impl Look {
             c.primary_foreground = accent_text;
             c.button_primary_foreground = accent_text;
         }
+    }
+}
+
+/// The alpha of the window's and the content's wash over HyperGlass for `surface` (0 to 100), as rustyfiles works it out
+/// (`glass_washes` in its `theme.rs`): none at 0, its usual veil at 50, the strength made for Mica at 100.
+fn glass_washes(dark: bool, surface: u8) -> (f32, f32) {
+    let ((w50, c50), (w100, c100)) = if dark {
+        ((0.18, 0.22), (0.40, 0.45))
+    } else {
+        ((0.20, 0.35), (0.30, 0.50))
+    };
+    let at = f32::from(surface.min(100)) / 50.;
+    let between = |a: f32, b: f32, t: f32| a * (1. - t) + b * t;
+    if at <= 1. {
+        (between(0., w50, at), between(0., c50, at))
+    } else {
+        (between(w50, w100, at - 1.), between(c50, c100, at - 1.))
     }
 }
 
@@ -331,6 +363,27 @@ mod tests {
         assert_eq!(app("acrylic"), WindowBackgroundAppearance::Blurred);
         assert_eq!(app("solid"), WindowBackgroundAppearance::Opaque);
         assert_eq!(app("glass"), WindowBackgroundAppearance::Transparent);
+    }
+
+    #[test]
+    fn surface_sets_the_washes_only_over_running_glass() {
+        let look = parse(EXAMPLE.as_bytes()).unwrap();
+        let alphas = |glass_running| {
+            let (window, content) = look.washes(glass_running);
+            [window, content].map(|c| (c.unwrap().a * 100.).round() as i32)
+        };
+        // Acrylic, while the glass starts or after it failed: as the file says
+        assert_eq!(alphas(false), [40, 45]);
+        assert_eq!(alphas(true), [31, 36]);
+    }
+
+    #[test]
+    fn washes_are_those_of_rustyfiles() {
+        assert_eq!(glass_washes(true, 0), (0., 0.));
+        assert_eq!(glass_washes(true, 50), (0.18, 0.22));
+        assert_eq!(glass_washes(false, 50), (0.20, 0.35));
+        assert_eq!(glass_washes(true, 100), (0.40, 0.45));
+        assert_eq!(glass_washes(false, 100), (0.30, 0.50));
     }
 
     #[test]

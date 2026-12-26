@@ -8,6 +8,7 @@ Cursor packs for Windows, in one click: an add-on for [rustyfiles](https://githu
 - Imports your own packs from a `.zip` or a folder, and lets you check which file is which cursor.
 - Puts your earlier cursors back, or Windows' own.
 - Follows Windows' light and dark theme with a pack for each, if you turn it on.
+- Looks like your rustyfiles: its theme, colours, accent, font, text size, language and window material, HyperGlass included.
 
 ## Packs
 

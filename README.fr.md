@@ -8,6 +8,7 @@ Des packs de curseurs pour Windows, en un clic : un addon pour [rustyfiles](http
 - Importe tes propres packs depuis un `.zip` ou un dossier, et te laisse vérifier quel fichier sert à quoi.
 - Remet tes curseurs d'avant, ou ceux de Windows.
 - Suit le thème clair ou sombre de Windows avec un pack pour chacun, si tu l'actives.
+- Prend l'apparence de ton rustyfiles : thème, couleurs, accent, police, taille du texte, langue et matériau des fenêtres, HyperGlass compris.
 
 ## Packs
 

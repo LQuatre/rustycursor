@@ -79,6 +79,18 @@ fn program(bin: &Path) -> std::process::Command {
     c
 }
 
+/// Saves the settings, and starts or ends the switching when they turn it on or off.
+pub fn change(lib: &Library, settings: &Settings) -> Result<(), LibError> {
+    let was = lib.settings().follow_theme;
+    lib.save_settings(settings)?;
+    match (was, settings.follow_theme) {
+        (false, true) => enable(lib)?,
+        (true, false) => disable()?,
+        _ => {}
+    }
+    apply_now(lib)
+}
+
 /// For "Restore": the switching would undo it at the next sign-in or change of theme.
 pub fn give_up(lib: &Library) -> io::Result<()> {
     if lib.stop_following()? { disable() } else { Ok(()) }

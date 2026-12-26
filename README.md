@@ -41,6 +41,12 @@ the cursors in use do not break; delete that folder once you have restored yours
 
 Known limit: Windows may keep its own drawing for the two rare *location* and *person* cursors.
 
+## Command line
+
+- `--restore` puts your earlier cursors back; `--follow-theme=on` or `off` turns the light/dark switching on or off. Both work without a
+  window and end with 0, or 1 if they failed.
+- `--uninstall` does both: it ends the switching and puts your earlier cursors back. rustyfiles runs it before it removes the add-on.
+
 ## Build
 
 Rust (MSVC) on Windows: `cargo build --release -p rustycursor`. `cargo test --workspace` never touches your cursor settings.

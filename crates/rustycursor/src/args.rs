@@ -3,12 +3,22 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
+/// Work done without a window, for rustyfiles' page of this add-on. The program ends with 0 when it is done, 1 when it failed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Task {
+    /// `--restore`: the earlier cursors, as the window's own button does.
+    Restore,
+    /// `--follow-theme=on` or `off`: the switching with Windows' light and dark theme.
+    Follow(bool),
+}
+
 /// rustyfiles starts its add-ons with `--theme` and `--lang`, each followed by a value or `system`,
 /// and runs `--uninstall` before removing them.
 #[derive(Debug, Default, PartialEq)]
 pub struct Args {
     pub watch: bool,
     pub uninstall: bool,
+    pub task: Option<Task>,
     /// `None` follows Windows.
     pub dark: Option<bool>,
     pub lang: Option<String>,
@@ -34,6 +44,14 @@ pub fn read(args: impl IntoIterator<Item = OsString>) -> Args {
         match name {
             "--watch" => out.watch = true,
             "--uninstall" => out.uninstall = true,
+            "--restore" => out.task = Some(Task::Restore),
+            "--follow-theme" => {
+                out.task = match value().as_deref() {
+                    Some("on") => Some(Task::Follow(true)),
+                    Some("off") => Some(Task::Follow(false)),
+                    _ => None,
+                }
+            }
             "--theme" => {
                 out.dark = match value().as_deref() {
                     Some("light") => Some(false),
@@ -76,6 +94,18 @@ mod tests {
         assert_eq!(of(&["pack.zip"]).import, zip);
         assert_eq!(of(&["--theme", "dark", "pack.zip"]).import, zip);
         assert_eq!(of(&["pack.zip", "--lang", "fr"]).import, zip);
+    }
+
+    #[test]
+    fn work_without_a_window() {
+        assert_eq!(of(&["--restore"]).task, Some(Task::Restore));
+        assert_eq!(of(&["--follow-theme=on"]).task, Some(Task::Follow(true)));
+        assert_eq!(of(&["--follow-theme", "off"]).task, Some(Task::Follow(false)));
+        // as rustyfiles passes it: after its own options, and never a file to import
+        let all = of(&["--theme", "dark", "--lang", "fr", "--follow-theme=off"]);
+        assert_eq!((all.task, all.import), (Some(Task::Follow(false)), None));
+        assert_eq!(of(&["--follow-theme=maybe"]), Args::default());
+        assert_eq!(of(&["--follow-theme"]), Args::default());
     }
 
     #[test]

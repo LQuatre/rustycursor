@@ -1,10 +1,34 @@
-"""Draws the program's icon: assets/rustycursor.ico and assets/rustycursor-256.png. usage: python tools/icon.py"""
+"""Draws the program's icon: assets/rustycursor.svg, .ico and -256.png. usage: python tools/icon.py"""
 
 import struct
 import zlib
 from pathlib import Path
 
-ARROW = [(0.34, 0.20), (0.34, 0.74), (0.465, 0.625), (0.55, 0.81), (0.645, 0.765), (0.56, 0.585), (0.73, 0.575)]
+ORANGE, INK = (0xFF, 0x5B, 0x1F), (0x14, 0x11, 0x0F)
+
+# A pointer that also reads as the letter r, in thousandths of the picture's side.
+MARK = [
+    (310, 177), (303, 173), (296, 171), (288, 171), (280, 173), (273, 177), (268, 183), (264, 190), (262, 199),
+    (262, 834), (265, 843), (270, 851), (278, 856), (287, 860), (408, 860), (417, 857), (424, 853), (429, 847),
+    (433, 839), (434, 830), (434, 720), (437, 698), (442, 679), (449, 661), (459, 645), (474, 630), (486, 621),
+    (502, 612), (516, 606), (537, 600), (746, 569), (756, 564), (762, 556), (766, 546), (767, 536), (763, 525),
+    (755, 517),
+]
+LEFT, STEM, TOP, FOOT = 262, 434, 171, 860
+RADIUS, MARGIN = 225, 30
+
+
+def fitted(n):
+    """The mark in parts of the side. In small sizes its stem and its ends lie on whole pixels, so they stay sharp."""
+
+    def axis(a, b):
+        if n > 64:
+            return lambda v: v / 1000
+        p, q = round(a * n / 1000), round(b * n / 1000)
+        return lambda v: (p + (v - a) * (q - p) / (b - a)) / n
+
+    fx, fy = axis(LEFT, STEM), axis(TOP, FOOT)
+    return [(fx(x), fy(y)) for x, y in MARK]
 
 
 def inside(x, y, points):
@@ -15,21 +39,22 @@ def inside(x, y, points):
     return hit
 
 
-def tile(x, y, r=0.22, m=0.03):
+def tile(x, y, m, r=RADIUS / 1000):
     dx, dy = max(m + r - x, x - (1 - m - r), 0), max(m + r - y, y - (1 - m - r), 0)
     return dx * dx + dy * dy <= r * r
 
 
-def png(n, s=4):
-    rows = bytearray()
+def png(n):
+    s, margin = (8, round(MARGIN * n / 1000) / n) if n <= 64 else (4, MARGIN / 1000)
+    mark, rows = fitted(n), bytearray()
     for py in range(n):
         rows.append(0)
         for px in range(n):
             a = r = g = b = 0
             for k in range(s * s):
                 x, y = (px + (k % s + 0.5) / s) / n, (py + (k // s + 0.5) / s) / n
-                if tile(x, y):
-                    c = (255, 255, 255) if inside(x, y, ARROW) else (int(236 - 40 * y), int(108 - 50 * y), int(56 - 26 * y))
+                if tile(x, y, margin):
+                    c = INK if inside(x, y, mark) else ORANGE
                     a, r, g, b = a + 1, r + c[0], g + c[1], b + c[2]
             rows += bytes((r // a, g // a, b // a, a * 255 // (s * s))) if a else bytes(4)
 
@@ -49,3 +74,11 @@ for n, data in images:
     ico += struct.pack("<BBBBHHII", n % 256, n % 256, 0, 0, 1, 32, len(data), at)
     at += len(data)
 (out / "rustycursor.ico").write_bytes(ico + b"".join(d for _, d in images))
+box = f'x="{MARGIN}" y="{MARGIN}" width="{1000 - 2 * MARGIN}" height="{1000 - 2 * MARGIN}" rx="{RADIUS}"'
+path = "M" + "L".join(f"{x} {y}" for x, y in MARK) + "Z"
+(out / "rustycursor.svg").write_text(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">'
+    f'<rect {box} fill="#%02x%02x%02x"/><path d="{path}" fill="#%02x%02x%02x"/></svg>\n' % (*ORANGE, *INK),
+    encoding="utf-8",
+    newline="\n",
+)

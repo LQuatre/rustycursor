@@ -50,10 +50,15 @@ impl Main {
             })
             .child(
                 div().flex_1().min_h_0().child(
-                    div()
-                        .size_full()
-                        .overflow_y_scrollbar()
-                        .child(h_flex().flex_wrap().items_start().gap_3().px_4().pb_4().children(cards)),
+                    div().size_full().overflow_y_scrollbar().child(
+                        h_flex()
+                            .flex_wrap()
+                            .items_stretch()
+                            .gap_3()
+                            .px_4()
+                            .pb_4()
+                            .children(cards),
+                    ),
                 ),
             )
     }
@@ -175,7 +180,8 @@ impl Main {
                 move |this, over: &bool, window, _| this.hover(&key, *over, picture.as_deref(), window)
             }))
             .w(px(256.))
-            .h(px(280.))
+            // (a longer text makes the whole row higher)
+            .min_h(px(280.))
             .p_3()
             .gap_2()
             .rounded_lg()

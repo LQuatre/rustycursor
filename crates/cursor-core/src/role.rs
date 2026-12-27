@@ -73,7 +73,8 @@ impl Role {
         Role::ALL.into_iter().find(|r| r.reg_name().eq_ignore_ascii_case(name))
     }
 
-    /// The role a cursor file's name suggests, misspellings found in published packs included.
+    /// The role a cursor file's name suggests: the usual names, misspellings found in published packs included, and the
+    /// registry's own.
     pub fn from_file_name(file: &str) -> Option<Role> {
         let stem = file.rsplit_once('.').map_or(file, |(s, _)| s);
         let key: String = stem
@@ -99,7 +100,7 @@ impl Role {
             "link" | "linkselect" | "hand" => Role::Hand,
             "pin" | "location" | "locationselect" => Role::Pin,
             "person" | "personselect" => Role::Person,
-            _ => return None,
+            _ => return Role::from_reg_name(&key),
         })
     }
 }
@@ -140,6 +141,13 @@ mod tests {
         assert_eq!(Role::from_reg_name("crosshair"), Some(Role::Crosshair));
         for n in ["precisionhair", "Grab", "Pan", "Grabbing", "zoom-in"] {
             assert_eq!(Role::from_reg_name(n), None, "{n}");
+        }
+    }
+
+    #[test]
+    fn a_file_named_like_its_registry_value_has_that_role() {
+        for r in Role::ALL {
+            assert_eq!(Role::from_file_name(&format!("{}.cur", r.reg_name())), Some(r));
         }
     }
 

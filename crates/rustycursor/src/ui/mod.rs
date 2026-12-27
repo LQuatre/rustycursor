@@ -36,7 +36,7 @@ type Place = String;
 const WINDOW: &str = "";
 const IMPORT: &str = "import";
 
-/// The icon's orange, with a text colour that can be read on it.
+/// A softer orange than the icon's, with a text colour that can be read on it.
 const ACCENT: u32 = 0xEC6C38;
 const ACCENT_HOVER: u32 = 0xF58253;
 const ACCENT_PRESSED: u32 = 0xD45A29;

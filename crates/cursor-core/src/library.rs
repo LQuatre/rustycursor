@@ -198,7 +198,13 @@ impl Library {
                 let _ = std::fs::remove_dir_all(&to);
                 return Err(e.into());
             }
-            pack::discover(&to)?
+            let mut found = pack::discover(&to)?;
+            // a pack at the top of a zip has no folder of its own to be named after
+            let unnamed = |p: &&mut FoundPack| p.dir == to && to.file_name().is_some_and(|ours| *ours == *p.name);
+            if let (Some(p), Some(zip)) = (found.iter_mut().find(unnamed), path.file_stem()) {
+                p.name = zip.to_string_lossy().into_owned();
+            }
+            found
         };
         if found.is_empty() {
             Err(LibError::NoPack)
@@ -494,6 +500,20 @@ mod tests {
             z.write_all(&cursor()).unwrap();
         }
         z.finish().unwrap().into_inner()
+    }
+
+    #[test]
+    fn a_zip_without_a_folder_is_named_after_the_zip() {
+        let s = setup();
+        let mut z = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        z.start_file("Pointer.cur", zip::write::SimpleFileOptions::default())
+            .unwrap();
+        z.write_all(&cursor()).unwrap();
+        let path = s.dir.path().join("Neon v2.1.zip");
+        std::fs::write(&path, z.finish().unwrap().into_inner()).unwrap();
+        let found = s.lib.inspect(&path).unwrap();
+        assert_eq!(found[0].name, "Neon v2.1");
+        assert_eq!(s.lib.import(&found[0]).unwrap().name, "Neon v2.1");
     }
 
     fn listed(zip: &[u8], sha256: Option<&str>) -> (Family, Variant) {

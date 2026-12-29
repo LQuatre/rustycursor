@@ -1,4 +1,11 @@
-//! The interface's words, in English and French.
+//! The interface's words. The English is written here. Every other language is a file in `locales`, with one text per
+//! line: the English, a tab, the translation. `{}` stands for a file's name or for what Windows answered.
+//!
+//! To add a language, copy `locales/fr.tsv`, translate what follows each tab, and add its name to `LANGUAGES`.
+//! A text that a file does not have yet is shown in English.
+
+use std::collections::HashMap;
+use std::sync::LazyLock;
 
 use cursor_core::archive::ArchiveError;
 use cursor_core::download::DownloadError;
@@ -6,228 +13,241 @@ use cursor_core::library::LibError;
 use cursor_core::registry::RegError;
 use cursor_core::role::Role;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Lang {
-    En,
-    Fr,
+macro_rules! languages {
+    ($($code:literal),* $(,)?) => {
+        &[$(($code, include_str!(concat!("../locales/", $code, ".tsv")))),*]
+    };
 }
+
+/// The languages besides English: the name of each one's file, which is how its locale names start, and what is in it.
+const LANGUAGES: &[(&str, &str)] = languages!["fr"];
+
+/// The translations of each language, by their English text.
+static TABLES: LazyLock<Vec<HashMap<&str, &str>>> = LazyLock::new(|| {
+    let table = |file: &'static str| file.lines().filter_map(|line| line.split_once('\t')).collect();
+    LANGUAGES.iter().map(|(_, file)| table(file)).collect()
+});
+
+/// A place in `LANGUAGES`, or none for English.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Lang(Option<usize>);
 
 impl Lang {
     pub fn from_locale(name: &str) -> Lang {
         let language = name.split(['-', '_']).next().unwrap_or_default();
-        if language.eq_ignore_ascii_case("fr") {
-            Lang::Fr
-        } else {
-            Lang::En
+        Lang(
+            LANGUAGES
+                .iter()
+                .position(|(code, _)| language.eq_ignore_ascii_case(code)),
+        )
+    }
+
+    fn text(self, english: &'static str) -> &'static str {
+        self.0.and_then(|n| TABLES[n].get(english).copied()).unwrap_or(english)
+    }
+}
+
+macro_rules! keys {
+    ($($key:ident: $english:literal,)*) => {
+        #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+        pub enum Key {
+            $($key),*
         }
-    }
-}
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Key {
-    InUse,
-    OtherCursors,
-    Restore,
-    RestoreMine,
-    RestoreWindows,
-    Import,
-    InstallAndApply,
-    Installing,
-    Apply,
-    Active,
-    Remove,
-    OpenPage,
-    Source,
-    By,
-    NoLicence,
-    Imported,
-    OfWindows,
-    LinkHint,
-    Offline,
-    ImportZip,
-    ImportFolder,
-    ImportTitle,
-    Cancel,
-    NeedsArrow,
-    NoFile,
-    FollowTheme,
-    PackForLight,
-    PackForDark,
-    NotChosen,
-    NoPackYet,
-    DropHere,
-}
+        #[cfg(test)]
+        const KEYS: &[Key] = &[$(Key::$key),*];
 
-pub fn t(lang: Lang, key: Key) -> &'static str {
-    let (en, fr) = match key {
-        Key::InUse => ("In use", "Utilisé"),
-        Key::OtherCursors => ("Other cursors", "Autres curseurs"),
-        Key::Restore => ("Restore", "Restaurer"),
-        Key::RestoreMine => ("My earlier cursors", "Mes curseurs d'avant"),
-        Key::RestoreWindows => ("Windows' default cursors", "Curseurs Windows par défaut"),
-        Key::Import => ("Import", "Importer"),
-        Key::InstallAndApply => ("Install and apply", "Installer et appliquer"),
-        Key::Installing => ("Installing", "Installation"),
-        Key::Apply => ("Apply", "Appliquer"),
-        Key::Active => ("Active", "Actif"),
-        Key::Remove => ("Remove", "Supprimer"),
-        Key::OpenPage => ("Open the page", "Ouvrir la page"),
-        Key::Source => ("Source", "Source"),
-        Key::By => ("by", "par"),
-        Key::NoLicence => ("no licence stated", "licence non précisée"),
-        Key::Imported => ("Imported by you", "Importé par toi"),
-        Key::OfWindows => ("Already on this PC", "Déjà sur ce PC"),
-        Key::LinkHint => (
-            "Download it from the author's page, then import the file here.",
-            "Télécharge-le sur la page de l'auteur, puis importe le fichier ici.",
-        ),
-        Key::Offline => (
-            "No connection: showing the last known list.",
-            "Pas de connexion : dernière liste connue.",
-        ),
-        Key::ImportZip => ("A .zip file…", "Un fichier .zip…"),
-        Key::ImportFolder => ("A folder…", "Un dossier…"),
-        Key::ImportTitle => ("Check the cursors", "Vérifie les curseurs"),
-        Key::Cancel => ("Cancel", "Annuler"),
-        Key::NeedsArrow => ("Choose a file for the arrow.", "Choisis un fichier pour la flèche."),
-        Key::NoFile => ("None", "Aucun"),
-        Key::FollowTheme => (
-            "Follow Windows' light and dark theme",
-            "Suivre le thème clair ou sombre de Windows",
-        ),
-        Key::PackForLight => ("Light", "Clair"),
-        Key::PackForDark => ("Dark", "Sombre"),
-        Key::NotChosen => ("choose", "à choisir"),
-        Key::NoPackYet => ("Install a pack first.", "Installe d'abord un pack."),
-        Key::DropHere => (
-            "Drop a zip or a folder to import it",
-            "Dépose un zip ou un dossier pour l'importer",
-        ),
+        pub fn t(lang: Lang, key: Key) -> &'static str {
+            lang.text(match key {
+                $(Key::$key => $english),*
+            })
+        }
     };
-    match lang {
-        Lang::En => en,
-        Lang::Fr => fr,
-    }
+}
+
+keys! {
+    InUse: "In use",
+    OtherCursors: "Other cursors",
+    Restore: "Restore",
+    RestoreMine: "My earlier cursors",
+    RestoreWindows: "Windows' default cursors",
+    Import: "Import",
+    InstallAndApply: "Install and apply",
+    Installing: "Installing",
+    Apply: "Apply",
+    Active: "Active",
+    Remove: "Remove",
+    OpenPage: "Open the page",
+    Source: "Source",
+    By: "by",
+    NoLicence: "no licence stated",
+    Imported: "Imported by you",
+    OfWindows: "Already on this PC",
+    LinkHint: "Download it from the author's page, then import the file here.",
+    Offline: "No connection: showing the last known list.",
+    ImportZip: "A .zip file…",
+    ImportFolder: "A folder…",
+    ImportTitle: "Check the cursors",
+    Cancel: "Cancel",
+    NeedsArrow: "Choose a file for the arrow.",
+    NoFile: "None",
+    FollowTheme: "Follow Windows' light and dark theme",
+    PackForLight: "Light",
+    PackForDark: "Dark",
+    NotChosen: "choose",
+    NoPackYet: "Install a pack first.",
+    DropHere: "Drop a zip or a folder to import it",
 }
 
 /// What a cursor is for.
 pub fn role(lang: Lang, role: Role) -> &'static str {
-    let (en, fr) = match role {
-        Role::Arrow => ("Arrow", "Flèche"),
-        Role::Help => ("Help", "Aide"),
-        Role::AppStarting => ("Working in the background", "Travail en arrière-plan"),
-        Role::Wait => ("Busy", "Occupé"),
-        Role::Crosshair => ("Precision", "Précision"),
-        Role::IBeam => ("Text", "Texte"),
-        Role::NWPen => ("Handwriting", "Écriture manuscrite"),
-        Role::No => ("Unavailable", "Non disponible"),
-        Role::SizeNS => ("Resize, vertical", "Redimensionner, vertical"),
-        Role::SizeWE => ("Resize, horizontal", "Redimensionner, horizontal"),
-        Role::SizeNWSE => ("Resize, diagonal 1", "Redimensionner, diagonale 1"),
-        Role::SizeNESW => ("Resize, diagonal 2", "Redimensionner, diagonale 2"),
-        Role::SizeAll => ("Move", "Déplacer"),
-        Role::UpArrow => ("Alternate", "Autre sélection"),
-        Role::Hand => ("Link", "Lien"),
-        Role::Pin => ("Location", "Lieu"),
-        Role::Person => ("Person", "Personne"),
-    };
-    match lang {
-        Lang::En => en,
-        Lang::Fr => fr,
-    }
+    lang.text(match role {
+        Role::Arrow => "Arrow",
+        Role::Help => "Help",
+        Role::AppStarting => "Working in the background",
+        Role::Wait => "Busy",
+        Role::Crosshair => "Precision",
+        Role::IBeam => "Text",
+        Role::NWPen => "Handwriting",
+        Role::No => "Unavailable",
+        Role::SizeNS => "Resize, vertical",
+        Role::SizeWE => "Resize, horizontal",
+        Role::SizeNWSE => "Resize, diagonal 1",
+        Role::SizeNESW => "Resize, diagonal 2",
+        Role::SizeAll => "Move",
+        Role::UpArrow => "Alternate",
+        Role::Hand => "Link",
+        Role::Pin => "Location",
+        Role::Person => "Person",
+    })
 }
 
 /// An error in words a user can act on.
 pub fn error(lang: Lang, e: &LibError) -> String {
+    let (english, detail) = english_error(e);
+    lang.text(english).replace("{}", &detail)
+}
+
+/// The English text of an error, and what goes in its `{}`.
+fn english_error(e: &LibError) -> (&'static str, String) {
     /// Windows' numbers for a full disk.
     const FULL: [i32; 2] = [39, 112];
-    let io = |e: &std::io::Error| match e.raw_os_error() {
-        Some(n) if FULL.contains(&n) => (
-            "The disk is full. Nothing was installed.".into(),
-            "Le disque est plein. Rien n'a été installé.".into(),
-        ),
-        _ => (
-            format!("A file could not be read or written: {e}"),
-            format!("Un fichier n'a pas pu être lu ou écrit : {e}"),
-        ),
-    };
-    let (en, fr) = match e {
-        LibError::Download(DownloadError::Io(e)) | LibError::Archive(ArchiveError::Io(e)) | LibError::Io(e) => io(e),
-        LibError::Download(DownloadError::Network(_)) => (
-            "The download did not work. Check your connection, then try again.".into(),
-            "Téléchargement impossible. Vérifie ta connexion, puis réessaie.".into(),
-        ),
-        LibError::Download(DownloadError::WrongFile) => (
-            "The file is not the expected one. It was not installed.".into(),
-            "Le fichier reçu n'est pas celui attendu. Il n'a pas été installé.".into(),
-        ),
-        LibError::Archive(ArchiveError::TooLarge) => (
-            "This file is too large for a cursor pack.".into(),
-            "Ce fichier est trop gros pour un pack de curseurs.".into(),
-        ),
-        LibError::Archive(ArchiveError::UnsafePath(_)) => (
-            "This zip tries to write outside its folder. It was refused.".into(),
-            "Ce zip essaie d'écrire hors de son dossier. Il a été refusé.".into(),
-        ),
-        LibError::Archive(ArchiveError::Invalid(_)) => (
-            "This is not a zip. Extract the archive first, then drop its folder here.".into(),
-            "Ce n'est pas un zip. Extrais d'abord l'archive, puis dépose son dossier ici.".into(),
-        ),
-        LibError::NoPack => (
-            "No cursor pack was found in it.".into(),
-            "Aucun pack de curseurs trouvé dedans.".into(),
-        ),
-        LibError::BadCursor(f) => (
-            format!("Windows cannot read {f} as a cursor."),
-            format!("Windows ne peut pas lire {f} comme un curseur."),
-        ),
-        LibError::NotFound(_) => ("This pack is no longer there.".into(), "Ce pack n'est plus là.".into()),
+    let plain = |english| (english, String::new());
+    match e {
+        LibError::Download(DownloadError::Io(e)) | LibError::Archive(ArchiveError::Io(e)) | LibError::Io(e) => {
+            match e.raw_os_error() {
+                Some(n) if FULL.contains(&n) => plain("The disk is full. Nothing was installed."),
+                _ => ("A file could not be read or written: {}", e.to_string()),
+            }
+        }
+        LibError::Download(DownloadError::Network(_)) => {
+            plain("The download did not work. Check your connection, then try again.")
+        }
+        LibError::Download(DownloadError::WrongFile) => {
+            plain("The file is not the expected one. It was not installed.")
+        }
+        LibError::Archive(ArchiveError::TooLarge) => plain("This file is too large for a cursor pack."),
+        LibError::Archive(ArchiveError::UnsafePath(_)) => {
+            plain("This zip tries to write outside its folder. It was refused.")
+        }
+        LibError::Archive(ArchiveError::Invalid(_)) => {
+            plain("This is not a zip. Extract the archive first, then drop its folder here.")
+        }
+        LibError::NoPack => plain("No cursor pack was found in it."),
+        LibError::BadCursor(f) => ("Windows cannot read {} as a cursor.", f.clone()),
+        LibError::NotFound(_) => plain("This pack is no longer there."),
         LibError::Registry(RegError::MissingFile(f)) => (
-            format!(
-                "A file of this pack is missing: {}. Your cursors were not changed.",
-                f.display()
-            ),
-            format!(
-                "Il manque un fichier de ce pack : {}. Tes curseurs n'ont pas changé.",
-                f.display()
-            ),
+            "A file of this pack is missing: {}. Your cursors were not changed.",
+            f.display().to_string(),
         ),
-        LibError::Registry(RegError::Windows(e)) => (
-            format!("Windows refused the change: {e}"),
-            format!("Windows a refusé le changement : {e}"),
-        ),
-    };
-    match lang {
-        Lang::En => en,
-        Lang::Fr => fr,
+        LibError::Registry(RegError::Windows(e)) => ("Windows refused the change: {}", e.clone()),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use cursor_core::download::DownloadError;
+
+    const ENGLISH: Lang = Lang(None);
+
+    /// One of each error, in no order.
+    fn errors() -> Vec<LibError> {
+        let io = std::io::Error::from_raw_os_error;
+        vec![
+            LibError::Io(io(112)),
+            LibError::Io(io(5)),
+            LibError::Download(DownloadError::Network("dns".into())),
+            LibError::Download(DownloadError::WrongFile),
+            LibError::Archive(ArchiveError::TooLarge),
+            LibError::Archive(ArchiveError::UnsafePath("../x".into())),
+            LibError::Archive(ArchiveError::Invalid("no".into())),
+            LibError::NoPack,
+            LibError::BadCursor("Link.cur".into()),
+            LibError::NotFound("x".into()),
+            LibError::Registry(RegError::MissingFile("Link.cur".into())),
+            LibError::Registry(RegError::Windows("no".into())),
+        ]
+    }
 
     #[test]
     fn locale() {
-        assert_eq!(Lang::from_locale("fr-CA"), Lang::Fr);
-        assert_eq!(Lang::from_locale("FR"), Lang::Fr);
-        assert_eq!(Lang::from_locale("de-DE"), Lang::En);
-        assert_eq!(Lang::from_locale(""), Lang::En);
+        let french = Lang::from_locale("fr");
+        assert_ne!(french, ENGLISH);
+        assert_eq!(Lang::from_locale("fr-CA"), french);
+        assert_eq!(Lang::from_locale("fr_FR"), french);
+        assert_eq!(Lang::from_locale("FR"), french);
+        assert_eq!(Lang::from_locale("en-US"), ENGLISH);
+        assert_eq!(Lang::from_locale(""), ENGLISH);
+    }
+
+    /// A line whose English is not a text of the app would never be shown: a typing mistake, or a text that changed.
+    #[test]
+    fn every_line_translates_a_text_of_the_app() {
+        let mut english: Vec<&str> = KEYS.iter().map(|&key| t(ENGLISH, key)).collect();
+        english.extend(Role::ALL.map(|r| role(ENGLISH, r)));
+        english.extend(errors().iter().map(|e| english_error(e).0));
+        let files = std::fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/locales")).unwrap();
+        assert_eq!(files.count(), LANGUAGES.len(), "a file is not in LANGUAGES");
+        for ((code, file), table) in LANGUAGES.iter().zip(TABLES.iter()) {
+            assert_eq!(
+                file.lines().count(),
+                table.len(),
+                "{code}: a line without a tab, or one text twice"
+            );
+            for (from, to) in table {
+                assert!(english.contains(from), "{code}: not a text of the app: {from}");
+                assert!(!to.trim().is_empty(), "{code}: empty: {from}");
+                assert_eq!(
+                    from.matches("{}").count(),
+                    to.matches("{}").count(),
+                    "{code}: {{}} in {to}"
+                );
+            }
+        }
+        let french = &TABLES[Lang::from_locale("fr").0.unwrap()];
+        let missing: Vec<_> = english.iter().filter(|text| !french.contains_key(*text)).collect();
+        assert!(missing.is_empty(), "not in fr.tsv: {missing:?}");
     }
 
     #[test]
     fn the_restore_choices_say_what_they_do() {
-        assert_eq!(t(Lang::Fr, Key::RestoreMine), "Mes curseurs d'avant");
-        assert_eq!(t(Lang::Fr, Key::RestoreWindows), "Curseurs Windows par défaut");
+        let french = Lang::from_locale("fr");
+        assert_eq!(t(french, Key::RestoreMine), "Mes curseurs d'avant");
+        assert_eq!(t(french, Key::RestoreWindows), "Curseurs Windows par défaut");
     }
 
     #[test]
     fn errors_are_plain_words() {
+        let french = Lang::from_locale("fr");
         let full = LibError::Io(std::io::Error::from_raw_os_error(112));
-        assert_eq!(error(Lang::Fr, &full), "Le disque est plein. Rien n'a été installé.");
-        assert!(error(Lang::En, &LibError::BadCursor("Link.cur".into())).contains("Link.cur"));
+        assert_eq!(error(french, &full), "Le disque est plein. Rien n'a été installé.");
+        let bad = LibError::BadCursor("Link.cur".into());
+        assert_eq!(error(ENGLISH, &bad), "Windows cannot read Link.cur as a cursor.");
+        assert_eq!(
+            error(french, &bad),
+            "Windows ne peut pas lire Link.cur comme un curseur."
+        );
         let offline = LibError::Download(DownloadError::Network("dns".into()));
-        assert!(error(Lang::Fr, &offline).starts_with("Téléchargement impossible"));
+        assert!(error(french, &offline).starts_with("Téléchargement impossible"));
     }
 }

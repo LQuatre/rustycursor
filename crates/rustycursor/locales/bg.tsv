@@ -1,0 +1,60 @@
+In use	Използва се
+Other cursors	Други курсори
+Restore	Възстановяване
+My earlier cursors	Предишните ми курсори
+Windows' default cursors	Стандартните курсори на Windows
+Import	Импортиране
+Install and apply	Инсталирай и приложи
+Installing	Инсталиране
+Apply	Приложи
+Active	Активен
+Remove	Премахни
+Open the page	Отвори страницата
+Source	Източник
+by	от
+no licence stated	лицензът не е посочен
+Imported by you	Импортиран от вас
+Already on this PC	Вече е на този компютър
+Download it from the author's page, then import the file here.	Изтеглете го от страницата на автора, след което импортирайте файла тук.
+No connection: showing the last known list.	Няма връзка: показва се последният известен списък.
+A .zip file…	Файл .zip…
+A folder…	Папка…
+Check the cursors	Проверете курсорите
+Cancel	Отказ
+Choose a file for the arrow.	Изберете файл за стрелката.
+None	Няма
+Follow Windows' light and dark theme	Следвай светлата и тъмната тема на Windows
+Light	Светла
+Dark	Тъмна
+choose	изберете
+Install a pack first.	Първо инсталирайте пакет.
+Drop a zip or a folder to import it	Пуснете zip или папка тук, за да импортирате
+Arrow	Стрелка
+Help	Помощ
+Working in the background	Работа във фонов режим
+Busy	Зает
+Precision	Прецизност
+Text	Текст
+Handwriting	Ръкописен текст
+Unavailable	Недостъпно
+Resize, vertical	Преоразмеряване, вертикално
+Resize, horizontal	Преоразмеряване, хоризонтално
+Resize, diagonal 1	Преоразмеряване, диагонално 1
+Resize, diagonal 2	Преоразмеряване, диагонално 2
+Move	Преместване
+Alternate	Алтернативен избор
+Link	Връзка
+Location	Местоположение
+Person	Човек
+The disk is full. Nothing was installed.	Дискът е пълен. Нищо не беше инсталирано.
+A file could not be read or written: {}	Файл не можа да бъде прочетен или записан: {}
+The download did not work. Check your connection, then try again.	Изтеглянето не успя. Проверете връзката и опитайте отново.
+The file is not the expected one. It was not installed.	Това не е очакваният файл. Не беше инсталиран.
+This file is too large for a cursor pack.	Този файл е твърде голям за пакет с курсори.
+This zip tries to write outside its folder. It was refused.	Този zip се опитва да пише извън папката си. Беше отказан.
+This is not a zip. Extract the archive first, then drop its folder here.	Това не е zip. Първо разархивирайте архива, след което пуснете папката му тук.
+No cursor pack was found in it.	В него не беше намерен пакет с курсори.
+Windows cannot read {} as a cursor.	Windows не може да прочете {} като курсор.
+This pack is no longer there.	Този пакет вече го няма.
+A file of this pack is missing: {}. Your cursors were not changed.	Липсва файл от този пакет: {}. Курсорите ви не бяха променени.
+Windows refused the change: {}	Windows отказа промяната: {}

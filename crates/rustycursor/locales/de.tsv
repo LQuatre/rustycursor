@@ -1,0 +1,60 @@
+In use	In Verwendung
+Other cursors	Andere Cursor
+Restore	Wiederherstellen
+My earlier cursors	Meine früheren Cursor
+Windows' default cursors	Standardcursor von Windows
+Import	Importieren
+Install and apply	Installieren und anwenden
+Installing	Wird installiert
+Apply	Anwenden
+Active	Aktiv
+Remove	Entfernen
+Open the page	Seite öffnen
+Source	Quelle
+by	von
+no licence stated	keine Lizenz angegeben
+Imported by you	Von dir importiert
+Already on this PC	Bereits auf diesem PC
+Download it from the author's page, then import the file here.	Lade es auf der Seite des Autors herunter und importiere die Datei dann hier.
+No connection: showing the last known list.	Keine Verbindung: Die letzte bekannte Liste wird angezeigt.
+A .zip file…	Eine ZIP-Datei…
+A folder…	Ein Ordner…
+Check the cursors	Cursor prüfen
+Cancel	Abbrechen
+Choose a file for the arrow.	Wähle eine Datei für den Pfeil.
+None	Keine
+Follow Windows' light and dark theme	Hellem und dunklem Windows-Design folgen
+Light	Hell
+Dark	Dunkel
+choose	auswählen
+Install a pack first.	Installiere zuerst ein Paket.
+Drop a zip or a folder to import it	ZIP-Datei oder Ordner zum Importieren hier ablegen
+Arrow	Pfeil
+Help	Hilfe
+Working in the background	Arbeitet im Hintergrund
+Busy	Beschäftigt
+Precision	Präzision
+Text	Text
+Handwriting	Handschrift
+Unavailable	Nicht verfügbar
+Resize, vertical	Größe ändern, vertikal
+Resize, horizontal	Größe ändern, horizontal
+Resize, diagonal 1	Größe ändern, diagonal 1
+Resize, diagonal 2	Größe ändern, diagonal 2
+Move	Verschieben
+Alternate	Alternative Auswahl
+Link	Link
+Location	Ort
+Person	Person
+The disk is full. Nothing was installed.	Der Datenträger ist voll. Es wurde nichts installiert.
+A file could not be read or written: {}	Eine Datei konnte nicht gelesen oder geschrieben werden: {}
+The download did not work. Check your connection, then try again.	Der Download hat nicht geklappt. Prüfe deine Verbindung und versuche es noch einmal.
+The file is not the expected one. It was not installed.	Die Datei ist nicht die erwartete. Sie wurde nicht installiert.
+This file is too large for a cursor pack.	Diese Datei ist zu groß für ein Cursorpaket.
+This zip tries to write outside its folder. It was refused.	Diese ZIP-Datei versucht, außerhalb ihres Ordners zu schreiben. Sie wurde abgelehnt.
+This is not a zip. Extract the archive first, then drop its folder here.	Das ist keine ZIP-Datei. Entpacke zuerst das Archiv und lege dann seinen Ordner hier ab.
+No cursor pack was found in it.	Darin wurde kein Cursorpaket gefunden.
+Windows cannot read {} as a cursor.	Windows kann {} nicht als Cursor lesen.
+This pack is no longer there.	Dieses Paket ist nicht mehr vorhanden.
+A file of this pack is missing: {}. Your cursors were not changed.	Eine Datei dieses Pakets fehlt: {}. Deine Cursor wurden nicht geändert.
+Windows refused the change: {}	Windows hat die Änderung abgelehnt: {}

@@ -1,0 +1,60 @@
+In use	Выкарыстоўваецца
+Other cursors	Іншыя курсоры
+Restore	Аднавіць
+My earlier cursors	Мае ранейшыя курсоры
+Windows' default cursors	Стандартныя курсоры Windows
+Import	Імпарт
+Install and apply	Усталяваць і ўжыць
+Installing	Усталяванне
+Apply	Ужыць
+Active	Актыўны
+Remove	Выдаліць
+Open the page	Адкрыць старонку
+Source	Крыніца
+by	аўтар:
+no licence stated	ліцэнзія не ўказана
+Imported by you	Імпартавана вамі
+Already on this PC	Ужо на гэтым камп’ютары
+Download it from the author's page, then import the file here.	Спампуйце яго на старонцы аўтара, потым імпартуйце файл сюды.
+No connection: showing the last known list.	Няма злучэння: паказаны апошні вядомы спіс.
+A .zip file…	Файл .zip…
+A folder…	Папка…
+Check the cursors	Праверце курсоры
+Cancel	Скасаваць
+Choose a file for the arrow.	Выберыце файл для стрэлкі.
+None	Няма
+Follow Windows' light and dark theme	Прытрымлівацца светлай і цёмнай тэмы Windows
+Light	Светлая
+Dark	Цёмная
+choose	выбраць
+Install a pack first.	Спачатку ўсталюйце набор.
+Drop a zip or a folder to import it	Перацягніце сюды zip або папку, каб імпартаваць
+Arrow	Стрэлка
+Help	Даведка
+Working in the background	Праца ў фоне
+Busy	Занята
+Precision	Дакладны выбар
+Text	Тэкст
+Handwriting	Рукапісны ўвод
+Unavailable	Недаступна
+Resize, vertical	Змена памеру, па вертыкалі
+Resize, horizontal	Змена памеру, па гарызанталі
+Resize, diagonal 1	Змена памеру, па дыяганалі 1
+Resize, diagonal 2	Змена памеру, па дыяганалі 2
+Move	Перамяшчэнне
+Alternate	Дадатковы выбар
+Link	Спасылка
+Location	Размяшчэнне
+Person	Чалавек
+The disk is full. Nothing was installed.	Дыск запоўнены. Нічога не ўсталявана.
+A file could not be read or written: {}	Не ўдалося прачытаць або запісаць файл: {}
+The download did not work. Check your connection, then try again.	Спампаваць не ўдалося. Праверце злучэнне і паспрабуйце яшчэ раз.
+The file is not the expected one. It was not installed.	Гэта не той файл, які чакаўся. Ён не ўсталяваны.
+This file is too large for a cursor pack.	Гэты файл завялікі для набору курсораў.
+This zip tries to write outside its folder. It was refused.	Гэты zip спрабуе запісаць файлы па-за сваёй папкай. Ён адхілены.
+This is not a zip. Extract the archive first, then drop its folder here.	Гэта не zip. Спачатку распакуйце архіў, потым перацягніце сюды яго папку.
+No cursor pack was found in it.	Набору курсораў у ім не знойдзена.
+Windows cannot read {} as a cursor.	Windows не можа прачытаць {} як курсор.
+This pack is no longer there.	Гэтага набору больш няма.
+A file of this pack is missing: {}. Your cursors were not changed.	Не хапае файла з гэтага набору: {}. Вашы курсоры не зменены.
+Windows refused the change: {}	Windows адхіліла змену: {}

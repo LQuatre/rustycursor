@@ -1,0 +1,60 @@
+In use	In gebruik
+Other cursors	Andere cursors
+Restore	Herstellen
+My earlier cursors	Mijn eerdere cursors
+Windows' default cursors	Standaardcursors van Windows
+Import	Importeren
+Install and apply	Installeren en toepassen
+Installing	Installeren…
+Apply	Toepassen
+Active	Actief
+Remove	Verwijderen
+Open the page	Pagina openen
+Source	Bron
+by	door
+no licence stated	geen licentie vermeld
+Imported by you	Door jou geïmporteerd
+Already on this PC	Al op deze pc
+Download it from the author's page, then import the file here.	Download het van de pagina van de maker en importeer het bestand daarna hier.
+No connection: showing the last known list.	Geen verbinding: de laatst bekende lijst wordt getoond.
+A .zip file…	Een zip-bestand…
+A folder…	Een map…
+Check the cursors	Controleer de cursors
+Cancel	Annuleren
+Choose a file for the arrow.	Kies een bestand voor de pijl.
+None	Geen
+Follow Windows' light and dark theme	Het lichte of donkere thema van Windows volgen
+Light	Licht
+Dark	Donker
+choose	kiezen
+Install a pack first.	Installeer eerst een pakket.
+Drop a zip or a folder to import it	Zet hier een zip of een map neer om te importeren
+Arrow	Pijl
+Help	Help
+Working in the background	Bezig op de achtergrond
+Busy	Bezet
+Precision	Precisie
+Text	Tekst
+Handwriting	Handschrift
+Unavailable	Niet beschikbaar
+Resize, vertical	Formaat wijzigen, verticaal
+Resize, horizontal	Formaat wijzigen, horizontaal
+Resize, diagonal 1	Formaat wijzigen, diagonaal 1
+Resize, diagonal 2	Formaat wijzigen, diagonaal 2
+Move	Verplaatsen
+Alternate	Alternatieve selectie
+Link	Koppeling
+Location	Locatie
+Person	Persoon
+The disk is full. Nothing was installed.	De schijf is vol. Er is niets geïnstalleerd.
+A file could not be read or written: {}	Een bestand kon niet worden gelezen of geschreven: {}
+The download did not work. Check your connection, then try again.	Het downloaden is niet gelukt. Controleer je verbinding en probeer het opnieuw.
+The file is not the expected one. It was not installed.	Dit is niet het verwachte bestand. Het is niet geïnstalleerd.
+This file is too large for a cursor pack.	Dit bestand is te groot voor een cursorpakket.
+This zip tries to write outside its folder. It was refused.	Deze zip probeert buiten zijn map te schrijven. Hij is geweigerd.
+This is not a zip. Extract the archive first, then drop its folder here.	Dit is geen zip. Pak eerst het archief uit en zet daarna de map ervan hier neer.
+No cursor pack was found in it.	Er is geen cursorpakket in gevonden.
+Windows cannot read {} as a cursor.	Windows kan {} niet als cursor lezen.
+This pack is no longer there.	Dit pakket is er niet meer.
+A file of this pack is missing: {}. Your cursors were not changed.	Er ontbreekt een bestand van dit pakket: {}. Je cursors zijn niet gewijzigd.
+Windows refused the change: {}	Windows heeft de wijziging geweigerd: {}

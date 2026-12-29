@@ -1,0 +1,60 @@
+In use	בשימוש
+Other cursors	סמנים אחרים
+Restore	שחזר
+My earlier cursors	הסמנים הקודמים שלי
+Windows' default cursors	סמני ברירת המחדל של Windows
+Import	ייבוא
+Install and apply	התקן והחל
+Installing	מתבצעת התקנה
+Apply	החל
+Active	פעיל
+Remove	הסר
+Open the page	פתח את הדף
+Source	מקור
+by	מאת
+no licence stated	לא צוין רישיון
+Imported by you	יובא על ידך
+Already on this PC	כבר נמצא במחשב זה
+Download it from the author's page, then import the file here.	יש להוריד מהדף של היוצר ואז לייבא את הקובץ לכאן.
+No connection: showing the last known list.	אין חיבור: מוצגת הרשימה האחרונה הידועה.
+A .zip file…	קובץ ‎.zip…
+A folder…	תיקייה…
+Check the cursors	בדיקת הסמנים
+Cancel	ביטול
+Choose a file for the arrow.	יש לבחור קובץ עבור החץ.
+None	ללא
+Follow Windows' light and dark theme	התאם לערכת הנושא הבהירה והכהה של Windows
+Light	בהיר
+Dark	כהה
+choose	בחירה
+Install a pack first.	יש להתקין חבילה תחילה.
+Drop a zip or a folder to import it	יש לשחרר כאן zip או תיקייה כדי לייבא
+Arrow	חץ
+Help	עזרה
+Working in the background	עובד ברקע
+Busy	עסוק
+Precision	דיוק
+Text	טקסט
+Handwriting	כתב יד
+Unavailable	לא זמין
+Resize, vertical	שינוי גודל, אנכי
+Resize, horizontal	שינוי גודל, אופקי
+Resize, diagonal 1	שינוי גודל, אלכסוני 1
+Resize, diagonal 2	שינוי גודל, אלכסוני 2
+Move	העברה
+Alternate	בחירה חלופית
+Link	קישור
+Location	מיקום
+Person	אדם
+The disk is full. Nothing was installed.	הדיסק מלא. לא הותקן דבר.
+A file could not be read or written: {}	לא ניתן היה לקרוא או לכתוב קובץ: {}
+The download did not work. Check your connection, then try again.	ההורדה לא הצליחה. יש לבדוק את החיבור ולנסות שוב.
+The file is not the expected one. It was not installed.	זה לא הקובץ הצפוי. הוא לא הותקן.
+This file is too large for a cursor pack.	הקובץ הזה גדול מדי עבור חבילת סמנים.
+This zip tries to write outside its folder. It was refused.	קובץ ה-zip הזה מנסה לכתוב מחוץ לתיקייה שלו. הוא נדחה.
+This is not a zip. Extract the archive first, then drop its folder here.	זה לא קובץ zip. יש לחלץ קודם את הארכיון ואז לשחרר כאן את התיקייה שלו.
+No cursor pack was found in it.	לא נמצאה בו חבילת סמנים.
+Windows cannot read {} as a cursor.	Windows לא יכול לקרוא את {} כסמן.
+This pack is no longer there.	החבילה הזו כבר לא קיימת.
+A file of this pack is missing: {}. Your cursors were not changed.	חסר קובץ בחבילה הזו: {}. הסמנים שלך לא השתנו.
+Windows refused the change: {}	Windows דחה את השינוי: {}

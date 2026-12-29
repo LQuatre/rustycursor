@@ -1,0 +1,60 @@
+In use	Naudojama
+Other cursors	Kiti žymekliai
+Restore	Atkurti
+My earlier cursors	Mano ankstesni žymekliai
+Windows' default cursors	Numatytieji „Windows“ žymekliai
+Import	Importuoti
+Install and apply	Įdiegti ir taikyti
+Installing	Diegiama
+Apply	Taikyti
+Active	Aktyvus
+Remove	Pašalinti
+Open the page	Atidaryti puslapį
+Source	Šaltinis
+by	autorius:
+no licence stated	licencija nenurodyta
+Imported by you	Importavote jūs
+Already on this PC	Jau yra šiame kompiuteryje
+Download it from the author's page, then import the file here.	Atsisiųskite iš autoriaus puslapio, tada importuokite failą čia.
+No connection: showing the last known list.	Nėra ryšio: rodomas paskutinis žinomas sąrašas.
+A .zip file…	.zip failas…
+A folder…	Aplankas…
+Check the cursors	Patikrinkite žymeklius
+Cancel	Atšaukti
+Choose a file for the arrow.	Pasirinkite rodyklės failą.
+None	Nėra
+Follow Windows' light and dark theme	Derinti prie šviesios ir tamsios „Windows“ temos
+Light	Šviesi
+Dark	Tamsi
+choose	pasirinkite
+Install a pack first.	Pirmiausia įdiekite paketą.
+Drop a zip or a folder to import it	Numeskite zip arba aplanką, kad jį importuotumėte
+Arrow	Rodyklė
+Help	Žinynas
+Working in the background	Dirbama fone
+Busy	Užimta
+Precision	Tikslumas
+Text	Tekstas
+Handwriting	Rašymas ranka
+Unavailable	Nepasiekiama
+Resize, vertical	Dydžio keitimas, vertikaliai
+Resize, horizontal	Dydžio keitimas, horizontaliai
+Resize, diagonal 1	Dydžio keitimas, įstrižai 1
+Resize, diagonal 2	Dydžio keitimas, įstrižai 2
+Move	Perkėlimas
+Alternate	Alternatyvus pasirinkimas
+Link	Nuoroda
+Location	Vieta
+Person	Asmuo
+The disk is full. Nothing was installed.	Diskas pilnas. Nieko neįdiegta.
+A file could not be read or written: {}	Nepavyko perskaityti arba įrašyti failo: {}
+The download did not work. Check your connection, then try again.	Atsisiųsti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.
+The file is not the expected one. It was not installed.	Tai ne tas failas, kurio tikėtasi. Jis neįdiegtas.
+This file is too large for a cursor pack.	Šis failas per didelis žymeklių paketui.
+This zip tries to write outside its folder. It was refused.	Šis zip bando rašyti už savo aplanko ribų. Jis atmestas.
+This is not a zip. Extract the archive first, then drop its folder here.	Tai ne zip. Pirmiausia išskleiskite archyvą, tada numeskite jo aplanką čia.
+No cursor pack was found in it.	Jame nerasta jokio žymeklių paketo.
+Windows cannot read {} as a cursor.	„Windows“ negali perskaityti {} kaip žymeklio.
+This pack is no longer there.	Šio paketo nebėra.
+A file of this pack is missing: {}. Your cursors were not changed.	Trūksta šio paketo failo: {}. Jūsų žymekliai nepakeisti.
+Windows refused the change: {}	„Windows“ atmetė pakeitimą: {}

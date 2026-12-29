@@ -1,0 +1,60 @@
+In use	قيد الاستخدام
+Other cursors	مؤشرات أخرى
+Restore	استعادة
+My earlier cursors	مؤشراتي السابقة
+Windows' default cursors	مؤشرات Windows الافتراضية
+Import	استيراد
+Install and apply	تثبيت وتطبيق
+Installing	جارٍ التثبيت
+Apply	تطبيق
+Active	نشط
+Remove	إزالة
+Open the page	فتح الصفحة
+Source	المصدر
+by	بواسطة
+no licence stated	لم يُذكر ترخيص
+Imported by you	استوردتها أنت
+Already on this PC	موجودة على هذا الكمبيوتر
+Download it from the author's page, then import the file here.	نزّلها من صفحة صاحبها، ثم استورد الملف هنا.
+No connection: showing the last known list.	لا يوجد اتصال: تُعرض آخر قائمة معروفة.
+A .zip file…	ملف ‎.zip…
+A folder…	مجلد…
+Check the cursors	تحقّق من المؤشرات
+Cancel	إلغاء الأمر
+Choose a file for the arrow.	اختر ملفًا للسهم.
+None	بلا
+Follow Windows' light and dark theme	اتباع سمة Windows الفاتحة والداكنة
+Light	فاتح
+Dark	داكن
+choose	اختر
+Install a pack first.	ثبّت حزمة أولًا.
+Drop a zip or a folder to import it	أفلت ملف zip أو مجلدًا لاستيراده
+Arrow	سهم
+Help	تعليمات
+Working in the background	يعمل في الخلفية
+Busy	مشغول
+Precision	تحديد دقيق
+Text	نص
+Handwriting	كتابة يدوية
+Unavailable	غير متوفر
+Resize, vertical	تغيير الحجم، عمودي
+Resize, horizontal	تغيير الحجم، أفقي
+Resize, diagonal 1	تغيير الحجم، قطري 1
+Resize, diagonal 2	تغيير الحجم، قطري 2
+Move	نقل
+Alternate	تحديد بديل
+Link	رابط
+Location	الموقع
+Person	شخص
+The disk is full. Nothing was installed.	القرص ممتلئ. لم يُثبَّت أي شيء.
+A file could not be read or written: {}	تعذّرت قراءة ملف أو كتابته: {}
+The download did not work. Check your connection, then try again.	لم ينجح التنزيل. تحقّق من اتصالك، ثم حاول مرة أخرى.
+The file is not the expected one. It was not installed.	ليس هذا هو الملف المتوقع. لم يُثبَّت.
+This file is too large for a cursor pack.	هذا الملف أكبر من أن يكون حزمة مؤشرات.
+This zip tries to write outside its folder. It was refused.	يحاول ملف zip هذا الكتابة خارج مجلده. لقد رُفض.
+This is not a zip. Extract the archive first, then drop its folder here.	هذا ليس ملف zip. استخرج الأرشيف أولًا، ثم أفلت مجلده هنا.
+No cursor pack was found in it.	لم يُعثر فيه على أي حزمة مؤشرات.
+Windows cannot read {} as a cursor.	لا يستطيع Windows قراءة {} كمؤشر.
+This pack is no longer there.	لم تعد هذه الحزمة موجودة.
+A file of this pack is missing: {}. Your cursors were not changed.	أحد ملفات هذه الحزمة مفقود: {}. لم تتغير مؤشراتك.
+Windows refused the change: {}	رفض Windows التغيير: {}

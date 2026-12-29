@@ -1,0 +1,60 @@
+In use	Користи се
+Other cursors	Други курсори
+Restore	Врати
+My earlier cursors	Моји ранији курсори
+Windows' default cursors	Подразумевани курсори за Windows
+Import	Увези
+Install and apply	Инсталирај и примени
+Installing	Инсталирање
+Apply	Примени
+Active	Активно
+Remove	Уклони
+Open the page	Отвори страницу
+Source	Извор
+by	аутор:
+no licence stated	лиценца није наведена
+Imported by you	Увезено од тебе
+Already on this PC	Већ на овом рачунару
+Download it from the author's page, then import the file here.	Преузми га са странице аутора, па увези датотеку овде.
+No connection: showing the last known list.	Нема везе: приказује се последњи познати списак.
+A .zip file…	Датотека .zip…
+A folder…	Фасцикла…
+Check the cursors	Провери курсоре
+Cancel	Откажи
+Choose a file for the arrow.	Изабери датотеку за стрелицу.
+None	Ништа
+Follow Windows' light and dark theme	Прати светлу и тамну тему за Windows
+Light	Светла
+Dark	Тамна
+choose	изабери
+Install a pack first.	Прво инсталирај пакет.
+Drop a zip or a folder to import it	Спусти zip или фасциклу да их увезеш
+Arrow	Стрелица
+Help	Помоћ
+Working in the background	Рад у позадини
+Busy	Заузето
+Precision	Прецизност
+Text	Текст
+Handwriting	Рукопис
+Unavailable	Недоступно
+Resize, vertical	Промена величине, усправно
+Resize, horizontal	Промена величине, водоравно
+Resize, diagonal 1	Промена величине, дијагонално 1
+Resize, diagonal 2	Промена величине, дијагонално 2
+Move	Премештање
+Alternate	Алтернативни избор
+Link	Веза
+Location	Локација
+Person	Особа
+The disk is full. Nothing was installed.	Диск је пун. Ништа није инсталирано.
+A file could not be read or written: {}	Датотека није могла да се прочита или упише: {}
+The download did not work. Check your connection, then try again.	Преузимање није успело. Провери везу, па покушај поново.
+The file is not the expected one. It was not installed.	Ово није очекивана датотека. Није инсталирана.
+This file is too large for a cursor pack.	Ова датотека је превелика за пакет курсора.
+This zip tries to write outside its folder. It was refused.	Овај zip покушава да пише ван своје фасцикле. Одбијен је.
+This is not a zip. Extract the archive first, then drop its folder here.	Ово није zip. Прво распакуј архиву, па спусти њену фасциклу овде.
+No cursor pack was found in it.	У њему није пронађен ниједан пакет курсора.
+Windows cannot read {} as a cursor.	Windows не може да прочита {} као курсор.
+This pack is no longer there.	Овог пакета више нема.
+A file of this pack is missing: {}. Your cursors were not changed.	Недостаје датотека овог пакета: {}. Твоји курсори нису промењени.
+Windows refused the change: {}	Windows је одбио промену: {}

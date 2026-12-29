@@ -1,0 +1,60 @@
+In use	Используется
+Other cursors	Другие курсоры
+Restore	Восстановить
+My earlier cursors	Мои прежние курсоры
+Windows' default cursors	Стандартные курсоры Windows
+Import	Импорт
+Install and apply	Установить и применить
+Installing	Установка
+Apply	Применить
+Active	Активен
+Remove	Удалить
+Open the page	Открыть страницу
+Source	Источник
+by	автор:
+no licence stated	лицензия не указана
+Imported by you	Импортировано вами
+Already on this PC	Уже на этом компьютере
+Download it from the author's page, then import the file here.	Скачайте его на странице автора, затем импортируйте файл сюда.
+No connection: showing the last known list.	Нет соединения: показан последний известный список.
+A .zip file…	Файл .zip…
+A folder…	Папка…
+Check the cursors	Проверьте курсоры
+Cancel	Отмена
+Choose a file for the arrow.	Выберите файл для стрелки.
+None	Нет
+Follow Windows' light and dark theme	Следовать светлой и тёмной теме Windows
+Light	Светлая
+Dark	Тёмная
+choose	выбрать
+Install a pack first.	Сначала установите набор.
+Drop a zip or a folder to import it	Перетащите сюда zip или папку для импорта
+Arrow	Стрелка
+Help	Справка
+Working in the background	Работа в фоне
+Busy	Занято
+Precision	Точное выделение
+Text	Текст
+Handwriting	Рукописный ввод
+Unavailable	Недоступно
+Resize, vertical	Изменение размера, по вертикали
+Resize, horizontal	Изменение размера, по горизонтали
+Resize, diagonal 1	Изменение размера, по диагонали 1
+Resize, diagonal 2	Изменение размера, по диагонали 2
+Move	Перемещение
+Alternate	Дополнительный выбор
+Link	Ссылка
+Location	Местоположение
+Person	Человек
+The disk is full. Nothing was installed.	Диск заполнен. Ничего не установлено.
+A file could not be read or written: {}	Не удалось прочитать или записать файл: {}
+The download did not work. Check your connection, then try again.	Скачать не удалось. Проверьте соединение и попробуйте ещё раз.
+The file is not the expected one. It was not installed.	Это не тот файл, который ожидался. Он не установлен.
+This file is too large for a cursor pack.	Этот файл слишком велик для набора курсоров.
+This zip tries to write outside its folder. It was refused.	Этот zip пытается записать файлы за пределами своей папки. Он отклонён.
+This is not a zip. Extract the archive first, then drop its folder here.	Это не zip. Сначала распакуйте архив, затем перетащите сюда его папку.
+No cursor pack was found in it.	Набор курсоров в нём не найден.
+Windows cannot read {} as a cursor.	Windows не может прочитать {} как курсор.
+This pack is no longer there.	Этого набора больше нет.
+A file of this pack is missing: {}. Your cursors were not changed.	Не хватает файла из этого набора: {}. Ваши курсоры не изменены.
+Windows refused the change: {}	Windows отклонила изменение: {}

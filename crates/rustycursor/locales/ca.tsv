@@ -1,0 +1,60 @@
+In use	En ús
+Other cursors	Altres cursors
+Restore	Restaura
+My earlier cursors	Els meus cursors anteriors
+Windows' default cursors	Cursors predeterminats del Windows
+Import	Importa
+Install and apply	Instal·la i aplica
+Installing	S'està instal·lant
+Apply	Aplica
+Active	Actiu
+Remove	Suprimeix
+Open the page	Obre la pàgina
+Source	Font
+by	de
+no licence stated	llicència no indicada
+Imported by you	Importat per tu
+Already on this PC	Ja és en aquest PC
+Download it from the author's page, then import the file here.	Baixa'l de la pàgina de l'autor i després importa el fitxer aquí.
+No connection: showing the last known list.	Sense connexió: es mostra l'última llista coneguda.
+A .zip file…	Un fitxer .zip…
+A folder…	Una carpeta…
+Check the cursors	Revisa els cursors
+Cancel	Cancel·la
+Choose a file for the arrow.	Tria un fitxer per a la fletxa.
+None	Cap
+Follow Windows' light and dark theme	Segueix el tema clar o fosc del Windows
+Light	Clar
+Dark	Fosc
+choose	tria
+Install a pack first.	Instal·la primer un paquet.
+Drop a zip or a folder to import it	Deixa anar un zip o una carpeta per importar-lo
+Arrow	Fletxa
+Help	Ajuda
+Working in the background	Treballant en segon pla
+Busy	Ocupat
+Precision	Precisió
+Text	Text
+Handwriting	Escriptura a mà
+Unavailable	No disponible
+Resize, vertical	Canvia la mida, vertical
+Resize, horizontal	Canvia la mida, horitzontal
+Resize, diagonal 1	Canvia la mida, diagonal 1
+Resize, diagonal 2	Canvia la mida, diagonal 2
+Move	Mou
+Alternate	Selecció alternativa
+Link	Enllaç
+Location	Ubicació
+Person	Persona
+The disk is full. Nothing was installed.	El disc és ple. No s'ha instal·lat res.
+A file could not be read or written: {}	No s'ha pogut llegir o escriure un fitxer: {}
+The download did not work. Check your connection, then try again.	La baixada no ha funcionat. Comprova la connexió i torna-ho a provar.
+The file is not the expected one. It was not installed.	El fitxer no és l'esperat. No s'ha instal·lat.
+This file is too large for a cursor pack.	Aquest fitxer és massa gros per a un paquet de cursors.
+This zip tries to write outside its folder. It was refused.	Aquest zip intenta escriure fora de la seva carpeta. S'ha rebutjat.
+This is not a zip. Extract the archive first, then drop its folder here.	Això no és un zip. Extreu primer l'arxiu i després deixa anar la seva carpeta aquí.
+No cursor pack was found in it.	No s'hi ha trobat cap paquet de cursors.
+Windows cannot read {} as a cursor.	El Windows no pot llegir {} com a cursor.
+This pack is no longer there.	Aquest paquet ja no hi és.
+A file of this pack is missing: {}. Your cursors were not changed.	Falta un fitxer d'aquest paquet: {}. Els teus cursors no han canviat.
+Windows refused the change: {}	El Windows ha rebutjat el canvi: {}

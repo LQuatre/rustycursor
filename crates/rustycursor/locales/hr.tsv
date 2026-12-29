@@ -1,0 +1,60 @@
+In use	U upotrebi
+Other cursors	Drugi pokazivači
+Restore	Vrati
+My earlier cursors	Moji prijašnji pokazivači
+Windows' default cursors	Zadani pokazivači sustava Windows
+Import	Uvezi
+Install and apply	Instaliraj i primijeni
+Installing	Instaliranje
+Apply	Primijeni
+Active	Aktivno
+Remove	Ukloni
+Open the page	Otvori stranicu
+Source	Izvor
+by	autor:
+no licence stated	licenca nije navedena
+Imported by you	Uvezeno od tebe
+Already on this PC	Već na ovom računalu
+Download it from the author's page, then import the file here.	Preuzmi ga sa stranice autora, a zatim ovdje uvezi datoteku.
+No connection: showing the last known list.	Nema veze: prikazuje se posljednji poznati popis.
+A .zip file…	Datoteka .zip…
+A folder…	Mapa…
+Check the cursors	Provjeri pokazivače
+Cancel	Odustani
+Choose a file for the arrow.	Odaberi datoteku za strelicu.
+None	Ništa
+Follow Windows' light and dark theme	Prati svijetlu i tamnu temu sustava Windows
+Light	Svijetlo
+Dark	Tamno
+choose	odaberi
+Install a pack first.	Najprije instaliraj paket.
+Drop a zip or a folder to import it	Ispusti zip ili mapu za uvoz
+Arrow	Strelica
+Help	Pomoć
+Working in the background	Rad u pozadini
+Busy	Zauzeto
+Precision	Preciznost
+Text	Tekst
+Handwriting	Rukopis
+Unavailable	Nedostupno
+Resize, vertical	Promjena veličine, okomito
+Resize, horizontal	Promjena veličine, vodoravno
+Resize, diagonal 1	Promjena veličine, dijagonalno 1
+Resize, diagonal 2	Promjena veličine, dijagonalno 2
+Move	Premještanje
+Alternate	Alternativni odabir
+Link	Poveznica
+Location	Lokacija
+Person	Osoba
+The disk is full. Nothing was installed.	Disk je pun. Ništa nije instalirano.
+A file could not be read or written: {}	Datoteku nije moguće pročitati ili zapisati: {}
+The download did not work. Check your connection, then try again.	Preuzimanje nije uspjelo. Provjeri vezu pa pokušaj ponovno.
+The file is not the expected one. It was not installed.	Datoteka nije ona očekivana. Nije instalirana.
+This file is too large for a cursor pack.	Ova je datoteka prevelika za paket pokazivača.
+This zip tries to write outside its folder. It was refused.	Ovaj zip pokušava pisati izvan svoje mape. Odbijen je.
+This is not a zip. Extract the archive first, then drop its folder here.	Ovo nije zip. Najprije raspakiraj arhivu, a zatim ispusti njezinu mapu ovdje.
+No cursor pack was found in it.	U njemu nije pronađen nijedan paket pokazivača.
+Windows cannot read {} as a cursor.	Windows ne može pročitati {} kao pokazivač.
+This pack is no longer there.	Ovog paketa više nema.
+A file of this pack is missing: {}. Your cursors were not changed.	Nedostaje datoteka ovog paketa: {}. Tvoji pokazivači nisu promijenjeni.
+Windows refused the change: {}	Windows je odbio promjenu: {}

@@ -1,0 +1,60 @@
+In use	उपयोग में
+Other cursors	अन्य कर्सर
+Restore	पुनर्स्थापित करें
+My earlier cursors	मेरे पिछले कर्सर
+Windows' default cursors	Windows के डिफ़ॉल्ट कर्सर
+Import	आयात करें
+Install and apply	इंस्टॉल करके लागू करें
+Installing	इंस्टॉल हो रहा है
+Apply	लागू करें
+Active	सक्रिय
+Remove	निकालें
+Open the page	पेज खोलें
+Source	स्रोत
+by	निर्माता:
+no licence stated	लाइसेंस नहीं बताया गया
+Imported by you	आपने आयात किया
+Already on this PC	इस PC पर पहले से है
+Download it from the author's page, then import the file here.	इसे निर्माता के पेज से डाउनलोड करें, फिर फ़ाइल यहाँ आयात करें।
+No connection: showing the last known list.	कनेक्शन नहीं है: पिछली ज्ञात सूची दिखाई जा रही है।
+A .zip file…	.zip फ़ाइल…
+A folder…	फ़ोल्डर…
+Check the cursors	कर्सर जाँचें
+Cancel	रद्द करें
+Choose a file for the arrow.	तीर के लिए कोई फ़ाइल चुनें।
+None	कोई नहीं
+Follow Windows' light and dark theme	Windows की हल्की और गहरी थीम के साथ बदलें
+Light	हल्का
+Dark	गहरा
+choose	चुनें
+Install a pack first.	पहले कोई पैक इंस्टॉल करें।
+Drop a zip or a folder to import it	आयात करने के लिए zip या फ़ोल्डर यहाँ छोड़ें
+Arrow	तीर
+Help	सहायता
+Working in the background	पृष्ठभूमि में काम जारी
+Busy	व्यस्त
+Precision	सटीक चयन
+Text	टेक्स्ट
+Handwriting	हस्तलेखन
+Unavailable	अनुपलब्ध
+Resize, vertical	आकार बदलें, लंबवत
+Resize, horizontal	आकार बदलें, क्षैतिज
+Resize, diagonal 1	आकार बदलें, तिरछा 1
+Resize, diagonal 2	आकार बदलें, तिरछा 2
+Move	ले जाएँ
+Alternate	वैकल्पिक चयन
+Link	लिंक
+Location	स्थान
+Person	व्यक्ति
+The disk is full. Nothing was installed.	डिस्क भरी हुई है। कुछ भी इंस्टॉल नहीं हुआ।
+A file could not be read or written: {}	कोई फ़ाइल पढ़ी या लिखी नहीं जा सकी: {}
+The download did not work. Check your connection, then try again.	डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।
+The file is not the expected one. It was not installed.	यह अपेक्षित फ़ाइल नहीं है। इसे इंस्टॉल नहीं किया गया।
+This file is too large for a cursor pack.	कर्सर पैक के लिए यह फ़ाइल बहुत बड़ी है।
+This zip tries to write outside its folder. It was refused.	यह zip अपने फ़ोल्डर के बाहर लिखने की कोशिश करती है। इसे अस्वीकार कर दिया गया।
+This is not a zip. Extract the archive first, then drop its folder here.	यह zip नहीं है। पहले आर्काइव निकालें, फिर उसका फ़ोल्डर यहाँ छोड़ें।
+No cursor pack was found in it.	इसमें कोई कर्सर पैक नहीं मिला।
+Windows cannot read {} as a cursor.	Windows {} को कर्सर के रूप में नहीं पढ़ सकता।
+This pack is no longer there.	यह पैक अब मौजूद नहीं है।
+A file of this pack is missing: {}. Your cursors were not changed.	इस पैक की एक फ़ाइल नहीं मिली: {}। आपके कर्सर नहीं बदले गए।
+Windows refused the change: {}	Windows ने बदलाव अस्वीकार कर दिया: {}

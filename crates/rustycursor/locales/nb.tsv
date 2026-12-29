@@ -1,0 +1,60 @@
+In use	I bruk
+Other cursors	Andre pekere
+Restore	Gjenopprett
+My earlier cursors	Mine tidligere pekere
+Windows' default cursors	Windows' standardpekere
+Import	Importer
+Install and apply	Installer og bruk
+Installing	Installerer
+Apply	Bruk
+Active	Aktiv
+Remove	Fjern
+Open the page	Åpne siden
+Source	Kilde
+by	av
+no licence stated	ingen lisens oppgitt
+Imported by you	Importert av deg
+Already on this PC	Allerede på denne PC-en
+Download it from the author's page, then import the file here.	Last den ned fra skaperens side, og importer deretter filen her.
+No connection: showing the last known list.	Ingen tilkobling: den sist kjente listen vises.
+A .zip file…	En .zip-fil…
+A folder…	En mappe…
+Check the cursors	Sjekk pekerne
+Cancel	Avbryt
+Choose a file for the arrow.	Velg en fil for pilen.
+None	Ingen
+Follow Windows' light and dark theme	Følg Windows' lyse og mørke tema
+Light	Lyst
+Dark	Mørkt
+choose	velg
+Install a pack first.	Installer en pakke først.
+Drop a zip or a folder to import it	Slipp en zip eller en mappe for å importere den
+Arrow	Pil
+Help	Hjelp
+Working in the background	Jobber i bakgrunnen
+Busy	Opptatt
+Precision	Presisjon
+Text	Tekst
+Handwriting	Håndskrift
+Unavailable	Ikke tilgjengelig
+Resize, vertical	Endre størrelse, loddrett
+Resize, horizontal	Endre størrelse, vannrett
+Resize, diagonal 1	Endre størrelse, diagonalt 1
+Resize, diagonal 2	Endre størrelse, diagonalt 2
+Move	Flytt
+Alternate	Alternativt valg
+Link	Kobling
+Location	Sted
+Person	Person
+The disk is full. Nothing was installed.	Disken er full. Ingenting ble installert.
+A file could not be read or written: {}	En fil kunne ikke leses eller skrives: {}
+The download did not work. Check your connection, then try again.	Nedlastingen fungerte ikke. Sjekk tilkoblingen og prøv igjen.
+The file is not the expected one. It was not installed.	Filen er ikke den forventede. Den ble ikke installert.
+This file is too large for a cursor pack.	Denne filen er for stor for en pekerpakke.
+This zip tries to write outside its folder. It was refused.	Denne zip-filen prøver å skrive utenfor mappen sin. Den ble avvist.
+This is not a zip. Extract the archive first, then drop its folder here.	Dette er ikke en zip. Pakk ut arkivet først, og slipp deretter mappen her.
+No cursor pack was found in it.	Ingen pekerpakke ble funnet i den.
+Windows cannot read {} as a cursor.	Windows kan ikke lese {} som en peker.
+This pack is no longer there.	Denne pakken finnes ikke lenger.
+A file of this pack is missing: {}. Your cursors were not changed.	En fil i denne pakken mangler: {}. Pekerne dine ble ikke endret.
+Windows refused the change: {}	Windows avviste endringen: {}

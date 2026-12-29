@@ -1,0 +1,60 @@
+In use	使用中
+Other cursors	その他のカーソル
+Restore	復元
+My earlier cursors	以前のカーソル
+Windows' default cursors	Windows の既定のカーソル
+Import	インポート
+Install and apply	インストールして適用
+Installing	インストール中
+Apply	適用
+Active	適用中
+Remove	削除
+Open the page	ページを開く
+Source	ソース
+by	作者:
+no licence stated	ライセンスの記載なし
+Imported by you	自分でインポート
+Already on this PC	この PC に既にあります
+Download it from the author's page, then import the file here.	作者のページからダウンロードして、ここにファイルをインポートしてください。
+No connection: showing the last known list.	接続がありません。最後に取得した一覧を表示しています。
+A .zip file…	.zip ファイル…
+A folder…	フォルダー…
+Check the cursors	カーソルを確認
+Cancel	キャンセル
+Choose a file for the arrow.	矢印のファイルを選んでください。
+None	なし
+Follow Windows' light and dark theme	Windows のライト/ダーク テーマに合わせる
+Light	ライト
+Dark	ダーク
+choose	選択
+Install a pack first.	先にパックをインストールしてください。
+Drop a zip or a folder to import it	zip またはフォルダーをドロップしてインポート
+Arrow	矢印
+Help	ヘルプ
+Working in the background	バックグラウンドで作業中
+Busy	待ち状態
+Precision	領域選択
+Text	テキスト
+Handwriting	手書き
+Unavailable	利用不可
+Resize, vertical	サイズ変更 (上下)
+Resize, horizontal	サイズ変更 (左右)
+Resize, diagonal 1	サイズ変更 (斜め 1)
+Resize, diagonal 2	サイズ変更 (斜め 2)
+Move	移動
+Alternate	代替選択
+Link	リンク
+Location	場所
+Person	人
+The disk is full. Nothing was installed.	ディスクがいっぱいです。何もインストールされていません。
+A file could not be read or written: {}	ファイルを読み書きできませんでした: {}
+The download did not work. Check your connection, then try again.	ダウンロードできませんでした。接続を確認して、もう一度お試しください。
+The file is not the expected one. It was not installed.	想定したファイルと異なります。インストールされていません。
+This file is too large for a cursor pack.	このファイルはカーソル パックには大きすぎます。
+This zip tries to write outside its folder. It was refused.	この zip は自分のフォルダーの外に書き込もうとしたため、拒否されました。
+This is not a zip. Extract the archive first, then drop its folder here.	これは zip ではありません。先にアーカイブを展開してから、そのフォルダーをここにドロップしてください。
+No cursor pack was found in it.	カーソル パックが見つかりませんでした。
+Windows cannot read {} as a cursor.	Windows は {} をカーソルとして読み取れません。
+This pack is no longer there.	このパックはもうありません。
+A file of this pack is missing: {}. Your cursors were not changed.	このパックのファイルが見つかりません: {}。カーソルは変更されていません。
+Windows refused the change: {}	Windows が変更を拒否しました: {}

@@ -20,7 +20,11 @@ macro_rules! languages {
 }
 
 /// The languages besides English: the name of each one's file, which is how its locale names start, and what is in it.
-const LANGUAGES: &[(&str, &str)] = languages!["fr", "ko"];
+const LANGUAGES: &[(&str, &str)] = languages![
+    "af", "ar", "be", "bg", "ca", "cs", "da", "de", "el", "es", "fa", "fi", "fil", "fr", "he", "hi", "hr", "hu", "hy",
+    "id", "it", "ja", "ka", "km", "ko", "lt", "lv", "ms", "nb", "nl", "pl", "pt-BR", "pt-PT", "ro", "ru", "sk", "sq",
+    "sr", "sv", "ta", "th", "tr", "uk", "vi", "zh-Hans", "zh-Hant"
+];
 
 /// The translations of each language, by their English text.
 static TABLES: LazyLock<Vec<HashMap<&str, &str>>> = LazyLock::new(|| {
@@ -33,8 +37,18 @@ static TABLES: LazyLock<Vec<HashMap<&str, &str>>> = LazyLock::new(|| {
 pub struct Lang(Option<usize>);
 
 impl Lang {
+    /// The language of a locale, as Windows ("zh-TW") or rustyfiles ("zh-Hant") names it.
     pub fn from_locale(name: &str) -> Lang {
-        let language = name.split(['-', '_']).next().unwrap_or_default();
+        let name = name.to_ascii_lowercase().replace('_', "-");
+        let (language, region) = name.split_once('-').unwrap_or((&name, ""));
+        let language = match language {
+            "zh" if ["hant", "tw", "hk", "mo"].iter().any(|r| region.contains(r)) => "zh-Hant",
+            "zh" => "zh-Hans",
+            "pt" if region == "br" => "pt-BR",
+            "pt" => "pt-PT",
+            "no" | "nn" => "nb",
+            other => other,
+        };
         Lang(
             LANGUAGES
                 .iter()
@@ -201,7 +215,35 @@ mod tests {
         assert_eq!(Lang::from_locale("ko-KR"), korean);
         assert_eq!(Lang::from_locale("ko_KR"), korean);
         assert_eq!(Lang::from_locale("en-US"), ENGLISH);
+        assert_eq!(Lang::from_locale("en-GB"), ENGLISH);
         assert_eq!(Lang::from_locale(""), ENGLISH);
+    }
+
+    /// Every language of rustyfiles' settings, by the name it writes in look.json, then some of Windows' own names.
+    #[test]
+    fn rustyfiles_languages_are_all_here() {
+        let named = |name: &str| Lang::from_locale(name).0.map_or("en", |n| LANGUAGES[n].0);
+        for name in [
+            "tr", "af", "ar", "be-BY", "bg", "ca", "cs-CZ", "da", "de-DE", "el", "es-419", "es-ES", "fa-IR", "fi-FI",
+            "fil-PH", "fr-FR", "he-IL", "hi-IN", "hr-HR", "hu-HU", "hy-AM", "id-ID", "it-IT", "ja-JP", "ka", "km-KH",
+            "ko-KR", "lt-LT", "lv-LV", "ms-MY", "nl-NL", "pl-PL", "ro-RO", "ru-RU", "sk-SK", "sq-AL", "sr-Cyrl",
+            "sv-SE", "ta", "th-TH", "uk-UA", "vi",
+        ] {
+            assert_eq!(named(name), name.split('-').next().unwrap());
+        }
+        for (name, code) in [
+            ("nb-NO", "nb"),
+            ("nn-NO", "nb"),
+            ("pt-BR", "pt-BR"),
+            ("pt-PT", "pt-PT"),
+            ("zh-Hans", "zh-Hans"),
+            ("zh-CN", "zh-Hans"),
+            ("zh-Hant", "zh-Hant"),
+            ("zh-TW", "zh-Hant"),
+            ("zh-Hant-HK", "zh-Hant"),
+        ] {
+            assert_eq!(named(name), code, "{name}");
+        }
     }
 
     /// A line whose English is not a text of the app would never be shown: a typing mistake, or a text that changed.

@@ -1,0 +1,60 @@
+In use	Používa sa
+Other cursors	Iné kurzory
+Restore	Obnoviť
+My earlier cursors	Moje predchádzajúce kurzory
+Windows' default cursors	Predvolené kurzory Windowsu
+Import	Importovať
+Install and apply	Nainštalovať a použiť
+Installing	Inštaluje sa
+Apply	Použiť
+Active	Aktívny
+Remove	Odstrániť
+Open the page	Otvoriť stránku
+Source	Zdroj
+by	autor:
+no licence stated	licencia neuvedená
+Imported by you	Importované vami
+Already on this PC	Už je v tomto počítači
+Download it from the author's page, then import the file here.	Stiahnite ho zo stránky autora a potom súbor importujte sem.
+No connection: showing the last known list.	Bez pripojenia: zobrazuje sa posledný známy zoznam.
+A .zip file…	Súbor .zip…
+A folder…	Priečinok…
+Check the cursors	Skontrolujte kurzory
+Cancel	Zrušiť
+Choose a file for the arrow.	Vyberte súbor pre šípku.
+None	Žiadny
+Follow Windows' light and dark theme	Riadiť sa svetlým a tmavým motívom Windowsu
+Light	Svetlý
+Dark	Tmavý
+choose	vyberte
+Install a pack first.	Najprv nainštalujte balík.
+Drop a zip or a folder to import it	Presunutím sem importujete zip alebo priečinok
+Arrow	Šípka
+Help	Pomocník
+Working in the background	Práca na pozadí
+Busy	Zaneprázdnený
+Precision	Presnosť
+Text	Text
+Handwriting	Rukopis
+Unavailable	Nedostupné
+Resize, vertical	Zmena veľkosti, zvisle
+Resize, horizontal	Zmena veľkosti, vodorovne
+Resize, diagonal 1	Zmena veľkosti, uhlopriečne 1
+Resize, diagonal 2	Zmena veľkosti, uhlopriečne 2
+Move	Presunutie
+Alternate	Alternatívny výber
+Link	Odkaz
+Location	Umiestnenie
+Person	Osoba
+The disk is full. Nothing was installed.	Disk je plný. Nič sa nenainštalovalo.
+A file could not be read or written: {}	Súbor sa nepodarilo prečítať alebo zapísať: {}
+The download did not work. Check your connection, then try again.	Stiahnutie sa nepodarilo. Skontrolujte pripojenie a skúste to znova.
+The file is not the expected one. It was not installed.	Nie je to očakávaný súbor. Nenainštaloval sa.
+This file is too large for a cursor pack.	Tento súbor je na balík kurzorov príliš veľký.
+This zip tries to write outside its folder. It was refused.	Tento zip sa pokúša zapisovať mimo svojho priečinka. Bol odmietnutý.
+This is not a zip. Extract the archive first, then drop its folder here.	Toto nie je zip. Najprv archív rozbaľte a potom sem presuňte jeho priečinok.
+No cursor pack was found in it.	Nenašiel sa v ňom žiadny balík kurzorov.
+Windows cannot read {} as a cursor.	Windows nedokáže prečítať {} ako kurzor.
+This pack is no longer there.	Tento balík tu už nie je.
+A file of this pack is missing: {}. Your cursors were not changed.	Chýba súbor tohto balíka: {}. Vaše kurzory sa nezmenili.
+Windows refused the change: {}	Windows zmenu odmietol: {}

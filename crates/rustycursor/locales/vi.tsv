@@ -1,0 +1,60 @@
+In use	Đang dùng
+Other cursors	Con trỏ khác
+Restore	Khôi phục
+My earlier cursors	Con trỏ trước đây của tôi
+Windows' default cursors	Con trỏ mặc định của Windows
+Import	Nhập
+Install and apply	Cài đặt và áp dụng
+Installing	Đang cài đặt
+Apply	Áp dụng
+Active	Đang bật
+Remove	Loại bỏ
+Open the page	Mở trang
+Source	Nguồn
+by	của
+no licence stated	không ghi giấy phép
+Imported by you	Do bạn nhập
+Already on this PC	Đã có trên PC này
+Download it from the author's page, then import the file here.	Tải xuống từ trang của tác giả, rồi nhập tệp vào đây.
+No connection: showing the last known list.	Không có kết nối: đang hiện danh sách gần nhất đã biết.
+A .zip file…	Tệp .zip…
+A folder…	Thư mục…
+Check the cursors	Kiểm tra các con trỏ
+Cancel	Hủy bỏ
+Choose a file for the arrow.	Chọn một tệp cho mũi tên.
+None	Không
+Follow Windows' light and dark theme	Theo giao diện sáng và tối của Windows
+Light	Sáng
+Dark	Tối
+choose	chọn
+Install a pack first.	Hãy cài đặt một gói trước.
+Drop a zip or a folder to import it	Thả tệp zip hoặc thư mục để nhập
+Arrow	Mũi tên
+Help	Trợ giúp
+Working in the background	Đang chạy nền
+Busy	Bận
+Precision	Chính xác
+Text	Văn bản
+Handwriting	Chữ viết tay
+Unavailable	Không khả dụng
+Resize, vertical	Đổi cỡ, dọc
+Resize, horizontal	Đổi cỡ, ngang
+Resize, diagonal 1	Đổi cỡ, chéo 1
+Resize, diagonal 2	Đổi cỡ, chéo 2
+Move	Di chuyển
+Alternate	Lựa chọn thay thế
+Link	Liên kết
+Location	Vị trí
+Person	Người
+The disk is full. Nothing was installed.	Ổ đĩa đã đầy. Chưa cài đặt gì cả.
+A file could not be read or written: {}	Không thể đọc hoặc ghi một tệp: {}
+The download did not work. Check your connection, then try again.	Tải xuống không thành công. Hãy kiểm tra kết nối rồi thử lại.
+The file is not the expected one. It was not installed.	Đây không phải là tệp mong đợi. Tệp chưa được cài đặt.
+This file is too large for a cursor pack.	Tệp này quá lớn đối với một gói con trỏ.
+This zip tries to write outside its folder. It was refused.	Tệp zip này cố ghi ra ngoài thư mục của nó. Nó đã bị từ chối.
+This is not a zip. Extract the archive first, then drop its folder here.	Đây không phải là tệp zip. Hãy giải nén trước, rồi thả thư mục của nó vào đây.
+No cursor pack was found in it.	Không tìm thấy gói con trỏ nào trong đó.
+Windows cannot read {} as a cursor.	Windows không thể đọc {} như một con trỏ.
+This pack is no longer there.	Gói này không còn nữa.
+A file of this pack is missing: {}. Your cursors were not changed.	Thiếu một tệp của gói này: {}. Con trỏ của bạn không bị thay đổi.
+Windows refused the change: {}	Windows đã từ chối thay đổi: {}

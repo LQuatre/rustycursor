@@ -1,0 +1,60 @@
+In use	กำลังใช้อยู่
+Other cursors	เคอร์เซอร์อื่นๆ
+Restore	คืนค่า
+My earlier cursors	เคอร์เซอร์เดิมของฉัน
+Windows' default cursors	เคอร์เซอร์เริ่มต้นของ Windows
+Import	นำเข้า
+Install and apply	ติดตั้งและใช้
+Installing	กำลังติดตั้ง
+Apply	ใช้
+Active	ใช้งานอยู่
+Remove	ลบ
+Open the page	เปิดหน้าเว็บ
+Source	แหล่งที่มา
+by	โดย
+no licence stated	ไม่ได้ระบุสัญญาอนุญาต
+Imported by you	คุณนำเข้าเอง
+Already on this PC	มีอยู่ในพีซีนี้แล้ว
+Download it from the author's page, then import the file here.	ดาวน์โหลดจากหน้าของผู้สร้าง แล้วนำเข้าไฟล์ที่นี่
+No connection: showing the last known list.	ไม่มีการเชื่อมต่อ: กำลังแสดงรายการล่าสุดที่ทราบ
+A .zip file…	ไฟล์ .zip…
+A folder…	โฟลเดอร์…
+Check the cursors	ตรวจสอบเคอร์เซอร์
+Cancel	ยกเลิก
+Choose a file for the arrow.	เลือกไฟล์สำหรับลูกศร
+None	ไม่มี
+Follow Windows' light and dark theme	ใช้ตามธีมสว่างและมืดของ Windows
+Light	สว่าง
+Dark	มืด
+choose	เลือก
+Install a pack first.	ติดตั้งชุดเคอร์เซอร์ก่อน
+Drop a zip or a folder to import it	วางไฟล์ zip หรือโฟลเดอร์เพื่อนำเข้า
+Arrow	ลูกศร
+Help	วิธีใช้
+Working in the background	กำลังทำงานเบื้องหลัง
+Busy	ไม่ว่าง
+Precision	ความแม่นยำ
+Text	ข้อความ
+Handwriting	ลายมือ
+Unavailable	ไม่พร้อมใช้งาน
+Resize, vertical	ปรับขนาด แนวตั้ง
+Resize, horizontal	ปรับขนาด แนวนอน
+Resize, diagonal 1	ปรับขนาด แนวทแยง 1
+Resize, diagonal 2	ปรับขนาด แนวทแยง 2
+Move	ย้าย
+Alternate	การเลือกแบบอื่น
+Link	ลิงก์
+Location	ตำแหน่งที่ตั้ง
+Person	บุคคล
+The disk is full. Nothing was installed.	ดิสก์เต็ม ไม่ได้ติดตั้งอะไรเลย
+A file could not be read or written: {}	อ่านหรือเขียนไฟล์ไม่ได้: {}
+The download did not work. Check your connection, then try again.	ดาวน์โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อ แล้วลองอีกครั้ง
+The file is not the expected one. It was not installed.	ไฟล์นี้ไม่ใช่ไฟล์ที่คาดไว้ จึงไม่ได้ติดตั้ง
+This file is too large for a cursor pack.	ไฟล์นี้ใหญ่เกินไปสำหรับชุดเคอร์เซอร์
+This zip tries to write outside its folder. It was refused.	ไฟล์ zip นี้พยายามเขียนนอกโฟลเดอร์ของตัวเอง จึงถูกปฏิเสธ
+This is not a zip. Extract the archive first, then drop its folder here.	นี่ไม่ใช่ไฟล์ zip แตกไฟล์ก่อน แล้ววางโฟลเดอร์ที่นี่
+No cursor pack was found in it.	ไม่พบชุดเคอร์เซอร์ในนี้
+Windows cannot read {} as a cursor.	Windows อ่าน {} เป็นเคอร์เซอร์ไม่ได้
+This pack is no longer there.	ไม่มีชุดเคอร์เซอร์นี้แล้ว
+A file of this pack is missing: {}. Your cursors were not changed.	ไฟล์ในชุดเคอร์เซอร์นี้หายไป: {} เคอร์เซอร์ของคุณไม่ถูกเปลี่ยน
+Windows refused the change: {}	Windows ปฏิเสธการเปลี่ยนแปลง: {}

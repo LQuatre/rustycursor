@@ -1,0 +1,60 @@
+In use	使用中
+Other cursors	其他游標
+Restore	還原
+My earlier cursors	我先前的游標
+Windows' default cursors	Windows 預設游標
+Import	匯入
+Install and apply	安裝並套用
+Installing	正在安裝
+Apply	套用
+Active	已啟用
+Remove	移除
+Open the page	開啟頁面
+Source	原始碼
+by	作者：
+no licence stated	未註明授權
+Imported by you	由你匯入
+Already on this PC	已在這台電腦上
+Download it from the author's page, then import the file here.	請從作者的頁面下載，再於此處匯入檔案。
+No connection: showing the last known list.	沒有網路連線：顯示上次取得的清單。
+A .zip file…	.zip 檔案…
+A folder…	資料夾…
+Check the cursors	檢查游標
+Cancel	取消
+Choose a file for the arrow.	請為箭頭選擇一個檔案。
+None	無
+Follow Windows' light and dark theme	跟隨 Windows 的淺色與深色主題
+Light	淺色
+Dark	深色
+choose	選擇
+Install a pack first.	請先安裝一個游標套件。
+Drop a zip or a folder to import it	將 zip 或資料夾拖放到此處即可匯入
+Arrow	箭頭
+Help	說明
+Working in the background	背景執行中
+Busy	忙碌
+Precision	精確選取
+Text	文字
+Handwriting	手寫
+Unavailable	無法使用
+Resize, vertical	調整大小（垂直）
+Resize, horizontal	調整大小（水平）
+Resize, diagonal 1	調整大小（對角線 1）
+Resize, diagonal 2	調整大小（對角線 2）
+Move	移動
+Alternate	替代選取
+Link	連結
+Location	位置
+Person	人員
+The disk is full. Nothing was installed.	磁碟已滿。未安裝任何內容。
+A file could not be read or written: {}	無法讀取或寫入檔案：{}
+The download did not work. Check your connection, then try again.	下載失敗。請檢查網路連線，然後再試一次。
+The file is not the expected one. It was not installed.	檔案與預期不符，未安裝。
+This file is too large for a cursor pack.	此檔案太大，不能作為游標套件。
+This zip tries to write outside its folder. It was refused.	此 zip 嘗試寫入其資料夾以外的位置，已被拒絕。
+This is not a zip. Extract the archive first, then drop its folder here.	這不是 zip。請先解壓縮，再將其資料夾拖放到此處。
+No cursor pack was found in it.	其中找不到游標套件。
+Windows cannot read {} as a cursor.	Windows 無法將 {} 當作游標讀取。
+This pack is no longer there.	此游標套件已不存在。
+A file of this pack is missing: {}. Your cursors were not changed.	此游標套件缺少一個檔案：{}。你的游標未變更。
+Windows refused the change: {}	Windows 拒絕了變更：{}

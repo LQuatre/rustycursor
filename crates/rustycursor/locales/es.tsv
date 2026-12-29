@@ -1,0 +1,60 @@
+In use	En uso
+Other cursors	Otros cursores
+Restore	Restaurar
+My earlier cursors	Mis cursores anteriores
+Windows' default cursors	Cursores predeterminados de Windows
+Import	Importar
+Install and apply	Instalar y aplicar
+Installing	Instalando
+Apply	Aplicar
+Active	Activo
+Remove	Quitar
+Open the page	Abrir la página
+Source	Fuente
+by	de
+no licence stated	licencia no indicada
+Imported by you	Importado por ti
+Already on this PC	Ya está en este PC
+Download it from the author's page, then import the file here.	Descárgalo en la página del autor y luego importa el archivo aquí.
+No connection: showing the last known list.	Sin conexión: se muestra la última lista conocida.
+A .zip file…	Un archivo .zip…
+A folder…	Una carpeta…
+Check the cursors	Revisa los cursores
+Cancel	Cancelar
+Choose a file for the arrow.	Elige un archivo para la flecha.
+None	Ninguno
+Follow Windows' light and dark theme	Seguir el tema claro u oscuro de Windows
+Light	Claro
+Dark	Oscuro
+choose	elegir
+Install a pack first.	Instala primero un paquete.
+Drop a zip or a folder to import it	Suelta un zip o una carpeta para importarlo
+Arrow	Flecha
+Help	Ayuda
+Working in the background	Trabajando en segundo plano
+Busy	Ocupado
+Precision	Precisión
+Text	Texto
+Handwriting	Escritura a mano
+Unavailable	No disponible
+Resize, vertical	Cambiar tamaño, vertical
+Resize, horizontal	Cambiar tamaño, horizontal
+Resize, diagonal 1	Cambiar tamaño, diagonal 1
+Resize, diagonal 2	Cambiar tamaño, diagonal 2
+Move	Mover
+Alternate	Selección alternativa
+Link	Vínculo
+Location	Ubicación
+Person	Persona
+The disk is full. Nothing was installed.	El disco está lleno. No se ha instalado nada.
+A file could not be read or written: {}	No se ha podido leer o escribir un archivo: {}
+The download did not work. Check your connection, then try again.	La descarga no ha funcionado. Comprueba tu conexión y vuelve a intentarlo.
+The file is not the expected one. It was not installed.	El archivo no es el esperado. No se ha instalado.
+This file is too large for a cursor pack.	Este archivo es demasiado grande para un paquete de cursores.
+This zip tries to write outside its folder. It was refused.	Este zip intenta escribir fuera de su carpeta. Se ha rechazado.
+This is not a zip. Extract the archive first, then drop its folder here.	Esto no es un zip. Extrae primero el archivo comprimido y luego suelta su carpeta aquí.
+No cursor pack was found in it.	No se ha encontrado ningún paquete de cursores dentro.
+Windows cannot read {} as a cursor.	Windows no puede leer {} como cursor.
+This pack is no longer there.	Este paquete ya no está.
+A file of this pack is missing: {}. Your cursors were not changed.	Falta un archivo de este paquete: {}. Tus cursores no han cambiado.
+Windows refused the change: {}	Windows ha rechazado el cambio: {}

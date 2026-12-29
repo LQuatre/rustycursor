@@ -20,7 +20,7 @@ macro_rules! languages {
 }
 
 /// The languages besides English: the name of each one's file, which is how its locale names start, and what is in it.
-const LANGUAGES: &[(&str, &str)] = languages!["fr"];
+const LANGUAGES: &[(&str, &str)] = languages!["fr", "ko"];
 
 /// The translations of each language, by their English text.
 static TABLES: LazyLock<Vec<HashMap<&str, &str>>> = LazyLock::new(|| {
@@ -196,6 +196,10 @@ mod tests {
         assert_eq!(Lang::from_locale("fr-CA"), french);
         assert_eq!(Lang::from_locale("fr_FR"), french);
         assert_eq!(Lang::from_locale("FR"), french);
+        let korean = Lang::from_locale("ko");
+        assert!(korean != ENGLISH && korean != french);
+        assert_eq!(Lang::from_locale("ko-KR"), korean);
+        assert_eq!(Lang::from_locale("ko_KR"), korean);
         assert_eq!(Lang::from_locale("en-US"), ENGLISH);
         assert_eq!(Lang::from_locale(""), ENGLISH);
     }

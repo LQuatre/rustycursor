@@ -1,0 +1,60 @@
+In use	사용 중
+Other cursors	다른 커서
+Restore	복원
+My earlier cursors	이전 커서
+Windows' default cursors	Windows 기본 커서
+Import	가져오기
+Install and apply	설치 및 적용
+Installing	설치 중
+Apply	적용
+Active	적용됨
+Remove	제거
+Open the page	페이지 열기
+Source	출처
+by	제작:
+no licence stated	라이선스 미표기
+Imported by you	사용자가 가져옴
+Already on this PC	이 PC에 이미 있음
+Download it from the author's page, then import the file here.	제작자 페이지에서 다운로드한 뒤 여기로 파일을 가져오세요.
+No connection: showing the last known list.	오프라인 상태: 마지막으로 불러온 목록을 표시해요.
+A .zip file…	.zip 파일…
+A folder…	폴더…
+Check the cursors	커서 확인
+Cancel	취소
+Choose a file for the arrow.	'기본 선택'(화살표) 커서 파일을 선택하세요.
+None	없음
+Follow Windows' light and dark theme	Windows 라이트/다크 테마 따르기
+Light	라이트
+Dark	다크
+choose	선택
+Install a pack first.	먼저 커서 팩을 설치하세요.
+Drop a zip or a folder to import it	가져올 zip 파일이나 폴더를 여기에 끌어다 놓으세요
+Arrow	기본 선택
+Help	도움말 선택
+Working in the background	백그라운드 작업 중
+Busy	사용 중
+Precision	정밀 선택
+Text	텍스트 선택
+Handwriting	필기
+Unavailable	사용할 수 없음
+Resize, vertical	수직 크기 조절
+Resize, horizontal	수평 크기 조절
+Resize, diagonal 1	대각선 크기 조절 1
+Resize, diagonal 2	대각선 크기 조절 2
+Move	이동
+Alternate	대체 선택
+Link	연결 선택
+Location	위치 선택
+Person	사람 선택
+The disk is full. Nothing was installed.	디스크 공간이 부족해요. 아무것도 설치되지 않았어요.
+A file could not be read or written: {}	파일을 읽거나 쓸 수 없어요: {}
+The download did not work. Check your connection, then try again.	다운로드에 실패했어요. 네트워크 연결을 확인한 뒤 다시 시도하세요.
+The file is not the expected one. It was not installed.	예상한 파일과 달라요. 설치되지 않았어요.
+This file is too large for a cursor pack.	커서 팩으로 사용하기에는 파일 크기가 너무 커요.
+This zip tries to write outside its folder. It was refused.	이 zip 파일이 대상 폴더 바깥에 파일을 쓰려고 해서 거부되었어요.
+This is not a zip. Extract the archive first, then drop its folder here.	zip 파일이 아니에요. 압축을 먼저 푼 뒤 폴더를 여기에 끌어다 놓으세요.
+No cursor pack was found in it.	커서 팩을 찾을 수 없어요.
+Windows cannot read {} as a cursor.	Windows에서 {} 파일을 커서로 읽을 수 없어요.
+This pack is no longer there.	이 팩을 더 이상 찾을 수 없어요.
+A file of this pack is missing: {}. Your cursors were not changed.	이 팩의 파일이 누락되었어요: {}. 커서가 변경되지 않았어요.
+Windows refused the change: {}	Windows가 변경을 거부했어요: {}

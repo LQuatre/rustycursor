@@ -1,0 +1,60 @@
+In use	Tiek lietots
+Other cursors	Citi kursori
+Restore	Atjaunot
+My earlier cursors	Mani iepriekšējie kursori
+Windows' default cursors	Windows noklusējuma kursori
+Import	Importēt
+Install and apply	Instalēt un lietot
+Installing	Notiek instalēšana
+Apply	Lietot
+Active	Aktīvs
+Remove	Noņemt
+Open the page	Atvērt lapu
+Source	Avots
+by	autors:
+no licence stated	licence nav norādīta
+Imported by you	Jūsu importēts
+Already on this PC	Jau ir šajā datorā
+Download it from the author's page, then import the file here.	Lejupielādējiet to autora lapā un pēc tam importējiet failu šeit.
+No connection: showing the last known list.	Nav savienojuma: tiek rādīts pēdējais zināmais saraksts.
+A .zip file…	.zip fails…
+A folder…	Mape…
+Check the cursors	Pārbaudiet kursorus
+Cancel	Atcelt
+Choose a file for the arrow.	Izvēlieties failu bultiņai.
+None	Nav
+Follow Windows' light and dark theme	Sekot Windows gaišajam un tumšajam motīvam
+Light	Gaišs
+Dark	Tumšs
+choose	izvēlieties
+Install a pack first.	Vispirms instalējiet pakotni.
+Drop a zip or a folder to import it	Nometiet zip failu vai mapi, lai to importētu
+Arrow	Bultiņa
+Help	Palīdzība
+Working in the background	Darbs fonā
+Busy	Aizņemts
+Precision	Precizitāte
+Text	Teksts
+Handwriting	Rokraksts
+Unavailable	Nav pieejams
+Resize, vertical	Mainīt lielumu, vertikāli
+Resize, horizontal	Mainīt lielumu, horizontāli
+Resize, diagonal 1	Mainīt lielumu, pa diagonāli 1
+Resize, diagonal 2	Mainīt lielumu, pa diagonāli 2
+Move	Pārvietot
+Alternate	Alternatīvā atlase
+Link	Saite
+Location	Atrašanās vieta
+Person	Persona
+The disk is full. Nothing was installed.	Disks ir pilns. Nekas netika instalēts.
+A file could not be read or written: {}	Failu nevarēja nolasīt vai ierakstīt: {}
+The download did not work. Check your connection, then try again.	Lejupielāde neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz.
+The file is not the expected one. It was not installed.	Šis nav gaidītais fails. Tas netika instalēts.
+This file is too large for a cursor pack.	Šis fails ir pārāk liels kursoru pakotnei.
+This zip tries to write outside its folder. It was refused.	Šis zip fails mēģina rakstīt ārpus savas mapes. Tas tika noraidīts.
+This is not a zip. Extract the archive first, then drop its folder here.	Šis nav zip fails. Vispirms izvērsiet arhīvu, pēc tam nometiet tā mapi šeit.
+No cursor pack was found in it.	Tajā netika atrasta neviena kursoru pakotne.
+Windows cannot read {} as a cursor.	Windows nevar nolasīt {} kā kursoru.
+This pack is no longer there.	Šīs pakotnes vairs nav.
+A file of this pack is missing: {}. Your cursors were not changed.	Trūkst šīs pakotnes faila: {}. Jūsu kursori netika mainīti.
+Windows refused the change: {}	Windows noraidīja izmaiņu: {}

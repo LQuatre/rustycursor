@@ -1,0 +1,60 @@
+In use	გამოიყენება
+Other cursors	სხვა კურსორები
+Restore	აღდგენა
+My earlier cursors	ჩემი წინა კურსორები
+Windows' default cursors	Windows-ის ნაგულისხმევი კურსორები
+Import	იმპორტი
+Install and apply	დაყენება და გამოყენება
+Installing	მიმდინარეობს დაყენება
+Apply	გამოყენება
+Active	აქტიური
+Remove	წაშლა
+Open the page	გვერდის გახსნა
+Source	წყარო
+by	ავტორი:
+no licence stated	ლიცენზია მითითებული არ არის
+Imported by you	თქვენ მიერ იმპორტირებული
+Already on this PC	უკვე ამ კომპიუტერშია
+Download it from the author's page, then import the file here.	ჩამოტვირთეთ ავტორის გვერდიდან, შემდეგ კი ფაილი აქ შემოიტანეთ.
+No connection: showing the last known list.	კავშირი არ არის: ნაჩვენებია ბოლო ცნობილი სია.
+A .zip file…	.zip ფაილი…
+A folder…	საქაღალდე…
+Check the cursors	შეამოწმეთ კურსორები
+Cancel	გაუქმება
+Choose a file for the arrow.	აირჩიეთ ფაილი ისრისთვის.
+None	არცერთი
+Follow Windows' light and dark theme	Windows-ის ღია და ბნელი თემის მიყოლა
+Light	ღია
+Dark	ბნელი
+choose	აირჩიეთ
+Install a pack first.	ჯერ დააყენეთ პაკეტი.
+Drop a zip or a folder to import it	იმპორტისთვის ჩააგდეთ zip ან საქაღალდე
+Arrow	ისარი
+Help	დახმარება
+Working in the background	ფონურად მუშაობს
+Busy	დაკავებული
+Precision	სიზუსტე
+Text	ტექსტი
+Handwriting	ხელნაწერი
+Unavailable	მიუწვდომელი
+Resize, vertical	ზომის შეცვლა, ვერტიკალური
+Resize, horizontal	ზომის შეცვლა, ჰორიზონტალური
+Resize, diagonal 1	ზომის შეცვლა, დიაგონალური 1
+Resize, diagonal 2	ზომის შეცვლა, დიაგონალური 2
+Move	გადატანა
+Alternate	ალტერნატიული არჩევა
+Link	ბმული
+Location	მდებარეობა
+Person	პიროვნება
+The disk is full. Nothing was installed.	დისკი სავსეა. არაფერი დაყენებულა.
+A file could not be read or written: {}	ფაილის წაკითხვა ან ჩაწერა ვერ მოხერხდა: {}
+The download did not work. Check your connection, then try again.	ჩამოტვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.
+The file is not the expected one. It was not installed.	ეს არ არის მოსალოდნელი ფაილი. ის არ დაყენებულა.
+This file is too large for a cursor pack.	ეს ფაილი ზედმეტად დიდია კურსორების პაკეტისთვის.
+This zip tries to write outside its folder. It was refused.	ეს zip ცდილობს თავისი საქაღალდის გარეთ ჩაწერას. ის უარყოფილია.
+This is not a zip. Extract the archive first, then drop its folder here.	ეს არ არის zip. ჯერ ამოიღეთ არქივი, შემდეგ კი მისი საქაღალდე აქ ჩააგდეთ.
+No cursor pack was found in it.	მასში კურსორების პაკეტი ვერ მოიძებნა.
+Windows cannot read {} as a cursor.	Windows ვერ კითხულობს {} ფაილს როგორც კურსორს.
+This pack is no longer there.	ეს პაკეტი აღარ არსებობს.
+A file of this pack is missing: {}. Your cursors were not changed.	ამ პაკეტს ფაილი აკლია: {}. თქვენი კურსორები არ შეცვლილა.
+Windows refused the change: {}	Windows-მა ცვლილება უარყო: {}

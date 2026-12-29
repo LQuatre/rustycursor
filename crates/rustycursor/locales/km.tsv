@@ -1,0 +1,60 @@
+In use	កំពុងប្រើ
+Other cursors	ទស្សន៍ទ្រនិចផ្សេងទៀត
+Restore	ស្ដារ
+My earlier cursors	ទស្សន៍ទ្រនិចមុនរបស់ខ្ញុំ
+Windows' default cursors	ទស្សន៍ទ្រនិចលំនាំដើមរបស់ Windows
+Import	នាំចូល
+Install and apply	ដំឡើង និងអនុវត្ត
+Installing	កំពុងដំឡើង
+Apply	អនុវត្ត
+Active	សកម្ម
+Remove	ដកចេញ
+Open the page	បើកទំព័រ
+Source	ប្រភព
+by	ដោយ
+no licence stated	មិនបានបញ្ជាក់អាជ្ញាប័ណ្ណ
+Imported by you	នាំចូលដោយអ្នក
+Already on this PC	មានក្នុងកុំព្យូទ័រនេះរួចហើយ
+Download it from the author's page, then import the file here.	ទាញយកវាពីទំព័ររបស់អ្នកបង្កើត រួចនាំចូលឯកសារនៅទីនេះ។
+No connection: showing the last known list.	គ្មានការតភ្ជាប់៖ កំពុងបង្ហាញបញ្ជីចុងក្រោយដែលស្គាល់។
+A .zip file…	ឯកសារ .zip…
+A folder…	ថត…
+Check the cursors	ពិនិត្យទស្សន៍ទ្រនិច
+Cancel	បោះបង់
+Choose a file for the arrow.	ជ្រើសរើសឯកសារសម្រាប់ព្រួញ។
+None	គ្មាន
+Follow Windows' light and dark theme	តាមរូបរាងភ្លឺ និងងងឹតរបស់ Windows
+Light	ភ្លឺ
+Dark	ងងឹត
+choose	ជ្រើសរើស
+Install a pack first.	ដំឡើងកញ្ចប់មួយជាមុនសិន។
+Drop a zip or a folder to import it	ទម្លាក់ zip ឬថតនៅទីនេះដើម្បីនាំចូល
+Arrow	ព្រួញ
+Help	ជំនួយ
+Working in the background	កំពុងដំណើរការផ្ទៃខាងក្រោយ
+Busy	រវល់
+Precision	ភាពជាក់លាក់
+Text	អត្ថបទ
+Handwriting	ការសរសេរដៃ
+Unavailable	មិនអាចប្រើបាន
+Resize, vertical	ប្ដូរទំហំ បញ្ឈរ
+Resize, horizontal	ប្ដូរទំហំ ផ្ដេក
+Resize, diagonal 1	ប្ដូរទំហំ អង្កត់ទ្រូង 1
+Resize, diagonal 2	ប្ដូរទំហំ អង្កត់ទ្រូង 2
+Move	ផ្លាស់ទី
+Alternate	ការជ្រើសរើសជំនួស
+Link	តំណ
+Location	ទីតាំង
+Person	មនុស្ស
+The disk is full. Nothing was installed.	ថាសពេញហើយ។ គ្មានអ្វីត្រូវបានដំឡើងទេ។
+A file could not be read or written: {}	មិនអាចអាន ឬសរសេរឯកសារបានទេ៖ {}
+The download did not work. Check your connection, then try again.	ការទាញយកមិនបានសម្រេច។ ពិនិត្យការតភ្ជាប់របស់អ្នក រួចព្យាយាមម្ដងទៀត។
+The file is not the expected one. It was not installed.	នេះមិនមែនជាឯកសារដែលរំពឹងទុកទេ។ វាមិនត្រូវបានដំឡើងទេ។
+This file is too large for a cursor pack.	ឯកសារនេះធំពេកសម្រាប់កញ្ចប់ទស្សន៍ទ្រនិច។
+This zip tries to write outside its folder. It was refused.	zip នេះព្យាយាមសរសេរក្រៅថតរបស់វា។ វាត្រូវបានបដិសេធ។
+This is not a zip. Extract the archive first, then drop its folder here.	នេះមិនមែនជា zip ទេ។ ស្រាយឯកសារបង្ហាប់ជាមុនសិន រួចទម្លាក់ថតរបស់វានៅទីនេះ។
+No cursor pack was found in it.	រកមិនឃើញកញ្ចប់ទស្សន៍ទ្រនិចនៅក្នុងនោះទេ។
+Windows cannot read {} as a cursor.	Windows មិនអាចអាន {} ជាទស្សន៍ទ្រនិចបានទេ។
+This pack is no longer there.	កញ្ចប់នេះលែងមានទៀតហើយ។
+A file of this pack is missing: {}. Your cursors were not changed.	បាត់ឯកសារមួយនៃកញ្ចប់នេះ៖ {}។ ទស្សន៍ទ្រនិចរបស់អ្នកមិនត្រូវបានផ្លាស់ប្ដូរទេ។
+Windows refused the change: {}	Windows បានបដិសេធការផ្លាស់ប្ដូរ៖ {}

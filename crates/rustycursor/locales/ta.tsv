@@ -1,0 +1,60 @@
+In use	பயன்பாட்டில்
+Other cursors	பிற சுட்டிகள்
+Restore	மீட்டெடு
+My earlier cursors	எனது முந்தைய சுட்டிகள்
+Windows' default cursors	Windows இன் இயல்புநிலை சுட்டிகள்
+Import	இறக்குமதி
+Install and apply	நிறுவிப் பயன்படுத்து
+Installing	நிறுவப்படுகிறது
+Apply	பயன்படுத்து
+Active	செயலில்
+Remove	அகற்று
+Open the page	பக்கத்தைத் திற
+Source	மூலம்
+by	உருவாக்கியவர்:
+no licence stated	உரிமம் குறிப்பிடப்படவில்லை
+Imported by you	நீங்கள் இறக்குமதி செய்தது
+Already on this PC	இந்தக் கணினியில் உள்ளது
+Download it from the author's page, then import the file here.	உருவாக்கியவரின் பக்கத்திலிருந்து பதிவிறக்கி, பிறகு கோப்பை இங்கே இறக்குமதி செய்யவும்.
+No connection: showing the last known list.	இணைப்பு இல்லை: கடைசியாக அறியப்பட்ட பட்டியல் காட்டப்படுகிறது.
+A .zip file…	.zip கோப்பு…
+A folder…	கோப்புறை…
+Check the cursors	சுட்டிகளைச் சரிபார்க்கவும்
+Cancel	ரத்து
+Choose a file for the arrow.	அம்புக்குறிக்கு ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்.
+None	எதுவுமில்லை
+Follow Windows' light and dark theme	Windows இன் ஒளி மற்றும் இருள் தீமைப் பின்பற்று
+Light	ஒளி
+Dark	இருள்
+choose	தேர்ந்தெடு
+Install a pack first.	முதலில் ஒரு தொகுப்பை நிறுவவும்.
+Drop a zip or a folder to import it	இறக்குமதி செய்ய zip அல்லது கோப்புறையை இங்கே விடவும்
+Arrow	அம்புக்குறி
+Help	உதவி
+Working in the background	பின்னணியில் இயங்குகிறது
+Busy	பணியில் உள்ளது
+Precision	துல்லியம்
+Text	உரை
+Handwriting	கையெழுத்து
+Unavailable	கிடைக்கவில்லை
+Resize, vertical	அளவை மாற்று, செங்குத்து
+Resize, horizontal	அளவை மாற்று, கிடைமட்டம்
+Resize, diagonal 1	அளவை மாற்று, மூலைவிட்டம் 1
+Resize, diagonal 2	அளவை மாற்று, மூலைவிட்டம் 2
+Move	நகர்த்து
+Alternate	மாற்றுத் தேர்வு
+Link	இணைப்பு
+Location	இடம்
+Person	நபர்
+The disk is full. Nothing was installed.	வட்டு நிரம்பிவிட்டது. எதுவும் நிறுவப்படவில்லை.
+A file could not be read or written: {}	ஒரு கோப்பைப் படிக்கவோ எழுதவோ முடியவில்லை: {}
+The download did not work. Check your connection, then try again.	பதிவிறக்கம் நடக்கவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து, மீண்டும் முயலவும்.
+The file is not the expected one. It was not installed.	இது எதிர்பார்த்த கோப்பு அல்ல. இது நிறுவப்படவில்லை.
+This file is too large for a cursor pack.	சுட்டித் தொகுப்புக்கு இந்தக் கோப்பு மிகப் பெரியது.
+This zip tries to write outside its folder. It was refused.	இந்த zip அதன் கோப்புறைக்கு வெளியே எழுத முயல்கிறது. இது நிராகரிக்கப்பட்டது.
+This is not a zip. Extract the archive first, then drop its folder here.	இது zip அல்ல. முதலில் காப்பகத்தைப் பிரித்தெடுத்து, பிறகு அதன் கோப்புறையை இங்கே விடவும்.
+No cursor pack was found in it.	இதில் சுட்டித் தொகுப்பு எதுவும் கிடைக்கவில்லை.
+Windows cannot read {} as a cursor.	{} கோப்பை Windows ஆல் சுட்டியாகப் படிக்க முடியவில்லை.
+This pack is no longer there.	இந்தத் தொகுப்பு இப்போது இல்லை.
+A file of this pack is missing: {}. Your cursors were not changed.	இந்தத் தொகுப்பின் ஒரு கோப்பு இல்லை: {}. உங்கள் சுட்டிகள் மாற்றப்படவில்லை.
+Windows refused the change: {}	Windows மாற்றத்தை நிராகரித்தது: {}

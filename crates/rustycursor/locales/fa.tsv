@@ -1,0 +1,60 @@
+In use	در حال استفاده
+Other cursors	نشانگرهای دیگر
+Restore	بازیابی
+My earlier cursors	نشانگرهای قبلی من
+Windows' default cursors	نشانگرهای پیش‌فرض Windows
+Import	وارد کردن
+Install and apply	نصب و اعمال
+Installing	در حال نصب
+Apply	اعمال
+Active	فعال
+Remove	حذف
+Open the page	باز کردن صفحه
+Source	منبع
+by	از
+no licence stated	مجوز ذکر نشده
+Imported by you	واردشده توسط شما
+Already on this PC	از قبل روی این رایانه
+Download it from the author's page, then import the file here.	آن را از صفحهٔ سازنده دانلود کنید، سپس فایل را اینجا وارد کنید.
+No connection: showing the last known list.	اتصال برقرار نیست: آخرین فهرست شناخته‌شده نمایش داده می‌شود.
+A .zip file…	یک فایل ‎.zip…
+A folder…	یک پوشه…
+Check the cursors	نشانگرها را بررسی کنید
+Cancel	لغو
+Choose a file for the arrow.	برای پیکان یک فایل انتخاب کنید.
+None	هیچکدام
+Follow Windows' light and dark theme	پیروی از پوستهٔ روشن و تاریک Windows
+Light	روشن
+Dark	تاریک
+choose	انتخاب کنید
+Install a pack first.	ابتدا یک بسته نصب کنید.
+Drop a zip or a folder to import it	برای وارد کردن، یک zip یا پوشه را اینجا رها کنید
+Arrow	پیکان
+Help	راهنما
+Working in the background	در حال کار در پس‌زمینه
+Busy	مشغول
+Precision	دقت
+Text	متن
+Handwriting	دست‌نویس
+Unavailable	در دسترس نیست
+Resize, vertical	تغییر اندازه، عمودی
+Resize, horizontal	تغییر اندازه، افقی
+Resize, diagonal 1	تغییر اندازه، مورب ۱
+Resize, diagonal 2	تغییر اندازه، مورب ۲
+Move	انتقال
+Alternate	انتخاب جایگزین
+Link	پیوند
+Location	مکان
+Person	شخص
+The disk is full. Nothing was installed.	دیسک پر است. چیزی نصب نشد.
+A file could not be read or written: {}	خواندن یا نوشتن یک فایل ممکن نشد: {}
+The download did not work. Check your connection, then try again.	دانلود انجام نشد. اتصال خود را بررسی کنید، سپس دوباره امتحان کنید.
+The file is not the expected one. It was not installed.	این فایل مورد انتظار نیست. نصب نشد.
+This file is too large for a cursor pack.	این فایل برای یک بستهٔ نشانگر بیش از حد بزرگ است.
+This zip tries to write outside its folder. It was refused.	این zip می‌خواهد بیرون از پوشهٔ خود بنویسد. پذیرفته نشد.
+This is not a zip. Extract the archive first, then drop its folder here.	این zip نیست. ابتدا بایگانی را استخراج کنید، سپس پوشهٔ آن را اینجا رها کنید.
+No cursor pack was found in it.	هیچ بستهٔ نشانگری در آن پیدا نشد.
+Windows cannot read {} as a cursor.	Windows نمی‌تواند {} را به‌عنوان نشانگر بخواند.
+This pack is no longer there.	این بسته دیگر وجود ندارد.
+A file of this pack is missing: {}. Your cursors were not changed.	یکی از فایل‌های این بسته پیدا نشد: {}. نشانگرهای شما تغییر نکردند.
+Windows refused the change: {}	Windows این تغییر را نپذیرفت: {}

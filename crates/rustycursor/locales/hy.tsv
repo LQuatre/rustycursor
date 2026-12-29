@@ -1,0 +1,60 @@
+In use	Օգտագործվում է
+Other cursors	Այլ ցուցիչներ
+Restore	Վերականգնել
+My earlier cursors	Իմ նախկին ցուցիչները
+Windows' default cursors	Windows-ի լռելյայն ցուցիչները
+Import	Ներմուծել
+Install and apply	Տեղադրել և կիրառել
+Installing	Տեղադրվում է
+Apply	Կիրառել
+Active	Ակտիվ
+Remove	Հեռացնել
+Open the page	Բացել էջը
+Source	Աղբյուր
+by	հեղինակ՝
+no licence stated	լիցենզիան նշված չէ
+Imported by you	Ներմուծված է ձեր կողմից
+Already on this PC	Արդեն այս համակարգչում է
+Download it from the author's page, then import the file here.	Ներբեռնեք այն հեղինակի էջից, ապա ներմուծեք ֆայլն այստեղ։
+No connection: showing the last known list.	Կապ չկա. ցուցադրվում է վերջին հայտնի ցանկը։
+A .zip file…	.zip ֆայլ…
+A folder…	Պանակ…
+Check the cursors	Ստուգեք ցուցիչները
+Cancel	Չեղարկել
+Choose a file for the arrow.	Ընտրեք ֆայլ սլաքի համար։
+None	Ոչ մի
+Follow Windows' light and dark theme	Հետևել Windows-ի բաց և մուգ թեմային
+Light	Բաց
+Dark	Մուգ
+choose	ընտրել
+Install a pack first.	Նախ տեղադրեք որևէ փաթեթ։
+Drop a zip or a folder to import it	Ներմուծելու համար գցեք zip կամ պանակ այստեղ
+Arrow	Սլաք
+Help	Օգնություն
+Working in the background	Աշխատում է հետին պլանում
+Busy	Զբաղված
+Precision	Ճշգրտություն
+Text	Տեքստ
+Handwriting	Ձեռագիր
+Unavailable	Անհասանելի
+Resize, vertical	Փոխել չափը, ուղղահայաց
+Resize, horizontal	Փոխել չափը, հորիզոնական
+Resize, diagonal 1	Փոխել չափը, անկյունագծով 1
+Resize, diagonal 2	Փոխել չափը, անկյունագծով 2
+Move	Տեղափոխել
+Alternate	Այլընտրանքային ընտրություն
+Link	Հղում
+Location	Տեղադրություն
+Person	Անձ
+The disk is full. Nothing was installed.	Սկավառակը լի է։ Ոչինչ չի տեղադրվել։
+A file could not be read or written: {}	Հնարավոր չեղավ կարդալ կամ գրել ֆայլը՝ {}
+The download did not work. Check your connection, then try again.	Ներբեռնումը չհաջողվեց։ Ստուգեք կապը և նորից փորձեք։
+The file is not the expected one. It was not installed.	Սա սպասված ֆայլը չէ։ Այն չի տեղադրվել։
+This file is too large for a cursor pack.	Այս ֆայլը չափազանց մեծ է ցուցիչների փաթեթի համար։
+This zip tries to write outside its folder. It was refused.	Այս zip-ը փորձում է գրել իր պանակից դուրս։ Այն մերժվել է։
+This is not a zip. Extract the archive first, then drop its folder here.	Սա zip չէ։ Նախ բացեք արխիվը, ապա գցեք դրա պանակն այստեղ։
+No cursor pack was found in it.	Դրանում ցուցիչների փաթեթ չի գտնվել։
+Windows cannot read {} as a cursor.	Windows-ը չի կարող կարդալ {} ֆայլը որպես ցուցիչ։
+This pack is no longer there.	Այս փաթեթն այլևս չկա։
+A file of this pack is missing: {}. Your cursors were not changed.	Այս փաթեթից ֆայլ է պակասում՝ {}։ Ձեր ցուցիչները չեն փոխվել։
+Windows refused the change: {}	Windows-ը մերժեց փոփոխությունը՝ {}

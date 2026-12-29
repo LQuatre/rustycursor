@@ -1,0 +1,60 @@
+In use	W użyciu
+Other cursors	Inne kursory
+Restore	Przywróć
+My earlier cursors	Moje poprzednie kursory
+Windows' default cursors	Domyślne kursory systemu Windows
+Import	Importuj
+Install and apply	Zainstaluj i zastosuj
+Installing	Instalowanie
+Apply	Zastosuj
+Active	Aktywny
+Remove	Usuń
+Open the page	Otwórz stronę
+Source	Źródło
+by	autor:
+no licence stated	nie podano licencji
+Imported by you	Zaimportowany przez ciebie
+Already on this PC	Już na tym komputerze
+Download it from the author's page, then import the file here.	Pobierz go ze strony autora, a potem zaimportuj plik tutaj.
+No connection: showing the last known list.	Brak połączenia: pokazano ostatnią znaną listę.
+A .zip file…	Plik .zip…
+A folder…	Folder…
+Check the cursors	Sprawdź kursory
+Cancel	Anuluj
+Choose a file for the arrow.	Wybierz plik dla strzałki.
+None	Brak
+Follow Windows' light and dark theme	Dopasuj do jasnego i ciemnego motywu systemu Windows
+Light	Jasny
+Dark	Ciemny
+choose	wybierz
+Install a pack first.	Najpierw zainstaluj pakiet.
+Drop a zip or a folder to import it	Upuść plik zip lub folder, aby go zaimportować
+Arrow	Strzałka
+Help	Pomoc
+Working in the background	Praca w tle
+Busy	Zajęty
+Precision	Precyzja
+Text	Tekst
+Handwriting	Pismo odręczne
+Unavailable	Niedostępny
+Resize, vertical	Zmiana rozmiaru w pionie
+Resize, horizontal	Zmiana rozmiaru w poziomie
+Resize, diagonal 1	Zmiana rozmiaru po przekątnej 1
+Resize, diagonal 2	Zmiana rozmiaru po przekątnej 2
+Move	Przenoszenie
+Alternate	Wybór alternatywny
+Link	Łącze
+Location	Lokalizacja
+Person	Osoba
+The disk is full. Nothing was installed.	Dysk jest pełny. Niczego nie zainstalowano.
+A file could not be read or written: {}	Nie udało się odczytać lub zapisać pliku: {}
+The download did not work. Check your connection, then try again.	Pobieranie się nie powiodło. Sprawdź połączenie i spróbuj ponownie.
+The file is not the expected one. It was not installed.	To nie jest oczekiwany plik. Nie został zainstalowany.
+This file is too large for a cursor pack.	Ten plik jest za duży na pakiet kursorów.
+This zip tries to write outside its folder. It was refused.	Ten plik zip próbuje zapisywać poza swoim folderem. Został odrzucony.
+This is not a zip. Extract the archive first, then drop its folder here.	To nie jest plik zip. Najpierw wypakuj archiwum, a potem upuść tutaj jego folder.
+No cursor pack was found in it.	Nie znaleziono w nim pakietu kursorów.
+Windows cannot read {} as a cursor.	System Windows nie może odczytać {} jako kursora.
+This pack is no longer there.	Tego pakietu już nie ma.
+A file of this pack is missing: {}. Your cursors were not changed.	Brakuje pliku z tego pakietu: {}. Twoje kursory nie zostały zmienione.
+Windows refused the change: {}	System Windows odrzucił zmianę: {}

@@ -1,0 +1,60 @@
+In use	Në përdorim
+Other cursors	Kursorë të tjerë
+Restore	Rivendos
+My earlier cursors	Kursorët e mi të mëparshëm
+Windows' default cursors	Kursorët e parazgjedhur të Windows
+Import	Importo
+Install and apply	Instalo dhe apliko
+Installing	Po instalohet
+Apply	Apliko
+Active	Aktiv
+Remove	Hiq
+Open the page	Hap faqen
+Source	Burimi
+by	nga
+no licence stated	licenca nuk është treguar
+Imported by you	Importuar nga ti
+Already on this PC	Tashmë në këtë PC
+Download it from the author's page, then import the file here.	Shkarkoje nga faqja e autorit, pastaj importoje skedarin këtu.
+No connection: showing the last known list.	Pa lidhje: po shfaqet lista e fundit e njohur.
+A .zip file…	Një skedar .zip…
+A folder…	Një dosje…
+Check the cursors	Kontrollo kursorët
+Cancel	Anulo
+Choose a file for the arrow.	Zgjidh një skedar për shigjetën.
+None	Asnjë
+Follow Windows' light and dark theme	Ndiq temën e çelët dhe të errët të Windows
+Light	E çelët
+Dark	E errët
+choose	zgjidh
+Install a pack first.	Instalo një paketë më parë.
+Drop a zip or a folder to import it	Lësho një zip ose një dosje për ta importuar
+Arrow	Shigjeta
+Help	Ndihmë
+Working in the background	Po punon në sfond
+Busy	I zënë
+Precision	Saktësi
+Text	Tekst
+Handwriting	Shkrim dore
+Unavailable	I padisponueshëm
+Resize, vertical	Ndrysho madhësinë, vertikalisht
+Resize, horizontal	Ndrysho madhësinë, horizontalisht
+Resize, diagonal 1	Ndrysho madhësinë, diagonalisht 1
+Resize, diagonal 2	Ndrysho madhësinë, diagonalisht 2
+Move	Zhvendos
+Alternate	Zgjedhje alternative
+Link	Lidhje
+Location	Vendndodhja
+Person	Person
+The disk is full. Nothing was installed.	Disku është plot. Asgjë nuk u instalua.
+A file could not be read or written: {}	Një skedar nuk mund të lexohej ose të shkruhej: {}
+The download did not work. Check your connection, then try again.	Shkarkimi nuk funksionoi. Kontrollo lidhjen, pastaj provo përsëri.
+The file is not the expected one. It was not installed.	Skedari nuk është ai i pritur. Nuk u instalua.
+This file is too large for a cursor pack.	Ky skedar është shumë i madh për një paketë kursorësh.
+This zip tries to write outside its folder. It was refused.	Ky zip përpiqet të shkruajë jashtë dosjes së vet. U refuzua.
+This is not a zip. Extract the archive first, then drop its folder here.	Ky nuk është zip. Nxirr më parë arkivin, pastaj lësho dosjen e tij këtu.
+No cursor pack was found in it.	Nuk u gjet asnjë paketë kursorësh në të.
+Windows cannot read {} as a cursor.	Windows nuk mund ta lexojë {} si kursor.
+This pack is no longer there.	Kjo paketë nuk është më aty.
+A file of this pack is missing: {}. Your cursors were not changed.	Mungon një skedar i kësaj pakete: {}. Kursorët e tu nuk u ndryshuan.
+Windows refused the change: {}	Windows e refuzoi ndryshimin: {}

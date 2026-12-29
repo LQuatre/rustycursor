@@ -1,0 +1,60 @@
+In use	Käytössä
+Other cursors	Muut osoittimet
+Restore	Palauta
+My earlier cursors	Aiemmat osoittimeni
+Windows' default cursors	Windowsin oletusosoittimet
+Import	Tuo
+Install and apply	Asenna ja ota käyttöön
+Installing	Asennetaan
+Apply	Käytä
+Active	Aktiivinen
+Remove	Poista
+Open the page	Avaa sivu
+Source	Lähde
+by	tekijä:
+no licence stated	lisenssiä ei ilmoitettu
+Imported by you	Itse tuotu
+Already on this PC	Jo tällä tietokoneella
+Download it from the author's page, then import the file here.	Lataa se tekijän sivulta ja tuo tiedosto sitten tänne.
+No connection: showing the last known list.	Ei yhteyttä: näytetään viimeisin tunnettu luettelo.
+A .zip file…	Zip-tiedosto…
+A folder…	Kansio…
+Check the cursors	Tarkista osoittimet
+Cancel	Peruuta
+Choose a file for the arrow.	Valitse tiedosto nuolelle.
+None	Ei mitään
+Follow Windows' light and dark theme	Seuraa Windowsin vaaleaa ja tummaa teemaa
+Light	Vaalea
+Dark	Tumma
+choose	valitse
+Install a pack first.	Asenna ensin paketti.
+Drop a zip or a folder to import it	Tuo zip tai kansio pudottamalla se tähän
+Arrow	Nuoli
+Help	Ohje
+Working in the background	Työskentelee taustalla
+Busy	Varattu
+Precision	Tarkkuus
+Text	Teksti
+Handwriting	Käsinkirjoitus
+Unavailable	Ei käytettävissä
+Resize, vertical	Muuta kokoa, pysty
+Resize, horizontal	Muuta kokoa, vaaka
+Resize, diagonal 1	Muuta kokoa, vino 1
+Resize, diagonal 2	Muuta kokoa, vino 2
+Move	Siirrä
+Alternate	Vaihtoehtoinen valinta
+Link	Linkki
+Location	Sijainti
+Person	Henkilö
+The disk is full. Nothing was installed.	Levy on täynnä. Mitään ei asennettu.
+A file could not be read or written: {}	Tiedostoa ei voitu lukea tai kirjoittaa: {}
+The download did not work. Check your connection, then try again.	Lataus ei onnistunut. Tarkista yhteys ja yritä uudelleen.
+The file is not the expected one. It was not installed.	Tiedosto ei ole odotettu. Sitä ei asennettu.
+This file is too large for a cursor pack.	Tämä tiedosto on liian suuri osoitinpaketiksi.
+This zip tries to write outside its folder. It was refused.	Tämä zip yrittää kirjoittaa kansionsa ulkopuolelle. Se hylättiin.
+This is not a zip. Extract the archive first, then drop its folder here.	Tämä ei ole zip. Pura arkisto ensin ja pudota sitten sen kansio tähän.
+No cursor pack was found in it.	Siitä ei löytynyt osoitinpakettia.
+Windows cannot read {} as a cursor.	Windows ei pysty lukemaan tiedostoa {} osoittimena.
+This pack is no longer there.	Tätä pakettia ei enää ole.
+A file of this pack is missing: {}. Your cursors were not changed.	Paketista puuttuu tiedosto: {}. Osoittimiasi ei muutettu.
+Windows refused the change: {}	Windows hylkäsi muutoksen: {}

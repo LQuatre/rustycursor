@@ -1,0 +1,60 @@
+In use	Használatban
+Other cursors	Más kurzorok
+Restore	Visszaállítás
+My earlier cursors	A korábbi kurzoraim
+Windows' default cursors	A Windows alapértelmezett kurzorai
+Import	Importálás
+Install and apply	Telepítés és alkalmazás
+Installing	Telepítés folyamatban
+Apply	Alkalmaz
+Active	Aktív
+Remove	Eltávolítás
+Open the page	Oldal megnyitása
+Source	Forrás
+by	készítette:
+no licence stated	nincs megadva licenc
+Imported by you	Te importáltad
+Already on this PC	Már ezen a gépen van
+Download it from the author's page, then import the file here.	Töltsd le a készítő oldaláról, majd importáld ide a fájlt.
+No connection: showing the last known list.	Nincs kapcsolat: a legutóbb ismert lista látható.
+A .zip file…	Egy .zip fájl…
+A folder…	Egy mappa…
+Check the cursors	Ellenőrizd a kurzorokat
+Cancel	Mégse
+Choose a file for the arrow.	Válassz egy fájlt a nyílhoz.
+None	Nincs
+Follow Windows' light and dark theme	A Windows világos és sötét témájának követése
+Light	Világos
+Dark	Sötét
+choose	válassz
+Install a pack first.	Előbb telepíts egy csomagot.
+Drop a zip or a folder to import it	Húzz ide egy zipet vagy mappát az importáláshoz
+Arrow	Nyíl
+Help	Súgó
+Working in the background	Munka a háttérben
+Busy	Foglalt
+Precision	Pontosság
+Text	Szöveg
+Handwriting	Kézírás
+Unavailable	Nem érhető el
+Resize, vertical	Átméretezés, függőleges
+Resize, horizontal	Átméretezés, vízszintes
+Resize, diagonal 1	Átméretezés, átlós 1
+Resize, diagonal 2	Átméretezés, átlós 2
+Move	Áthelyezés
+Alternate	Alternatív kijelölés
+Link	Hivatkozás
+Location	Hely
+Person	Személy
+The disk is full. Nothing was installed.	A lemez megtelt. Semmi sem lett telepítve.
+A file could not be read or written: {}	Egy fájlt nem sikerült olvasni vagy írni: {}
+The download did not work. Check your connection, then try again.	A letöltés nem sikerült. Ellenőrizd a kapcsolatot, majd próbáld újra.
+The file is not the expected one. It was not installed.	Ez nem a várt fájl. Nem lett telepítve.
+This file is too large for a cursor pack.	Ez a fájl túl nagy egy kurzorcsomaghoz.
+This zip tries to write outside its folder. It was refused.	Ez a zip a saját mappáján kívülre próbál írni. El lett utasítva.
+This is not a zip. Extract the archive first, then drop its folder here.	Ez nem zip. Előbb bontsd ki az archívumot, majd húzd ide a mappáját.
+No cursor pack was found in it.	Nem található benne kurzorcsomag.
+Windows cannot read {} as a cursor.	A Windows nem tudja kurzorként beolvasni: {}
+This pack is no longer there.	Ez a csomag már nincs meg.
+A file of this pack is missing: {}. Your cursors were not changed.	A csomag egyik fájlja hiányzik: {}. A kurzoraid nem változtak.
+Windows refused the change: {}	A Windows elutasította a módosítást: {}

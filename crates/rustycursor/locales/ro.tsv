@@ -1,0 +1,60 @@
+In use	În uz
+Other cursors	Alte cursoare
+Restore	Restaurare
+My earlier cursors	Cursoarele mele anterioare
+Windows' default cursors	Cursoarele implicite Windows
+Import	Import
+Install and apply	Instalare și aplicare
+Installing	Se instalează
+Apply	Aplicare
+Active	Activ
+Remove	Eliminare
+Open the page	Deschide pagina
+Source	Sursă
+by	de
+no licence stated	licență neprecizată
+Imported by you	Importat de tine
+Already on this PC	Deja pe acest PC
+Download it from the author's page, then import the file here.	Descarcă-l de pe pagina autorului, apoi importă fișierul aici.
+No connection: showing the last known list.	Fără conexiune: se afișează ultima listă cunoscută.
+A .zip file…	Un fișier .zip…
+A folder…	Un dosar…
+Check the cursors	Verifică cursoarele
+Cancel	Anulare
+Choose a file for the arrow.	Alege un fișier pentru săgeată.
+None	Niciunul
+Follow Windows' light and dark theme	Urmează tema deschisă sau întunecată din Windows
+Light	Deschisă
+Dark	Întunecată
+choose	alege
+Install a pack first.	Instalează mai întâi un pachet.
+Drop a zip or a folder to import it	Trage aici un zip sau un dosar pentru a-l importa
+Arrow	Săgeată
+Help	Ajutor
+Working in the background	Lucrează în fundal
+Busy	Ocupat
+Precision	Precizie
+Text	Text
+Handwriting	Scriere de mână
+Unavailable	Indisponibil
+Resize, vertical	Redimensionare, verticală
+Resize, horizontal	Redimensionare, orizontală
+Resize, diagonal 1	Redimensionare, diagonală 1
+Resize, diagonal 2	Redimensionare, diagonală 2
+Move	Mutare
+Alternate	Selecție alternativă
+Link	Legătură
+Location	Locație
+Person	Persoană
+The disk is full. Nothing was installed.	Discul este plin. Nu s-a instalat nimic.
+A file could not be read or written: {}	Un fișier nu a putut fi citit sau scris: {}
+The download did not work. Check your connection, then try again.	Descărcarea nu a reușit. Verifică conexiunea, apoi încearcă din nou.
+The file is not the expected one. It was not installed.	Fișierul nu este cel așteptat. Nu a fost instalat.
+This file is too large for a cursor pack.	Acest fișier este prea mare pentru un pachet de cursoare.
+This zip tries to write outside its folder. It was refused.	Acest zip încearcă să scrie în afara dosarului său. A fost refuzat.
+This is not a zip. Extract the archive first, then drop its folder here.	Acesta nu este un zip. Extrage mai întâi arhiva, apoi trage dosarul ei aici.
+No cursor pack was found in it.	Nu s-a găsit niciun pachet de cursoare în el.
+Windows cannot read {} as a cursor.	Windows nu poate citi {} ca un cursor.
+This pack is no longer there.	Acest pachet nu mai există.
+A file of this pack is missing: {}. Your cursors were not changed.	Lipsește un fișier din acest pachet: {}. Cursoarele tale nu au fost schimbate.
+Windows refused the change: {}	Windows a refuzat modificarea: {}

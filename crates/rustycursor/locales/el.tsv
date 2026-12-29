@@ -1,0 +1,60 @@
+In use	Σε χρήση
+Other cursors	Άλλοι δείκτες
+Restore	Επαναφορά
+My earlier cursors	Οι προηγούμενοι δείκτες μου
+Windows' default cursors	Προεπιλεγμένοι δείκτες των Windows
+Import	Εισαγωγή
+Install and apply	Εγκατάσταση και εφαρμογή
+Installing	Γίνεται εγκατάσταση
+Apply	Εφαρμογή
+Active	Ενεργό
+Remove	Αφαίρεση
+Open the page	Άνοιγμα της σελίδας
+Source	Πηγή
+by	από
+no licence stated	δεν αναφέρεται άδεια
+Imported by you	Εισαγωγή από εσένα
+Already on this PC	Υπάρχει ήδη σε αυτό το PC
+Download it from the author's page, then import the file here.	Κατέβασέ το από τη σελίδα του δημιουργού και μετά κάνε εισαγωγή του αρχείου εδώ.
+No connection: showing the last known list.	Δεν υπάρχει σύνδεση: εμφανίζεται η τελευταία γνωστή λίστα.
+A .zip file…	Ένα αρχείο .zip…
+A folder…	Ένας φάκελος…
+Check the cursors	Έλεγξε τους δείκτες
+Cancel	Ακύρωση
+Choose a file for the arrow.	Διάλεξε ένα αρχείο για το βέλος.
+None	Κανένα
+Follow Windows' light and dark theme	Να ακολουθείται το ανοιχτό και σκούρο θέμα των Windows
+Light	Ανοιχτό
+Dark	Σκούρο
+choose	επιλογή
+Install a pack first.	Εγκατάστησε πρώτα ένα πακέτο.
+Drop a zip or a folder to import it	Άφησε εδώ ένα zip ή έναν φάκελο για εισαγωγή
+Arrow	Βέλος
+Help	Βοήθεια
+Working in the background	Εργασία στο παρασκήνιο
+Busy	Απασχολημένο
+Precision	Ακρίβεια
+Text	Κείμενο
+Handwriting	Γραφή
+Unavailable	Μη διαθέσιμο
+Resize, vertical	Αλλαγή μεγέθους, κατακόρυφα
+Resize, horizontal	Αλλαγή μεγέθους, οριζόντια
+Resize, diagonal 1	Αλλαγή μεγέθους, διαγώνια 1
+Resize, diagonal 2	Αλλαγή μεγέθους, διαγώνια 2
+Move	Μετακίνηση
+Alternate	Εναλλακτική επιλογή
+Link	Σύνδεσμος
+Location	Τοποθεσία
+Person	Άτομο
+The disk is full. Nothing was installed.	Ο δίσκος είναι γεμάτος. Δεν εγκαταστάθηκε τίποτα.
+A file could not be read or written: {}	Δεν ήταν δυνατή η ανάγνωση ή η εγγραφή ενός αρχείου: {}
+The download did not work. Check your connection, then try again.	Η λήψη δεν πέτυχε. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.
+The file is not the expected one. It was not installed.	Το αρχείο δεν είναι το αναμενόμενο. Δεν εγκαταστάθηκε.
+This file is too large for a cursor pack.	Αυτό το αρχείο είναι πολύ μεγάλο για πακέτο δεικτών.
+This zip tries to write outside its folder. It was refused.	Αυτό το zip προσπαθεί να γράψει έξω από τον φάκελό του. Απορρίφθηκε.
+This is not a zip. Extract the archive first, then drop its folder here.	Αυτό δεν είναι zip. Αποσυμπίεσε πρώτα το αρχείο και μετά άφησε εδώ τον φάκελό του.
+No cursor pack was found in it.	Δεν βρέθηκε πακέτο δεικτών μέσα του.
+Windows cannot read {} as a cursor.	Τα Windows δεν μπορούν να διαβάσουν το {} ως δείκτη.
+This pack is no longer there.	Αυτό το πακέτο δεν υπάρχει πια.
+A file of this pack is missing: {}. Your cursors were not changed.	Λείπει ένα αρχείο αυτού του πακέτου: {}. Οι δείκτες σου δεν άλλαξαν.
+Windows refused the change: {}	Τα Windows απέρριψαν την αλλαγή: {}

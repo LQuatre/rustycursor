@@ -1,0 +1,60 @@
+In use	Використовується
+Other cursors	Інші курсори
+Restore	Відновити
+My earlier cursors	Мої попередні курсори
+Windows' default cursors	Стандартні курсори Windows
+Import	Імпорт
+Install and apply	Установити й застосувати
+Installing	Установлення
+Apply	Застосувати
+Active	Активний
+Remove	Вилучити
+Open the page	Відкрити сторінку
+Source	Джерело
+by	автор:
+no licence stated	ліцензію не вказано
+Imported by you	Імпортовано вами
+Already on this PC	Уже на цьому комп’ютері
+Download it from the author's page, then import the file here.	Завантажте його на сторінці автора, а потім імпортуйте файл сюди.
+No connection: showing the last known list.	Немає з’єднання: показано останній відомий список.
+A .zip file…	Файл .zip…
+A folder…	Папка…
+Check the cursors	Перевірте курсори
+Cancel	Скасувати
+Choose a file for the arrow.	Виберіть файл для стрілки.
+None	Немає
+Follow Windows' light and dark theme	Дотримуватися світлої й темної теми Windows
+Light	Світла
+Dark	Темна
+choose	вибрати
+Install a pack first.	Спочатку встановіть набір.
+Drop a zip or a folder to import it	Перетягніть сюди zip або папку, щоб імпортувати
+Arrow	Стрілка
+Help	Довідка
+Working in the background	Робота у фоні
+Busy	Зайнято
+Precision	Точний вибір
+Text	Текст
+Handwriting	Рукописне введення
+Unavailable	Недоступно
+Resize, vertical	Змінення розміру, по вертикалі
+Resize, horizontal	Змінення розміру, по горизонталі
+Resize, diagonal 1	Змінення розміру, по діагоналі 1
+Resize, diagonal 2	Змінення розміру, по діагоналі 2
+Move	Переміщення
+Alternate	Додатковий вибір
+Link	Посилання
+Location	Розташування
+Person	Людина
+The disk is full. Nothing was installed.	Диск заповнено. Нічого не встановлено.
+A file could not be read or written: {}	Не вдалося прочитати або записати файл: {}
+The download did not work. Check your connection, then try again.	Завантажити не вдалося. Перевірте з’єднання та спробуйте ще раз.
+The file is not the expected one. It was not installed.	Це не той файл, який очікувався. Його не встановлено.
+This file is too large for a cursor pack.	Цей файл завеликий для набору курсорів.
+This zip tries to write outside its folder. It was refused.	Цей zip намагається записати файли поза своєю папкою. Його відхилено.
+This is not a zip. Extract the archive first, then drop its folder here.	Це не zip. Спочатку розпакуйте архів, а потім перетягніть сюди його папку.
+No cursor pack was found in it.	Набору курсорів у ньому не знайдено.
+Windows cannot read {} as a cursor.	Windows не може прочитати {} як курсор.
+This pack is no longer there.	Цього набору більше немає.
+A file of this pack is missing: {}. Your cursors were not changed.	Бракує файлу з цього набору: {}. Ваші курсори не змінено.
+Windows refused the change: {}	Windows відхилила зміну: {}

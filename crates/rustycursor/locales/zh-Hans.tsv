@@ -1,0 +1,60 @@
+In use	正在使用
+Other cursors	其他光标
+Restore	还原
+My earlier cursors	我之前的光标
+Windows' default cursors	Windows 默认光标
+Import	导入
+Install and apply	安装并应用
+Installing	正在安装
+Apply	应用
+Active	已启用
+Remove	移除
+Open the page	打开页面
+Source	源代码
+by	作者：
+no licence stated	未注明许可证
+Imported by you	由你导入
+Already on this PC	已在这台电脑上
+Download it from the author's page, then import the file here.	请从作者的页面下载，然后在此导入文件。
+No connection: showing the last known list.	无网络连接：显示上次获取的列表。
+A .zip file…	.zip 文件…
+A folder…	文件夹…
+Check the cursors	检查光标
+Cancel	取消
+Choose a file for the arrow.	请为箭头选择一个文件。
+None	无
+Follow Windows' light and dark theme	跟随 Windows 的浅色和深色主题
+Light	浅色
+Dark	深色
+choose	选择
+Install a pack first.	请先安装一个光标包。
+Drop a zip or a folder to import it	拖放 zip 或文件夹到此处即可导入
+Arrow	箭头
+Help	帮助
+Working in the background	后台运行
+Busy	忙
+Precision	精确选择
+Text	文本
+Handwriting	手写
+Unavailable	不可用
+Resize, vertical	调整大小（垂直）
+Resize, horizontal	调整大小（水平）
+Resize, diagonal 1	调整大小（对角线 1）
+Resize, diagonal 2	调整大小（对角线 2）
+Move	移动
+Alternate	候选
+Link	链接
+Location	位置
+Person	个人
+The disk is full. Nothing was installed.	磁盘已满。未安装任何内容。
+A file could not be read or written: {}	无法读取或写入文件：{}
+The download did not work. Check your connection, then try again.	下载失败。请检查网络连接，然后重试。
+The file is not the expected one. It was not installed.	文件与预期不符，未安装。
+This file is too large for a cursor pack.	此文件过大，不能作为光标包。
+This zip tries to write outside its folder. It was refused.	此 zip 试图写入其文件夹之外的位置，已被拒绝。
+This is not a zip. Extract the archive first, then drop its folder here.	这不是 zip。请先解压缩，再将其文件夹拖放到此处。
+No cursor pack was found in it.	其中未找到光标包。
+Windows cannot read {} as a cursor.	Windows 无法将 {} 作为光标读取。
+This pack is no longer there.	此光标包已不存在。
+A file of this pack is missing: {}. Your cursors were not changed.	此光标包缺少一个文件：{}。你的光标未更改。
+Windows refused the change: {}	Windows 拒绝了更改：{}
